@@ -1,0 +1,52 @@
+package com.example.moodle.controllers;
+
+import com.example.moodle.dto.ProfessorDTO;
+import com.example.moodle.services.ProfessorService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/academicdb/professors")
+public class ProfessorController {
+    @Autowired
+    private ProfessorService professorService;
+
+    @GetMapping
+    public ResponseEntity<?> getAllProfessors() {
+        List<ProfessorDTO> professors = professorService.getAllProfessors();
+        return new ResponseEntity<>(professors, HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProfessorDTO> getProfessorById(@PathVariable Long id) {
+        return professorService.getProfessorById(id)
+                .map(professorDTO -> ResponseEntity.ok(professorDTO))
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+    @PostMapping()
+    public ResponseEntity<ProfessorDTO> createProfessor(@RequestBody ProfessorDTO professorDTO) {
+        ProfessorDTO createdProfessor = professorService.createProfessor(professorDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdProfessor);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProfessorDTO> updateProfessor(@PathVariable Long id, @RequestBody ProfessorDTO professorDTO) {
+        return professorService.updateProfessor(id, professorDTO)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProfessor(@PathVariable Long id) {
+        if(professorService.deleteProfessor(id)) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+    }
+}

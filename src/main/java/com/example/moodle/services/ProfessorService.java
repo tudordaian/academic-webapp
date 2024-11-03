@@ -1,0 +1,69 @@
+package com.example.moodle.services;
+
+import com.example.moodle.dto.ProfessorDTO;
+import com.example.moodle.dto.StudentDTO;
+import com.example.moodle.entities.GenericMapper;
+import com.example.moodle.entities.Professor;
+import com.example.moodle.entities.Student;
+import com.example.moodle.enums.AssociationType;
+import com.example.moodle.enums.TeachingQualification;
+import com.example.moodle.repositories.ProfessorRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Service
+public class ProfessorService {
+    @Autowired
+    private ProfessorRepository professorRepository;
+
+    private final GenericMapper<ProfessorDTO, Professor> mapper = new GenericMapper<>();
+
+    public List<ProfessorDTO> getAllProfessors() {
+        return professorRepository.findAll().stream()
+                .map(ProfessorDTO::new)
+                .collect(Collectors.toList());
+    }
+
+    public Optional<ProfessorDTO> getProfessorById(long id) {
+        return professorRepository.findById(id)
+                .map(entity -> mapper.mapEntityToDto(entity, ProfessorDTO::new));
+    }
+
+    public ProfessorDTO createProfessor(ProfessorDTO professorDTO) {
+        Professor professor = new Professor();
+        professor.setFirstName(professorDTO.getFirstName());
+        professor.setLastName(professorDTO.getLastName());
+        professor.setEmail(professorDTO.getEmail());
+
+
+        Professor savedProfessor = professorRepository.save(professor);
+        return new ProfessorDTO(savedProfessor);
+    }
+
+    public Optional<ProfessorDTO> updateProfessor(Long id, ProfessorDTO professorDTO) {
+        return professorRepository.findById(id).map(professor -> {
+            professor.setFirstName(professorDTO.getFirstName());
+            professor.setLastName(professorDTO.getLastName());
+            professor.setEmail(professorDTO.getEmail());
+            professor.setTeachingQualification(TeachingQualification.valueOf(professorDTO.getTeachingQualification()));
+            professor.setAssociationType(AssociationType.valueOf(professorDTO.getAssociationType()));
+            professor.setAffiliation(professorDTO.getAffiliation());
+
+            Professor savedProfessor = professorRepository.save(professor);
+            return new ProfessorDTO(savedProfessor);
+        });
+    }
+
+    public boolean deleteProfessor(Long id) {
+        if (professorRepository.existsById(id)) {
+            professorRepository.deleteById(id);
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
