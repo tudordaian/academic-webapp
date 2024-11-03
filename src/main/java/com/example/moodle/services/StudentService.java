@@ -4,6 +4,7 @@ import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Student;
 import com.example.moodle.enums.AcademicDegree;
+import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.repositories.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,10 @@ public class StudentService {
     }
 
     public StudentDTO createStudent(StudentDTO studentDTO) {
+        if(studentRepository.existsByEmail(studentDTO.getEmail())) {
+            throw new DuplicateEmailException("Email already exists: " + studentDTO.getEmail());
+        }
+
         Student student = new Student();
         student.setFirstName(studentDTO.getFirstName());
         student.setLastName(studentDTO.getLastName());
