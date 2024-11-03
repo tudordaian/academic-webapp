@@ -51,6 +51,7 @@ public class Student {
 
 //    @OneToMany(mappedBy = "student")
 //    private List<StudentDiscipline> studentDisciplines;
+    //
 
     public Student(StudentDTO studentDTO) {
         this.id = studentDTO.getId();
