@@ -1,10 +1,8 @@
 package com.example.moodle.services;
 
 import com.example.moodle.dto.ProfessorDTO;
-import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
-import com.example.moodle.entities.Student;
 import com.example.moodle.enums.AssociationType;
 import com.example.moodle.enums.TeachingQualification;
 import com.example.moodle.repositories.ProfessorRepository;

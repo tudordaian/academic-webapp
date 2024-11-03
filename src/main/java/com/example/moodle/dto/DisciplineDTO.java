@@ -1,9 +1,6 @@
 package com.example.moodle.dto;
 
 import com.example.moodle.entities.Discipline;
-import com.example.moodle.enums.DisciplineCategory;
-import com.example.moodle.enums.DisciplineType;
-import com.example.moodle.enums.ExamType;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
