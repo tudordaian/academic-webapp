@@ -25,7 +25,7 @@ public class ProfessorController {
     @GetMapping("/{id}")
     public ResponseEntity<ProfessorDTO> getProfessorById(@PathVariable Long id) {
         return professorService.getProfessorById(id)
-                .map(professorDTO -> ResponseEntity.ok(professorDTO))
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 

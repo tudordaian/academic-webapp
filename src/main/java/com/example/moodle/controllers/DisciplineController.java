@@ -26,14 +26,14 @@ public class DisciplineController {
         Optional<List<DisciplineDTO>> disciplinePage = disciplineService.getAllDisciplines(page, size);
         Optional<Object> resources = Optional.ofNullable(disciplinePage.get()
                 .stream()
-                .map(disciplineDTO -> toEntityModel(disciplineDTO)));
+                .map(this::toEntityModel));
         return ResponseEntity.ok(resources);
     }
 
     @GetMapping("/{code}")
     public ResponseEntity<DisciplineDTO> getDisciplineByCode(@PathVariable String code) {
         return disciplineService.getDisciplineByCode(code)
-                .map(disciplineDTO -> ResponseEntity.ok(disciplineDTO))
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
