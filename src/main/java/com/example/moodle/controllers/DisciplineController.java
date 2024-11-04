@@ -37,23 +37,16 @@ public class DisciplineController {
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    @PostMapping("/{code}")
-    public ResponseEntity<DisciplineDTO> createDiscipline(@PathVariable String code, @RequestBody DisciplineDTO disciplineDTO){
+    @PutMapping("/{code}")
+    public ResponseEntity<DisciplineDTO> createOrUpdateDiscipline(@PathVariable String code, @RequestBody DisciplineDTO disciplineDTO){
         disciplineDTO.setCode(code);
         if(disciplineService.getDisciplineByCode(code).isPresent()) {
-            DisciplineDTO updatedDiscipline = disciplineService.createDiscipline(code, disciplineDTO);
+            DisciplineDTO updatedDiscipline = disciplineService.createOrUpdateDiscipline(code, disciplineDTO);
             return ResponseEntity.ok(updatedDiscipline);
         } else {
-            DisciplineDTO createdDiscipline = disciplineService.createDiscipline(code, disciplineDTO);
+            DisciplineDTO createdDiscipline = disciplineService.createOrUpdateDiscipline(code, disciplineDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(createdDiscipline);
         }
-    }
-
-    @PutMapping("/{code}")
-    public ResponseEntity<DisciplineDTO> updateDiscipline(@PathVariable String code, @RequestBody DisciplineDTO disciplineDTO) {
-        return disciplineService.updateDiscipline(code, disciplineDTO)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
     @DeleteMapping("/{code}")

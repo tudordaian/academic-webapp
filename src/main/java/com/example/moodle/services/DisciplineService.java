@@ -39,7 +39,7 @@ public class DisciplineService {
                 .map(discipline -> mapper.mapEntityToDto(discipline, DisciplineDTO::new));
     }
 
-    public DisciplineDTO createDiscipline(String code, DisciplineDTO disciplineDTO) {
+    public DisciplineDTO createOrUpdateDiscipline(String code, DisciplineDTO disciplineDTO) {
         Discipline discipline = new Discipline();
         discipline.setCode(code);
         Optional<ProfessorDTO> professorDTO = professorService.getProfessorById(disciplineDTO.getDisciplineOwnerId());
@@ -57,20 +57,6 @@ public class DisciplineService {
 
         Discipline savedDiscipline = disciplineRepository.save(discipline);
         return new DisciplineDTO(savedDiscipline);
-    }
-
-    public Optional<DisciplineDTO> updateDiscipline(String code, DisciplineDTO disciplineDTO) {
-        return disciplineRepository.findByCode(code).map(discipline -> {
-            discipline.setCode(code);
-            discipline.setDisciplineName(disciplineDTO.getDisciplineName());
-            discipline.setStudyYear(disciplineDTO.getStudyYear());
-            discipline.setDisciplineType(DisciplineType.valueOf(disciplineDTO.getDisciplineType()));
-            discipline.setDisciplineCategory(DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory()));
-            discipline.setExamType(ExamType.valueOf(disciplineDTO.getExamType()));
-
-            Discipline savedDiscipline = disciplineRepository.save(discipline);
-            return new DisciplineDTO(savedDiscipline);
-        });
     }
 
     public boolean deleteDiscipline(String code) {
