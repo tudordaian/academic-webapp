@@ -49,17 +49,14 @@ public class Professor {
                orphanRemoval = true)
     private List<Discipline> disciplines;
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Professor that = (Professor) o;
-        return id.equals(that.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id);
+    public Professor(ProfessorDTO professorDTO) {
+        this.id = professorDTO.getId();
+        this.firstName = professorDTO.getFirstName();
+        this.lastName = professorDTO.getLastName();
+        this.email = professorDTO.getEmail();
+        this.teachingQualification = TeachingQualification.valueOf(professorDTO.getTeachingQualification());
+        this.associationType = AssociationType.valueOf(professorDTO.getAssociationType());
+        this.affiliation = professorDTO.getAffiliation();
     }
 
     // TODO vezi daca add si remove o sa modifice persistenta automat la apelul lor
@@ -73,13 +70,16 @@ public class Professor {
         discipline.setDisciplineOwner(null);
     }
 
-    public Professor(ProfessorDTO professorDTO) {
-        this.id = professorDTO.getId();
-        this.firstName = professorDTO.getFirstName();
-        this.lastName = professorDTO.getLastName();
-        this.email = professorDTO.getEmail();
-        this.teachingQualification = TeachingQualification.valueOf(professorDTO.getTeachingQualification());
-        this.associationType = AssociationType.valueOf(professorDTO.getAssociationType());
-        this.affiliation = professorDTO.getAffiliation();
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Professor that = (Professor) o;
+        return id.equals(that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
