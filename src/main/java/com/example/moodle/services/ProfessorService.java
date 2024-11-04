@@ -5,6 +5,7 @@ import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
 import com.example.moodle.enums.AssociationType;
 import com.example.moodle.enums.TeachingQualification;
+import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.repositories.ProfessorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -32,11 +33,16 @@ public class ProfessorService {
     }
 
     public ProfessorDTO createProfessor(ProfessorDTO professorDTO) {
+        if(professorRepository.existsByEmail(professorDTO.getEmail())) {
+            throw new DuplicateEmailException("Email already exists: " + professorDTO.getEmail());
+        }
         Professor professor = new Professor();
         professor.setFirstName(professorDTO.getFirstName());
         professor.setLastName(professorDTO.getLastName());
         professor.setEmail(professorDTO.getEmail());
-
+        professor.setTeachingQualification(TeachingQualification.valueOf(professorDTO.getTeachingQualification()));
+        professor.setAssociationType(AssociationType.valueOf(professorDTO.getAssociationType()));
+        professor.setAffiliation(professorDTO.getAffiliation());
 
         Professor savedProfessor = professorRepository.save(professor);
         return new ProfessorDTO(savedProfessor);

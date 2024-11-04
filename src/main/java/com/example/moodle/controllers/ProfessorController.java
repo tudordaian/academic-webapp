@@ -1,6 +1,7 @@
 package com.example.moodle.controllers;
 
 import com.example.moodle.dto.ProfessorDTO;
+import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.services.ProfessorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -30,8 +31,12 @@ public class ProfessorController {
 
     @PostMapping()
     public ResponseEntity<ProfessorDTO> createProfessor(@RequestBody ProfessorDTO professorDTO) {
-        ProfessorDTO createdProfessor = professorService.createProfessor(professorDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdProfessor);
+        try {
+            ProfessorDTO createdProfessor = professorService.createProfessor(professorDTO);
+            return ResponseEntity.status(HttpStatus.CREATED).body(createdProfessor);
+        } catch (DuplicateEmailException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+        }
     }
 
     @PutMapping("/{id}")
