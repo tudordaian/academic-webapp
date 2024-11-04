@@ -49,10 +49,6 @@ public class Student {
         inverseJoinColumns = @JoinColumn(name = "code"))
     private Set<Discipline> disciplines = new HashSet<>();
 
-//    @OneToMany(mappedBy = "student")
-//    private List<StudentDiscipline> studentDisciplines;
-    //
-
     public Student(StudentDTO studentDTO) {
         this.id = studentDTO.getId();
         this.firstName = studentDTO.getFirstName();

@@ -49,8 +49,6 @@ public class Discipline {
 
     @ManyToMany(mappedBy = "disciplines")
     private Set<Student> students = new HashSet<>();
-//    @OneToMany(mappedBy = "discipline")
-//    private List<StudentDiscipline> studentDisciplines;
 
     public Discipline(DisciplineDTO disciplineDTO, Professor disciplineOwner) {
         this.code = disciplineDTO.getCode();
