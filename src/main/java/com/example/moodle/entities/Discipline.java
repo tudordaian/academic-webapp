@@ -40,7 +40,7 @@ public class Discipline {
     private DisciplineType disciplineType;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "discipine_category", nullable = false)
+    @Column(name = "discipline_category", nullable = false)
     private DisciplineCategory disciplineCategory;
 
     @Enumerated(EnumType.STRING)
