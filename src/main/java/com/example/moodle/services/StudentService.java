@@ -49,9 +49,6 @@ public class StudentService {
     }
 
     public Optional<StudentDTO> updateStudent(Long id, StudentDTO studentDTO) {
-        if(studentRepository.existsByEmail(studentDTO.getEmail())) {
-            throw new DuplicateEmailException("Email already exists: " + studentDTO.getEmail());
-        }
         return studentRepository.findById(id).map(student -> {
             student.setFirstName(studentDTO.getFirstName());
             student.setLastName(studentDTO.getLastName());
