@@ -1,5 +1,6 @@
 package com.example.moodle.controllers;
 
+
 import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.services.StudentService;
@@ -41,9 +42,13 @@ public class StudentController {
 
     @PutMapping("/{id}")
     public ResponseEntity<StudentDTO> updateStudent(@PathVariable Long id, @RequestBody StudentDTO studentDTO) {
-        return studentService.updateStudent(id, studentDTO)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        try {
+            return studentService.updateStudent(id, studentDTO)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        } catch (DuplicateEmailException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+        }
     }
 
     @DeleteMapping("/{id}")
