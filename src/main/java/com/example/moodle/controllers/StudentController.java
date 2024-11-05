@@ -16,8 +16,11 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/academicdb/students")
 public class StudentController {
-    @Autowired
-    private StudentService studentService;
+    private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllStudents() {

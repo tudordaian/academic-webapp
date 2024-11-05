@@ -15,8 +15,11 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/academicdb/professors")
 public class ProfessorController {
-    @Autowired
-    private ProfessorService professorService;
+    private final ProfessorService professorService;
+
+    public ProfessorController(ProfessorService professorService) {
+        this.professorService = professorService;
+    }
 
     @GetMapping
     public ResponseEntity<?> getAllProfessors() {

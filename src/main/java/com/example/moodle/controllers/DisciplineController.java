@@ -16,8 +16,11 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/academicdb/disciplines")
 public class DisciplineController {
-    @Autowired
-    private DisciplineService disciplineService;
+    private final DisciplineService disciplineService;
+
+    public DisciplineController(DisciplineService discpiplineService) {
+        this.disciplineService = discpiplineService;
+    }
 
     @GetMapping
     public ResponseEntity<Optional<Object>> getAllDisciplines(

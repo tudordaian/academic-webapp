@@ -17,10 +17,12 @@ import java.util.stream.Collectors;
 
 @Service
 public class ProfessorService {
-    @Autowired
-    private ProfessorRepository professorRepository;
-
+    private final ProfessorRepository professorRepository;
     private final GenericMapper<ProfessorDTO, Professor> mapper = new GenericMapper<>();
+
+    public ProfessorService(ProfessorRepository professorRepository) {
+        this.professorRepository = professorRepository;
+    }
 
     public List<ProfessorDTO> getAllProfessors() {
         return professorRepository.findAll().stream()

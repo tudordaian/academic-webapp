@@ -18,16 +18,18 @@ import java.util.stream.Collectors;
 
 @Service
 public class DisciplineService {
-    @Autowired
-    private DisciplineRepository disciplineRepository;
-
-    @Autowired
-    private ProfessorService professorService;
-
-    @Autowired
-    private StudentService studentService;
-
+    private final DisciplineRepository disciplineRepository;
+    private final ProfessorService professorService;
+    private final StudentService studentService;
     private final GenericMapper<DisciplineDTO, Discipline> mapper = new GenericMapper<>();
+
+    public DisciplineService(DisciplineRepository disciplineRepository,
+                             ProfessorService professorService,
+                             StudentService studentService) {
+        this.disciplineRepository = disciplineRepository;
+        this.professorService = professorService;
+        this.studentService = studentService;
+    }
 
     public Optional<List<DisciplineDTO>> getAllDisciplines(int page, int size) {
         List<DisciplineDTO> disciplines = disciplineRepository.findAll(PageRequest.of(page, size)).stream()
