@@ -7,7 +7,6 @@ import com.example.moodle.entities.Student;
 import com.example.moodle.enums.AcademicDegree;
 import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.repositories.StudentRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,7 +41,7 @@ public class StudentService {
 
     @Transactional
     public void addDisciplineToStudentsByStudyYear(String disciplineCode, int studyYear) {
-        studentRepository.addDisciplineToStudentsByStudyYear(disciplineCode, studyYear);
+        studentRepository.addStudentsToNewDiscipline(disciplineCode, studyYear);
     }
 
     @Transactional
@@ -63,6 +62,7 @@ public class StudentService {
         student.setGroup(studentDTO.getGroup());
 
         Student savedStudent = studentRepository.save(student);
+        studentRepository.addDisciplinesToNewStudent(Long.valueOf(savedStudent.getId()), savedStudent.getStudyYear());
         return new StudentDTO(savedStudent);
     }
 

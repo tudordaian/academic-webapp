@@ -19,13 +19,21 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Student s JOIN s.disciplines d WHERE s.id = :studentId")
     List<DisciplineDTO> findDisciplinesByStudentId(Long studentId);
 
-    // Adaug asocierea in tabela student_discipline cand creez o disciplina noua
+    // Adaug asocierea in tabela student_discipline (ManyToMany) cand creez o disciplina noua
     @Modifying
     @Transactional
     @Query(value = "INSERT IGNORE INTO student_discipline (student_id, discipline_code) " +
             "SELECT s.id, :disciplineCode FROM student s " +
             "WHERE s.study_year = :studyYear", nativeQuery = true)
-    void addDisciplineToStudentsByStudyYear(@Param("disciplineCode") String disciplineCode, @Param("studyYear") int studyYear);
+    void addStudentsToNewDiscipline(@Param("disciplineCode") String disciplineCode, @Param("studyYear") int studyYear);
+
+    // Adaug asocierea in tabela student_discipline (ManyToMany) cand creez un student nou
+    @Modifying
+    @Transactional
+    @Query(value = "INSERT INTO student_discipline (student_id, discipline_code) " +
+            "SELECT :studentId, d.code FROM discipline d " +
+            "WHERE d.study_year = :studyYear", nativeQuery = true)
+    void addDisciplinesToNewStudent(@Param("studentId") Long studentId, @Param("studyYear") int studyYear);
 
     // Sterg asocierea din student_discipline inainte sa sterg disciplina insasi
     @Modifying
