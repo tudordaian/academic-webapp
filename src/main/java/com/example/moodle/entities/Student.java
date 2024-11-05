@@ -59,16 +59,6 @@ public class Student {
         this.group = studentDTO.getGroup();
     }
 
-    public void addDiscipline(Discipline discipline) {
-        disciplines.add(discipline);
-        discipline.getStudents().add(this);
-    }
-
-    public void removeDiscipline(Discipline discipline) {
-        disciplines.remove(discipline);
-        discipline.getStudents().remove(this);
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

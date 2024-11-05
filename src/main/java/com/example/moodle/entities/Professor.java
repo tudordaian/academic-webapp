@@ -45,8 +45,8 @@ public class Professor {
     private String affiliation;
 
     @OneToMany(mappedBy = "disciplineOwner",
-               cascade = CascadeType.ALL,
-               orphanRemoval = true)
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
     private List<Discipline> disciplines;
 
     public Professor(ProfessorDTO professorDTO) {

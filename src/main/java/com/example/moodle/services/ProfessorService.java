@@ -8,7 +8,6 @@ import com.example.moodle.enums.AssociationType;
 import com.example.moodle.enums.TeachingQualification;
 import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.repositories.ProfessorRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,6 +29,13 @@ public class ProfessorService {
                 .collect(Collectors.toList());
     }
 
+    public List<ProfessorDTO> getProfessorsByQualification(String qualification) {
+        return professorRepository.findByTeachingQualification(TeachingQualification.valueOf(qualification))
+                .stream()
+                .map(ProfessorDTO::new)
+                .collect(Collectors.toList());
+    }
+
     public Optional<Professor> getProfessorEntityById(long id) {
         return professorRepository.findById(id);
     }
@@ -37,6 +43,13 @@ public class ProfessorService {
     public Optional<ProfessorDTO> getProfessorById(long id) {
         return professorRepository.findById(id)
                 .map(entity -> mapper.mapEntityToDto(entity, ProfessorDTO::new));
+    }
+
+    public List<ProfessorDTO> getProfessorsByName(String name) {
+        return professorRepository.findByNameContainingIgnoreCase(name)
+                .stream()
+                .map(ProfessorDTO::new)
+                .collect(Collectors.toList());
     }
 
     public Optional<List<DisciplineDTO>> getDisciplinesByProfessorId(Long id) {
@@ -49,7 +62,7 @@ public class ProfessorService {
     }
 
     public ProfessorDTO createProfessor(ProfessorDTO professorDTO) {
-        if(professorRepository.existsByEmail(professorDTO.getEmail())) {
+        if (professorRepository.existsByEmail(professorDTO.getEmail())) {
             throw new DuplicateEmailException("Email already exists: " + professorDTO.getEmail());
         }
         Professor professor = new Professor();

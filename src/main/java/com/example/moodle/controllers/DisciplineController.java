@@ -25,8 +25,15 @@ public class DisciplineController {
     @GetMapping
     public ResponseEntity<Optional<Object>> getAllDisciplines(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        Optional<List<DisciplineDTO>> disciplinePage = disciplineService.getAllDisciplines(page, size);
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) String category) {
+        Optional<List<DisciplineDTO>> disciplinePage;
+        if (type != null && category != null) {
+            disciplinePage = disciplineService.getDisciplinesByTypeAndCategory(type, category);
+        } else {
+            disciplinePage = disciplineService.getAllDisciplines(page, size);
+        }
         Optional<Object> resources = Optional.ofNullable(disciplinePage.get()
                 .stream()
                 .map(this::toEntityModel));
@@ -41,7 +48,9 @@ public class DisciplineController {
     }
 
     @PutMapping("/{code}")
-    public ResponseEntity<DisciplineDTO> createOrUpdateDiscipline(@PathVariable String code, @RequestBody DisciplineDTO disciplineDTO) {
+    public ResponseEntity<DisciplineDTO> createOrUpdateDiscipline(
+            @PathVariable String code,
+            @RequestBody DisciplineDTO disciplineDTO) {
         disciplineDTO.setCode(code);
         try {
             if (disciplineService.getDisciplineByCode(code).isPresent()) {
@@ -69,7 +78,7 @@ public class DisciplineController {
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                 .getDisciplineByCode(disciplineDTO.getCode())).withSelfRel();
         Link parentLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .getAllDisciplines(0, 10)).withRel("parent");
+                .getAllDisciplines(0, 10, null, null)).withRel("parent");
         return EntityModel.of(disciplineDTO, selfLink, parentLink);
     }
 }

@@ -8,7 +8,6 @@ import com.example.moodle.enums.DisciplineCategory;
 import com.example.moodle.enums.DisciplineType;
 import com.example.moodle.enums.ExamType;
 import com.example.moodle.repositories.DisciplineRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -43,6 +42,15 @@ public class DisciplineService {
                 .map(discipline -> mapper.mapEntityToDto(discipline, DisciplineDTO::new));
     }
 
+    public Optional<List<DisciplineDTO>> getDisciplinesByTypeAndCategory(String type, String category) {
+        List<DisciplineDTO> disciplines = disciplineRepository.findByDisciplineTypeAndDisciplineCategory(
+                        DisciplineType.valueOf(type), DisciplineCategory.valueOf(category))
+                .stream()
+                .map(DisciplineDTO::new)
+                .collect(Collectors.toList());
+        return Optional.of(disciplines);
+    }
+
     public DisciplineDTO createOrUpdateDiscipline(String code, DisciplineDTO disciplineDTO) {
         Discipline discipline = disciplineRepository.findByCode(code).orElseGet(Discipline::new);
         discipline.setCode(code);
@@ -52,15 +60,11 @@ public class DisciplineService {
         discipline.setDisciplineCategory(DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory()));
         discipline.setExamType(ExamType.valueOf(disciplineDTO.getExamType()));
 
-        Optional<Professor> professorOptional = professorService.getProfessorEntityById(disciplineDTO.getDisciplineOwnerId());
-        if (professorOptional.isPresent()) {
-            Professor professor = professorOptional.get();
-            discipline.setDisciplineOwner(professor);
-            professor.addDiscipline(discipline);
-            professorService.save(professor);
-        } else {
-            throw new IllegalArgumentException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId());
-        }
+        Professor professor = professorService.getProfessorEntityById(disciplineDTO.getDisciplineOwnerId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId()));
+        discipline.setDisciplineOwner(professor);
+        professor.addDiscipline(discipline);
+        professorService.save(professor);
 
         Discipline savedDiscipline = disciplineRepository.save(discipline);
         studentService.addDisciplineToStudentsByStudyYear(savedDiscipline.getCode(), savedDiscipline.getStudyYear());
@@ -75,7 +79,7 @@ public class DisciplineService {
             Discipline discipline = disciplineOptional.get();
             Professor professor = discipline.getDisciplineOwner();
             if (professor != null) {
-                professor.getDisciplines().remove(discipline);
+                professor.removeDiscipline(discipline);
                 professorService.save(professor);
             }
             disciplineRepository.delete(discipline);
