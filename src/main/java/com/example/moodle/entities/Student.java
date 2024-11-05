@@ -46,7 +46,7 @@ public class Student {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(name = "student_discipline",
         joinColumns = @JoinColumn(name = "student_id"),
-        inverseJoinColumns = @JoinColumn(name = "code"))
+        inverseJoinColumns = @JoinColumn(name = "discipline_code"))
     private Set<Discipline> disciplines = new HashSet<>();
 
     public Student(StudentDTO studentDTO) {

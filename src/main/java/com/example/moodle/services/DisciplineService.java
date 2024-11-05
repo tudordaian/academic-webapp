@@ -1,7 +1,6 @@
 package com.example.moodle.services;
 
 import com.example.moodle.dto.DisciplineDTO;
-import com.example.moodle.dto.ProfessorDTO;
 import com.example.moodle.entities.Discipline;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
@@ -25,6 +24,9 @@ public class DisciplineService {
     @Autowired
     private ProfessorService professorService;
 
+    @Autowired
+    private StudentService studentService;
+
     private final GenericMapper<DisciplineDTO, Discipline> mapper = new GenericMapper<>();
 
     public Optional<List<DisciplineDTO>> getAllDisciplines(int page, int size) {
@@ -40,29 +42,41 @@ public class DisciplineService {
     }
 
     public DisciplineDTO createOrUpdateDiscipline(String code, DisciplineDTO disciplineDTO) {
-        Discipline discipline = new Discipline();
+        Discipline discipline = disciplineRepository.findByCode(code).orElseGet(Discipline::new);
         discipline.setCode(code);
-        Optional<ProfessorDTO> professorDTO = professorService.getProfessorById(disciplineDTO.getDisciplineOwnerId());
-        if (professorDTO.isPresent()) {
-            Professor professor = new Professor(professorDTO.get());
-            discipline.setDisciplineOwner(professor);
-        } else {
-            throw new IllegalArgumentException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId());
-        }
         discipline.setDisciplineName(disciplineDTO.getDisciplineName());
         discipline.setStudyYear(disciplineDTO.getStudyYear());
         discipline.setDisciplineType(DisciplineType.valueOf(disciplineDTO.getDisciplineType()));
         discipline.setDisciplineCategory(DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory()));
         discipline.setExamType(ExamType.valueOf(disciplineDTO.getExamType()));
 
+        Optional<Professor> professorOptional = professorService.getProfessorEntityById(disciplineDTO.getDisciplineOwnerId());
+        if (professorOptional.isPresent()) {
+            Professor professor = professorOptional.get();
+            discipline.setDisciplineOwner(professor);
+            professor.addDiscipline(discipline);
+            professorService.save(professor);
+        } else {
+            throw new IllegalArgumentException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId());
+        }
+
         Discipline savedDiscipline = disciplineRepository.save(discipline);
+        studentService.addDisciplineToStudentsByStudyYear(savedDiscipline.getCode(), savedDiscipline.getStudyYear());
+
         return new DisciplineDTO(savedDiscipline);
     }
 
     public boolean deleteDiscipline(String code) {
-        Optional<Discipline> discipline = disciplineRepository.findByCode(code);
-        if (discipline.isPresent()) {
-            disciplineRepository.delete(discipline.get());
+        Optional<Discipline> disciplineOptional = disciplineRepository.findByCode(code);
+        if (disciplineOptional.isPresent()) {
+            studentService.deleteAssociationsByDisciplineCode(code);
+            Discipline discipline = disciplineOptional.get();
+            Professor professor = discipline.getDisciplineOwner();
+            if (professor != null) {
+                professor.getDisciplines().remove(discipline);
+                professorService.save(professor);
+            }
+            disciplineRepository.delete(discipline);
             return true;
         } else {
             return false;

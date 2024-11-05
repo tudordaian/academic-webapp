@@ -1,7 +1,12 @@
 package com.example.moodle.repositories;
 
+import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.entities.Student;
+import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -10,4 +15,21 @@ import java.util.List;
 public interface StudentRepository extends JpaRepository<Student, Long> {
     List<Student> findAll();
     boolean existsByEmail(String email);
+
+    @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Student s JOIN s.disciplines d WHERE s.id = :studentId")
+    List<DisciplineDTO> findDisciplinesByStudentId(Long studentId);
+
+    // Adaug asocierea in tabela student_discipline cand creez o disciplina noua
+    @Modifying
+    @Transactional
+    @Query(value = "INSERT IGNORE INTO student_discipline (student_id, discipline_code) " +
+            "SELECT s.id, :disciplineCode FROM student s " +
+            "WHERE s.study_year = :studyYear", nativeQuery = true)
+    void addDisciplineToStudentsByStudyYear(@Param("disciplineCode") String disciplineCode, @Param("studyYear") int studyYear);
+
+    // Sterg asocierea din student_discipline inainte sa sterg disciplina insasi
+    @Modifying
+    @Transactional
+    @Query(value = "DELETE FROM student_discipline WHERE discipline_code = :disciplineCode", nativeQuery = true)
+    void deleteAssociationsByDisciplineCode(@Param("disciplineCode") String disciplineCode);
 }

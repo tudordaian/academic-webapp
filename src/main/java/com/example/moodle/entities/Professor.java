@@ -59,7 +59,6 @@ public class Professor {
         this.affiliation = professorDTO.getAffiliation();
     }
 
-    // TODO vezi daca add si remove o sa modifice persistenta automat la apelul lor
     public void addDiscipline(Discipline discipline) {
         disciplines.add(discipline);
         discipline.setDisciplineOwner(this);

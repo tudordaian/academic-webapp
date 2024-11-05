@@ -1,5 +1,6 @@
 package com.example.moodle.services;
 
+import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Student;
@@ -8,6 +9,7 @@ import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.repositories.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,11 +33,25 @@ public class StudentService {
                 .map(entity -> mapper.mapEntityToDto(entity, StudentDTO::new));
     }
 
+    public Optional<List<DisciplineDTO>> getDisciplinesByStudentId(Long id) {
+        List<DisciplineDTO> disciplines = studentRepository.findDisciplinesByStudentId(id);
+        return disciplines.isEmpty() ? Optional.empty() : Optional.of(disciplines);
+    }
+
+    @Transactional
+    public void addDisciplineToStudentsByStudyYear(String disciplineCode, int studyYear) {
+        studentRepository.addDisciplineToStudentsByStudyYear(disciplineCode, studyYear);
+    }
+
+    @Transactional
+    public void deleteAssociationsByDisciplineCode(String disciplineCode) {
+        studentRepository.deleteAssociationsByDisciplineCode(disciplineCode);
+    }
+
     public StudentDTO createStudent(StudentDTO studentDTO) {
         if(studentRepository.existsByEmail(studentDTO.getEmail())) {
             throw new DuplicateEmailException("Email already exists: " + studentDTO.getEmail());
         }
-
         Student student = new Student();
         student.setFirstName(studentDTO.getFirstName());
         student.setLastName(studentDTO.getLastName());

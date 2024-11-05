@@ -1,7 +1,9 @@
 package com.example.moodle.repositories;
 
+import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.entities.Professor;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -10,4 +12,7 @@ import java.util.List;
 public interface ProfessorRepository extends JpaRepository<Professor, Long> {
     List<Professor> findAll();
     boolean existsByEmail(String email);
+
+    @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Professor p JOIN p.disciplines d WHERE p.id = :professorId")
+    List<DisciplineDTO> findDisciplinesByProfessorId(Long professorId);
 }

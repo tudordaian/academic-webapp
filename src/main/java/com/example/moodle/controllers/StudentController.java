@@ -1,6 +1,7 @@
 package com.example.moodle.controllers;
 
 
+import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.services.StudentService;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/academicdb/students")
@@ -27,6 +29,13 @@ public class StudentController {
     public ResponseEntity<StudentDTO> getStudentById(@PathVariable Long id) {
         return studentService.getStudentById(id)
                 .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+    @GetMapping("/{id}/disciplines")
+    public ResponseEntity<List<DisciplineDTO>> getDisciplnesByStudentId(@PathVariable Long id) {
+        Optional<List<DisciplineDTO>> disciplines = studentService.getDisciplinesByStudentId(id);
+        return disciplines.map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 

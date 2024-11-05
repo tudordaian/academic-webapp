@@ -1,5 +1,6 @@
 package com.example.moodle.services;
 
+import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.ProfessorDTO;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
@@ -27,9 +28,22 @@ public class ProfessorService {
                 .collect(Collectors.toList());
     }
 
+    public Optional<Professor> getProfessorEntityById(long id) {
+        return professorRepository.findById(id);
+    }
+
     public Optional<ProfessorDTO> getProfessorById(long id) {
         return professorRepository.findById(id)
                 .map(entity -> mapper.mapEntityToDto(entity, ProfessorDTO::new));
+    }
+
+    public Optional<List<DisciplineDTO>> getDisciplinesByProfessorId(Long id) {
+        List<DisciplineDTO> disciplines = professorRepository.findDisciplinesByProfessorId(id);
+        return disciplines.isEmpty() ? Optional.empty() : Optional.of(disciplines);
+    }
+
+    public void save(Professor professor) {
+        professorRepository.save(professor);
     }
 
     public ProfessorDTO createProfessor(ProfessorDTO professorDTO) {
