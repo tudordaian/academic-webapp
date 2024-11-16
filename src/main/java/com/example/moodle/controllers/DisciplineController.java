@@ -2,7 +2,6 @@ package com.example.moodle.controllers;
 
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.services.DisciplineService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.Link;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
