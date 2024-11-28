@@ -74,10 +74,16 @@ public class DisciplineController {
     }
 
     private EntityModel<DisciplineDTO> toEntityModel(DisciplineDTO disciplineDTO) {
+        // Mongo link
+        String mongoUrl = "http://localhost:8081/api/mongodb/disciplines/" + disciplineDTO.getCode();
+        Link mongoLink = Link.of(mongoUrl).withRel("mongo");
+        // Self link
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                 .getDisciplineByCode(disciplineDTO.getCode())).withSelfRel();
+        // Parent link
         Link parentLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .getAllDisciplines(0, 10, null, null)).withRel("parent");
-        return EntityModel.of(disciplineDTO, selfLink, parentLink);
+                        .getAllDisciplines(0, 10, null, null)).withRel("parent")
+                        .expand();
+        return EntityModel.of(disciplineDTO, mongoLink, selfLink, parentLink);
     }
 }

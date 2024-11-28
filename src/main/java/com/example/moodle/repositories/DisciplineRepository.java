@@ -3,7 +3,6 @@ package com.example.moodle.repositories;
 import com.example.moodle.entities.Discipline;
 import com.example.moodle.enums.DisciplineCategory;
 import com.example.moodle.enums.DisciplineType;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
