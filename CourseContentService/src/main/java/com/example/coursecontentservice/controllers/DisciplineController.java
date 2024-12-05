@@ -1,6 +1,7 @@
 package com.example.coursecontentservice.controllers;
 
 import com.example.coursecontentservice.dto.DisciplineDTO;
+import org.springframework.core.io.Resource;
 import com.example.coursecontentservice.services.DisciplineService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,4 +28,15 @@ public class DisciplineController {
         }
     }
 
+    @GetMapping("/file/{filename}")
+    public ResponseEntity<Resource> getFile(@PathVariable String filename) {
+        Resource resource = disciplineService.getFile(filename);
+        if (resource != null) {
+            return ResponseEntity.ok()
+                    .header("Content-Disposition", "attachment; filename=\"" + resource.getFilename() + "\"")
+                    .body(resource);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
