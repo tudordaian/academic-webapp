@@ -4,10 +4,7 @@ import com.example.coursecontentservice.dto.DisciplineDTO;
 import org.springframework.core.io.Resource;
 import com.example.coursecontentservice.services.DisciplineService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/mongodb/disciplines")
@@ -18,8 +15,8 @@ public class DisciplineController {
         this.disciplineService = disciplineService;
     }
 
-    @GetMapping("/{code}")
-    public ResponseEntity<DisciplineDTO> getDisciplineByCode(@PathVariable String code) {
+    @GetMapping
+    public ResponseEntity<DisciplineDTO> getDisciplineByCode(@RequestParam String code) {
         DisciplineDTO disciplineDTO = disciplineService.findByCode(code);
         if(disciplineDTO != null) {
             return ResponseEntity.ok(disciplineDTO);
@@ -28,8 +25,13 @@ public class DisciplineController {
         }
     }
 
-    @GetMapping("/file/{filename}")
-    public ResponseEntity<Resource> getFile(@PathVariable String filename) {
+
+    //TODO trebuie sa verifici daca ai acces la fisier. Vezi daca trb o legatura intre codul
+    //TODO disciplinei si numele fisierului
+
+    //TODO vezi daca e util sa faci cate un folder numit cu codul fiecarei materii ca sa verifici asa nuj
+    @GetMapping("/file")
+    public ResponseEntity<Resource> getFile(@RequestParam String filename) {
         Resource resource = disciplineService.getFile(filename);
         if (resource != null) {
             return ResponseEntity.ok()
