@@ -23,7 +23,7 @@ public class DisciplineService {
     }
 
     public DisciplineDTO findByCode(String code) {
-        Discipline discipline = disciplineRepository.findByCode(code);
+        Discipline discipline = disciplineRepository.findByCode(code).orElse(null);
         return discipline != null? mapper.mapEntityToDto(discipline, DisciplineDTO::new) : null;
     }
 
