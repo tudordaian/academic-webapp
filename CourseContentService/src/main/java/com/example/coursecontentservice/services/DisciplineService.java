@@ -40,4 +40,29 @@ public class DisciplineService {
             return null;
         }
     }
+
+    public DisciplineDTO createDiscipline(DisciplineDTO disciplineDTO) {
+        Discipline discipline = new Discipline(disciplineDTO);
+        discipline = disciplineRepository.save(discipline);
+        return mapper.mapEntityToDto(discipline, DisciplineDTO::new);
+    }
+
+    public DisciplineDTO updateDiscipline(String code, DisciplineDTO disciplineDTO) {
+        Discipline existingDiscipline = disciplineRepository.findByCode(code).orElse(null);
+        if (existingDiscipline != null) {
+            existingDiscipline.setName(disciplineDTO.getName());
+            existingDiscipline.setCode(disciplineDTO.getCode());
+            existingDiscipline.setEvaluations(disciplineDTO.getEvaluations());
+            existingDiscipline.setCourse_resources(disciplineDTO.getCourse_resources());
+            existingDiscipline.setLab_resources(disciplineDTO.getLab_resources());
+            Discipline updatedDiscipline = disciplineRepository.save(existingDiscipline);
+            return mapper.mapEntityToDto(updatedDiscipline, DisciplineDTO::new);
+        } else {
+            return null;
+        }
+    }
+
+    public void deleteDisciplineByCode(String code) {
+        disciplineRepository.deleteByCode(code);
+    }
 }

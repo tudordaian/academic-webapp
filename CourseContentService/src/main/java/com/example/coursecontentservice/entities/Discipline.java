@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.List;
@@ -25,11 +26,17 @@ import java.util.Map;
 public class Discipline {
     @Id
     private String id;
-    private String name;
+
+    @Indexed(unique = true)
     private String code;
+
+    private String name;
+
     private Map<String, Integer> evaluations;
+
     @Nullable
     private List<Resource> course_resources;
+
     @Nullable
     private List<Resource> lab_resources;
 
