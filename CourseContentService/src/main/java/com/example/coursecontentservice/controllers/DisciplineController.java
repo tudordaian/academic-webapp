@@ -3,10 +3,15 @@ package com.example.coursecontentservice.controllers;
 import com.example.coursecontentservice.dto.DisciplineDTO;
 import org.springframework.core.io.Resource;
 import com.example.coursecontentservice.services.DisciplineService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.nio.file.FileAlreadyExistsException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/mongodb/disciplines")
@@ -41,7 +46,7 @@ public class DisciplineController {
         }
     }
 
-    @PostMapping()
+    @PostMapping
     public ResponseEntity<DisciplineDTO> createDiscipline(@RequestBody DisciplineDTO disciplineDTO) {
         // Preiau codul disciplinei din DTO si creez URL-ul pentru a face un request catre celalalt serviciu REST
         String disciplineCode = disciplineDTO.getCode();
@@ -59,7 +64,8 @@ public class DisciplineController {
         return ResponseEntity.ok(createdDiscipline);
     }
 
-    @PatchMapping("/{code}")
+
+    @PatchMapping(value = "/{code}", consumes = {"application/json"})
     public ResponseEntity<DisciplineDTO> updateDiscipline(
             @PathVariable String code,
             @RequestBody DisciplineDTO disciplineDTO) {
@@ -71,12 +77,24 @@ public class DisciplineController {
         }
     }
 
-    //TODO FILE UPLOAD!! VEZI IN CHAT
-
+    @PostMapping("/upload")
+    public ResponseEntity<Void> uploadFiles(
+            @RequestParam("code") String code,
+            @RequestPart(value = "course_files", required = false) List<MultipartFile> courseFiles,
+            @RequestPart(value = "lab_files", required = false) List<MultipartFile> labFiles) {
+        disciplineService.uploadFiles(code, courseFiles, labFiles);
+        return ResponseEntity.ok().build();
+    }
 
     @DeleteMapping
     public ResponseEntity<Void> deleteDiscipline(@RequestParam String code) {
         disciplineService.deleteDisciplineByCode(code);
         return ResponseEntity.noContent().build();
+    }
+
+    @ExceptionHandler(FileAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ResponseEntity<String> handleFileAlreadyExistsException(FileAlreadyExistsException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body("File already exists.");
     }
 }

@@ -8,9 +8,13 @@ import com.example.coursecontentservice.repositories.DisciplineRepository;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 @Service
 public class DisciplineService {
@@ -50,15 +54,48 @@ public class DisciplineService {
     public DisciplineDTO updateDiscipline(String code, DisciplineDTO disciplineDTO) {
         Discipline existingDiscipline = disciplineRepository.findByCode(code).orElse(null);
         if (existingDiscipline != null) {
-            existingDiscipline.setName(disciplineDTO.getName());
-            existingDiscipline.setCode(disciplineDTO.getCode());
-            existingDiscipline.setEvaluations(disciplineDTO.getEvaluations());
-            existingDiscipline.setCourse_resources(disciplineDTO.getCourse_resources());
-            existingDiscipline.setLab_resources(disciplineDTO.getLab_resources());
+            if(disciplineDTO != null) {
+                existingDiscipline.setName(disciplineDTO.getName());
+                existingDiscipline.setCode(disciplineDTO.getCode());
+                existingDiscipline.setEvaluations(disciplineDTO.getEvaluations());
+                existingDiscipline.setCourse_resources(disciplineDTO.getCourse_resources());
+                existingDiscipline.setLab_resources(disciplineDTO.getLab_resources());
+            }
             Discipline updatedDiscipline = disciplineRepository.save(existingDiscipline);
             return mapper.mapEntityToDto(updatedDiscipline, DisciplineDTO::new);
         } else {
             return null;
+        }
+    }
+
+    public void uploadFiles(String code, List<MultipartFile> courseFiles, List<MultipartFile> labFiles) {
+        //TODO de facut legatura intre fisiere si disciplina
+        Discipline discipline = disciplineRepository.findByCode(code).orElseThrow(() -> new RuntimeException("Discipline not found"));
+        saveFiles(courseFiles);
+        saveFiles(labFiles);
+    }
+
+    private void saveFiles(List<MultipartFile> files) {
+        if (files != null && !files.isEmpty()) {
+            for (MultipartFile file : files) {
+                validateFile(file);
+                try {
+                    String fileName = file.getOriginalFilename();
+                    Path targetLocation = fileStorageLocation.resolve(fileName != null ? fileName : "MISSING FILENAME");
+                    Files.copy(file.getInputStream(), targetLocation);
+                } catch (IOException ex) {
+                    throw new RuntimeException("Could not store file " + file.getOriginalFilename(), ex);
+                }
+            }
+        }
+    }
+
+    private void validateFile(MultipartFile file) {
+        if (file.isEmpty()) {
+            throw new RuntimeException("Failed to store empty file " + file.getOriginalFilename());
+        }
+        if (file.getSize() > 10 * 1024 * 1024) {
+            throw new RuntimeException("File size exceeds 10 MB " + file.getOriginalFilename());
         }
     }
 
