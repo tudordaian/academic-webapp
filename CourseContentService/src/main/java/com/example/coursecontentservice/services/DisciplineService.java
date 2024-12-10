@@ -31,21 +31,7 @@ public class DisciplineService {
 
     public DisciplineDTO findByCode(String code) {
         Discipline discipline = disciplineRepository.findByCode(code).orElse(null);
-        return discipline != null? mapper.mapEntityToDto(discipline, DisciplineDTO::new) : null;
-    }
-
-    public Resource downloadFile(String filename) {
-        try {
-            Path filePath = fileStorageLocation.resolve(filename).normalize();
-            Resource resource = new UrlResource(filePath.toUri());
-            if (resource.exists() && resource.isReadable()) {
-                return resource;
-            } else {
-                return null;
-            }
-        } catch (Exception e) {
-            return null;
-        }
+        return discipline != null ? mapper.mapEntityToDto(discipline, DisciplineDTO::new) : null;
     }
 
     public DisciplineDTO createDiscipline(DisciplineDTO disciplineDTO) {
@@ -71,17 +57,26 @@ public class DisciplineService {
         }
     }
 
-    public void uploadFiles(String code, List<MultipartFile> courseFiles, List<MultipartFile> labFiles, List<String> courseTitles, List<String> labTitles) {
-        Discipline discipline = disciplineRepository.findByCode(code).orElseThrow(() -> new RuntimeException("Discipline not found"));
+    public Resource downloadFile(String filename) {
+        try {
+            Path filePath = fileStorageLocation.resolve(filename).normalize();
+            Resource resource = new UrlResource(filePath.toUri());
+            return (resource.exists() && resource.isReadable()) ? resource : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
 
-        List<ResourceFile> courseResources = discipline.getCourse_resources();
-        List<ResourceFile> labResources = discipline.getLab_resources();
-        if (courseResources == null) {
-            courseResources = new ArrayList<>();
-        }
-        if (labResources == null) {
-            labResources = new ArrayList<>();
-        }
+    public void uploadFiles(String code,
+                            List<MultipartFile> courseFiles,
+                            List<MultipartFile> labFiles,
+                            List<String> courseTitles,
+                            List<String> labTitles) {
+        Discipline discipline = disciplineRepository.findByCode(code)
+                .orElseThrow(() -> new RuntimeException("Discipline not found"));
+
+        List<ResourceFile> courseResources = discipline.getCourse_resources() != null ? discipline.getCourse_resources() : new ArrayList<>();
+        List<ResourceFile> labResources = discipline.getLab_resources() != null ? discipline.getLab_resources() : new ArrayList<>();
 
         courseResources.addAll(saveFiles(courseFiles, courseTitles));
         labResources.addAll(saveFiles(labFiles, labTitles));
