@@ -1,6 +1,9 @@
 package com.example.coursecontentservice.controllers;
 
 import com.example.coursecontentservice.dto.DisciplineDTO;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.core.io.Resource;
 import com.example.coursecontentservice.services.DisciplineService;
 import org.springframework.http.HttpStatus;
@@ -11,6 +14,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.nio.file.FileAlreadyExistsException;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -36,7 +40,7 @@ public class DisciplineController {
 
     @GetMapping("/file")
     public ResponseEntity<Resource> getFile(@RequestParam String filename) {
-        Resource resource = disciplineService.getFile(filename);
+        Resource resource = disciplineService.downloadFile(filename);
         if (resource != null) {
             return ResponseEntity.ok()
                     .header("Content-Disposition", "attachment; filename=\"" + resource.getFilename() + "\"")
@@ -60,8 +64,13 @@ public class DisciplineController {
             return ResponseEntity.notFound().build();
         }
 
-        DisciplineDTO createdDiscipline = disciplineService.createDiscipline(disciplineDTO);
-        return ResponseEntity.ok(createdDiscipline);
+        // Verific daca nu cumva exista deja o disciplina cu acest cod in Mongo
+        if(disciplineService.findByCode(disciplineCode) != null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+        } else {
+            DisciplineDTO createdDiscipline = disciplineService.createDiscipline(disciplineDTO);
+            return ResponseEntity.ok(createdDiscipline);
+        }
     }
 
 
@@ -78,18 +87,48 @@ public class DisciplineController {
     }
 
     @PostMapping("/upload")
-    public ResponseEntity<Void> uploadFiles(
+    public ResponseEntity<String> uploadFiles(
             @RequestParam("code") String code,
             @RequestPart(value = "course_files", required = false) List<MultipartFile> courseFiles,
-            @RequestPart(value = "lab_files", required = false) List<MultipartFile> labFiles) {
-        disciplineService.uploadFiles(code, courseFiles, labFiles);
+            @RequestPart(value = "course_titles", required = false) String courseTitlesJson,
+            @RequestPart(value = "lab_files", required = false) List<MultipartFile> labFiles,
+            @RequestPart(value = "lab_titles", required = false) String labTitlesJson) {
+        List<String> courseTitles = convertJsonToList(courseTitlesJson);
+        List<String> labTitles = convertJsonToList(labTitlesJson);
+
+        if(disciplineService.findByCode(code) == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if ((courseFiles != null && courseFiles.size() != courseTitles.size()) ||
+                (labFiles != null && labFiles.size() != labTitles.size())) {
+            return ResponseEntity.badRequest().body("Each file must have a corresponding title.");
+        }
+
+        disciplineService.uploadFiles(code, courseFiles, labFiles, courseTitles, labTitles);
         return ResponseEntity.ok().build();
     }
 
+    private List<String> convertJsonToList(String json) {
+        if (json == null || json.isEmpty()) {
+            return new ArrayList<>();
+        }
+        ObjectMapper objectMapper = new ObjectMapper();
+        try {
+            return objectMapper.readValue(json, new TypeReference<List<String>>() {});
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Failed to convert JSON to list", e);
+        }
+    }
+
+    //TODO FA SA SE STEARGA SI FISIERELE ASOCIATE ODATA CU APELUL ACESTUI ENDPOINT
     @DeleteMapping
     public ResponseEntity<Void> deleteDiscipline(@RequestParam String code) {
-        disciplineService.deleteDisciplineByCode(code);
-        return ResponseEntity.noContent().build();
+        if(disciplineService.deleteDisciplineByCode(code)) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @ExceptionHandler(FileAlreadyExistsException.class)

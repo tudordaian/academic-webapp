@@ -8,6 +8,7 @@ import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,9 +17,11 @@ import java.util.Optional;
 @RequestMapping("/api/academicdb/disciplines")
 public class DisciplineController {
     private final DisciplineService disciplineService;
+    private final RestTemplate restTemplate;
 
-    public DisciplineController(DisciplineService discpiplineService) {
+    public DisciplineController(DisciplineService discpiplineService, RestTemplate restTemplate) {
         this.disciplineService = discpiplineService;
+        this.restTemplate = restTemplate;
     }
 
     @GetMapping
@@ -67,6 +70,12 @@ public class DisciplineController {
     @DeleteMapping("/{code}")
     public ResponseEntity<Void> deleteDiscipline(@PathVariable String code) {
         if (disciplineService.deleteDiscipline(code)) {
+            // Verific daca exista si continutul disciplinei in Mongo si il sterg
+            String mongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + code;
+            ResponseEntity<DisciplineDTO> mongoResponse = restTemplate.getForEntity(mongoUrl, DisciplineDTO.class);
+            if(mongoResponse.getStatusCode() == HttpStatus.OK) {
+                restTemplate.delete(mongoUrl);
+            }
             return ResponseEntity.noContent().build();
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();

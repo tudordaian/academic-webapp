@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Resource {
+public class ResourceFile {
     private String title;
     private String file;
 }

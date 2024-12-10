@@ -1,7 +1,7 @@
 package com.example.coursecontentservice.entities;
 
 import com.example.coursecontentservice.dto.DisciplineDTO;
-import com.example.coursecontentservice.dto.Resource;
+import com.example.coursecontentservice.dto.ResourceFile;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.annotation.Nullable;
 import lombok.AllArgsConstructor;
@@ -35,10 +35,10 @@ public class Discipline {
     private Map<String, Integer> evaluations;
 
     @Nullable
-    private List<Resource> course_resources;
+    private List<ResourceFile> course_resources;
 
     @Nullable
-    private List<Resource> lab_resources;
+    private List<ResourceFile> lab_resources;
 
     public Discipline(DisciplineDTO disciplineDTO) {
         this.id = disciplineDTO.getId();
@@ -48,5 +48,4 @@ public class Discipline {
         this.course_resources = disciplineDTO.getCourse_resources();
         this.lab_resources = disciplineDTO.getLab_resources();
     }
-
 }

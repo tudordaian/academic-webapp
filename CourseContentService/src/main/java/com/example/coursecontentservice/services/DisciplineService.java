@@ -2,6 +2,7 @@ package com.example.coursecontentservice.services;
 
 
 import com.example.coursecontentservice.dto.DisciplineDTO;
+import com.example.coursecontentservice.dto.ResourceFile;
 import com.example.coursecontentservice.entities.Discipline;
 import com.example.coursecontentservice.entities.GenericMapper;
 import com.example.coursecontentservice.repositories.DisciplineRepository;
@@ -14,7 +15,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 @Service
 public class DisciplineService {
@@ -31,7 +34,7 @@ public class DisciplineService {
         return discipline != null? mapper.mapEntityToDto(discipline, DisciplineDTO::new) : null;
     }
 
-    public Resource getFile(String filename) {
+    public Resource downloadFile(String filename) {
         try {
             Path filePath = fileStorageLocation.resolve(filename).normalize();
             Resource resource = new UrlResource(filePath.toUri());
@@ -68,26 +71,44 @@ public class DisciplineService {
         }
     }
 
-    public void uploadFiles(String code, List<MultipartFile> courseFiles, List<MultipartFile> labFiles) {
-        //TODO de facut legatura intre fisiere si disciplina
+    public void uploadFiles(String code, List<MultipartFile> courseFiles, List<MultipartFile> labFiles, List<String> courseTitles, List<String> labTitles) {
         Discipline discipline = disciplineRepository.findByCode(code).orElseThrow(() -> new RuntimeException("Discipline not found"));
-        saveFiles(courseFiles);
-        saveFiles(labFiles);
+
+        List<ResourceFile> courseResources = discipline.getCourse_resources();
+        List<ResourceFile> labResources = discipline.getLab_resources();
+        if (courseResources == null) {
+            courseResources = new ArrayList<>();
+        }
+        if (labResources == null) {
+            labResources = new ArrayList<>();
+        }
+
+        courseResources.addAll(saveFiles(courseFiles, courseTitles));
+        labResources.addAll(saveFiles(labFiles, labTitles));
+
+        discipline.setCourse_resources(courseResources);
+        discipline.setLab_resources(labResources);
+        disciplineRepository.save(discipline);
     }
 
-    private void saveFiles(List<MultipartFile> files) {
+    private List<ResourceFile> saveFiles(List<MultipartFile> files, List<String> titles) {
+        List<ResourceFile> resources = new ArrayList<>();
         if (files != null && !files.isEmpty()) {
-            for (MultipartFile file : files) {
+            for (int i = 0; i < files.size(); i++) {
+                MultipartFile file = files.get(i);
                 validateFile(file);
                 try {
                     String fileName = file.getOriginalFilename();
                     Path targetLocation = fileStorageLocation.resolve(fileName != null ? fileName : "MISSING FILENAME");
                     Files.copy(file.getInputStream(), targetLocation);
+                    String fileUrl = "/api/mongodb/disciplines/file?filename=" + fileName;
+                    resources.add(new ResourceFile(titles.get(i), fileUrl));
                 } catch (IOException ex) {
                     throw new RuntimeException("Could not store file " + file.getOriginalFilename(), ex);
                 }
             }
         }
+        return resources;
     }
 
     private void validateFile(MultipartFile file) {
@@ -99,7 +120,28 @@ public class DisciplineService {
         }
     }
 
-    public void deleteDisciplineByCode(String code) {
-        disciplineRepository.deleteByCode(code);
+    public boolean deleteDisciplineByCode(String code) {
+        if(disciplineRepository.findByCode(code).isPresent()) {
+            deleteAssociatedFiles(code);
+            disciplineRepository.deleteByCode(code);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private void deleteAssociatedFiles(String code) {
+        try (Stream<Path> paths = Files.list(fileStorageLocation)) {
+            paths.filter(path -> path.getFileName().toString().toLowerCase().startsWith(code.toLowerCase() + "_"))
+                    .forEach(path -> {
+                        try {
+                            Files.delete(path);
+                        } catch (IOException e) {
+                            throw new RuntimeException("Failed to delete file: " + path, e);
+                        }
+                    });
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to list files in directory: " + fileStorageLocation, e);
+        }
     }
 }

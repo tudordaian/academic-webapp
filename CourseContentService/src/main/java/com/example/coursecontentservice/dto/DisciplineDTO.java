@@ -20,8 +20,8 @@ public class DisciplineDTO {
     private String name;
     private String code;
     private Map<String, Integer> evaluations;
-    private List<Resource> course_resources;
-    private List<Resource> lab_resources;
+    private List<ResourceFile> course_resources;
+    private List<ResourceFile> lab_resources;
 
     public DisciplineDTO(Discipline discipline) {
         this.id = discipline.getId();
