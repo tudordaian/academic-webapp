@@ -41,7 +41,6 @@ public class StudentController {
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    // TODO paseaza stringul erorilor in response
     @PostMapping
     public ResponseEntity<?> createStudent(@RequestBody StudentDTO studentDTO) {
         try {
@@ -57,7 +56,6 @@ public class StudentController {
         }
     }
 
-    // TODO paseaza stringul erorilor in response
     @PutMapping("/{id}")
     public ResponseEntity<?> updateStudent(@PathVariable Long id, @RequestBody StudentDTO studentDTO) {
         try {

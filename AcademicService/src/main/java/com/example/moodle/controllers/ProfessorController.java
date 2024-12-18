@@ -3,6 +3,8 @@ package com.example.moodle.controllers;
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.ProfessorDTO;
 import com.example.moodle.exceptions.DuplicateEmailException;
+import com.example.moodle.exceptions.InvalidAssociationException;
+import com.example.moodle.exceptions.InvalidTeachingQualificationException;
 import com.example.moodle.services.ProfessorService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,20 +30,23 @@ public class ProfessorController {
     }
 
     @GetMapping("/{id}/disciplines")
-    public ResponseEntity<List<DisciplineDTO>> getDisciplinesByProfessorId(
-            @PathVariable Long id) {
+    public ResponseEntity<List<DisciplineDTO>> getDisciplinesByProfessorId(@PathVariable Long id) {
         return professorService.getDisciplinesByProfessorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
     @GetMapping
-    public ResponseEntity<List<ProfessorDTO>> getAllProfessors(
+    public ResponseEntity<?> getAllProfessors(
             @RequestParam(required = false) String qualification,
             @RequestParam(required = false) String first_name) {
         List<ProfessorDTO> professors;
         if (qualification != null) {
-            professors = professorService.getProfessorsByQualification(qualification);
+            try {
+                professors = professorService.getProfessorsByQualification(qualification);
+            } catch (InvalidTeachingQualificationException e) {
+                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            }
         } else if (first_name != null) {
             professors = professorService.getProfessorsByName(first_name);
         } else {
@@ -54,23 +59,30 @@ public class ProfessorController {
     }
 
     @PostMapping()
-    public ResponseEntity<ProfessorDTO> createProfessor(
-            @RequestBody ProfessorDTO professorDTO) {
+    public ResponseEntity<?> createProfessor(@RequestBody ProfessorDTO professorDTO) {
         try {
             ProfessorDTO createdProfessor = professorService.createProfessor(professorDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(createdProfessor);
         } catch (DuplicateEmailException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        } catch (InvalidAssociationException | InvalidTeachingQualificationException e) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
         }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProfessorDTO> updateProfessor(
+    public ResponseEntity<?> updateProfessor(
             @PathVariable Long id,
             @RequestBody ProfessorDTO professorDTO) {
-        return professorService.updateProfessor(id, professorDTO)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        try {
+            return professorService.updateProfessor(id, professorDTO)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        } catch (DuplicateEmailException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        } catch (InvalidAssociationException | InvalidTeachingQualificationException e) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+        }
     }
 
     @DeleteMapping("/{id}")

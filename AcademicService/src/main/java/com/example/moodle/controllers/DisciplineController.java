@@ -1,6 +1,7 @@
 package com.example.moodle.controllers;
 
 import com.example.moodle.dto.DisciplineDTO;
+import com.example.moodle.exceptions.*;
 import com.example.moodle.services.DisciplineService;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.Link;
@@ -26,14 +27,18 @@ public class DisciplineController {
     }
 
     @GetMapping
-    public ResponseEntity<Optional<Object>> getAllDisciplines(
+    public ResponseEntity<?> getAllDisciplines(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String type,
             @RequestParam(required = false) String category) {
         Optional<List<DisciplineDTO>> disciplinePage;
         if (type != null && category != null) {
-            disciplinePage = disciplineService.getDisciplinesByTypeAndCategory(type, category);
+            try {
+                disciplinePage = disciplineService.getDisciplinesByTypeAndCategory(type, category);
+            } catch (InvalidDisciplineTypeException | InvalidDisciplineCategoryException e) {
+                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            }
         } else {
             disciplinePage = disciplineService.getAllDisciplines(page, size);
         }
@@ -51,7 +56,7 @@ public class DisciplineController {
     }
 
     @PutMapping("/{code}")
-    public ResponseEntity<DisciplineDTO> createOrUpdateDiscipline(
+    public ResponseEntity<?> createOrUpdateDiscipline(
             @PathVariable String code,
             @RequestBody DisciplineDTO disciplineDTO) {
         disciplineDTO.setCode(code);
@@ -65,6 +70,11 @@ public class DisciplineController {
             }
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        } catch (InvalidProfessorIdException |
+                 InvalidDisciplineTypeException |
+                 InvalidDisciplineCategoryException |
+                 InvalidExamTypeException e) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
         }
     }
 

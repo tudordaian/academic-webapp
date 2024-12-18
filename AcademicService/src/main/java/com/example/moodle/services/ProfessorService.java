@@ -7,6 +7,8 @@ import com.example.moodle.entities.Professor;
 import com.example.moodle.enums.AssociationType;
 import com.example.moodle.enums.TeachingQualification;
 import com.example.moodle.exceptions.DuplicateEmailException;
+import com.example.moodle.exceptions.InvalidAssociationException;
+import com.example.moodle.exceptions.InvalidTeachingQualificationException;
 import com.example.moodle.repositories.ProfessorRepository;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +32,11 @@ public class ProfessorService {
     }
 
     public List<ProfessorDTO> getProfessorsByQualification(String qualification) {
+        try {
+            TeachingQualification.valueOf(qualification);
+        } catch (IllegalArgumentException e) {
+            throw new InvalidTeachingQualificationException("Invalid teaching qualification: " + qualification);
+        }
         return professorRepository.findByTeachingQualification(TeachingQualification.valueOf(qualification))
                 .stream()
                 .map(ProfessorDTO::new)
@@ -62,9 +69,7 @@ public class ProfessorService {
     }
 
     public ProfessorDTO createProfessor(ProfessorDTO professorDTO) {
-        if (professorRepository.existsByEmail(professorDTO.getEmail())) {
-            throw new DuplicateEmailException("Email already exists: " + professorDTO.getEmail());
-        }
+        validateInput(professorDTO);
         Professor professor = new Professor();
         professor.setFirstName(professorDTO.getFirstName());
         professor.setLastName(professorDTO.getLastName());
@@ -78,6 +83,7 @@ public class ProfessorService {
     }
 
     public Optional<ProfessorDTO> updateProfessor(Long id, ProfessorDTO professorDTO) {
+        validateInput(professorDTO);
         return professorRepository.findById(id).map(professor -> {
             professor.setFirstName(professorDTO.getFirstName());
             professor.setLastName(professorDTO.getLastName());
@@ -97,6 +103,22 @@ public class ProfessorService {
             return true;
         } else {
             return false;
+        }
+    }
+
+    public void validateInput(ProfessorDTO professorDTO) {
+        if (professorRepository.existsByEmail(professorDTO.getEmail())) {
+            throw new DuplicateEmailException("Email already exists: " + professorDTO.getEmail());
+        }
+        try {
+            TeachingQualification.valueOf(professorDTO.getTeachingQualification());
+        } catch (IllegalArgumentException e) {
+            throw new InvalidTeachingQualificationException("Invalid teaching qualification: " + professorDTO.getTeachingQualification());
+        }
+        try {
+            AssociationType.valueOf(professorDTO.getAssociationType());
+        } catch (IllegalArgumentException e) {
+            throw new InvalidAssociationException("Invalid association type: " + professorDTO.getAssociationType());
         }
     }
 }

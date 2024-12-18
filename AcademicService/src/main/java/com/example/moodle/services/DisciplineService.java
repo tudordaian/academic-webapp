@@ -4,9 +4,8 @@ import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.entities.Discipline;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
-import com.example.moodle.enums.DisciplineCategory;
-import com.example.moodle.enums.DisciplineType;
-import com.example.moodle.enums.ExamType;
+import com.example.moodle.enums.*;
+import com.example.moodle.exceptions.*;
 import com.example.moodle.repositories.DisciplineRepository;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -43,6 +42,16 @@ public class DisciplineService {
     }
 
     public Optional<List<DisciplineDTO>> getDisciplinesByTypeAndCategory(String type, String category) {
+        try {
+            DisciplineType.valueOf(type);
+        } catch (IllegalArgumentException e) {
+            throw new InvalidDisciplineTypeException("Invalid discipline type: " + type);
+        }
+        try {
+            DisciplineCategory.valueOf(category);
+        } catch (IllegalArgumentException e) {
+            throw new InvalidDisciplineCategoryException("Invalid discipline category: " + category);
+        }
         List<DisciplineDTO> disciplines = disciplineRepository.findByDisciplineTypeAndDisciplineCategory(
                         DisciplineType.valueOf(type), DisciplineCategory.valueOf(category))
                 .stream()
@@ -52,6 +61,7 @@ public class DisciplineService {
     }
 
     public DisciplineDTO createOrUpdateDiscipline(String code, DisciplineDTO disciplineDTO) {
+        validateInput(disciplineDTO);
         Discipline discipline = disciplineRepository.findByCode(code).orElseGet(Discipline::new);
         discipline.setCode(code);
         discipline.setDisciplineName(disciplineDTO.getDisciplineName());
@@ -61,7 +71,7 @@ public class DisciplineService {
         discipline.setExamType(ExamType.valueOf(disciplineDTO.getExamType()));
 
         Professor professor = professorService.getProfessorEntityById(disciplineDTO.getDisciplineOwnerId())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId()));
+                .orElseThrow(() -> new InvalidProfessorIdException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId()));
         discipline.setDisciplineOwner(professor);
         professor.addDiscipline(discipline);
         professorService.save(professor);
@@ -86,6 +96,24 @@ public class DisciplineService {
             return true;
         } else {
             return false;
+        }
+    }
+
+    public void validateInput(DisciplineDTO disciplineDTO) {
+        try {
+            DisciplineType.valueOf(disciplineDTO.getDisciplineType());
+        } catch (IllegalArgumentException e) {
+            throw new InvalidDisciplineTypeException("Invalid discipline type: " + disciplineDTO.getDisciplineType());
+        }
+        try {
+            DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory());
+        } catch (IllegalArgumentException e) {
+            throw new InvalidDisciplineCategoryException("Invalid discipline category: " + disciplineDTO.getDisciplineCategory());
+        }
+        try {
+            ExamType.valueOf(disciplineDTO.getExamType());
+        } catch (IllegalArgumentException e) {
+            throw new InvalidExamTypeException("Invalid exam type: " + disciplineDTO.getExamType());
         }
     }
 }

@@ -50,16 +50,6 @@ public class Discipline {
     @ManyToMany(mappedBy = "disciplines")
     private Set<Student> students = new HashSet<>();
 
-    public Discipline(DisciplineDTO disciplineDTO, Professor disciplineOwner) {
-        this.code = disciplineDTO.getCode();
-        this.disciplineOwner = disciplineOwner;
-        this.disciplineName = disciplineDTO.getDisciplineName();
-        this.studyYear = disciplineDTO.getStudyYear();
-        this.disciplineType = DisciplineType.valueOf(disciplineDTO.getDisciplineType());
-        this.disciplineCategory = DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory());
-        this.examType = ExamType.valueOf(disciplineDTO.getExamType());
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

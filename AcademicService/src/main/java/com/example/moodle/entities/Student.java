@@ -49,15 +49,6 @@ public class Student {
         inverseJoinColumns = @JoinColumn(name = "discipline_code"))
     private Set<Discipline> disciplines = new HashSet<>();
 
-    public Student(StudentDTO studentDTO) {
-        this.id = studentDTO.getId();
-        this.firstName = studentDTO.getFirstName();
-        this.lastName = studentDTO.getLastName();
-        this.email = studentDTO.getEmail();
-        this.academicDegree = AcademicDegree.valueOf(studentDTO.getAcademicDegree());
-        this.studyYear = studentDTO.getStudyYear();
-        this.group = studentDTO.getGroup();
-    }
 
     @Override
     public boolean equals(Object o) {

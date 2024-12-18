@@ -67,7 +67,6 @@ public class StudentService {
 
     public Optional<StudentDTO> updateStudent(Long id, StudentDTO studentDTO) {
         validateInput(studentDTO);
-
         return studentRepository.findById(id).map(student -> {
             student.setFirstName(studentDTO.getFirstName());
             student.setLastName(studentDTO.getLastName());

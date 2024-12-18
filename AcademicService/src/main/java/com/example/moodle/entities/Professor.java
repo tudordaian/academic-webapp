@@ -49,16 +49,6 @@ public class Professor {
             orphanRemoval = true)
     private List<Discipline> disciplines;
 
-    public Professor(ProfessorDTO professorDTO) {
-        this.id = professorDTO.getId();
-        this.firstName = professorDTO.getFirstName();
-        this.lastName = professorDTO.getLastName();
-        this.email = professorDTO.getEmail();
-        this.teachingQualification = TeachingQualification.valueOf(professorDTO.getTeachingQualification());
-        this.associationType = AssociationType.valueOf(professorDTO.getAssociationType());
-        this.affiliation = professorDTO.getAffiliation();
-    }
-
     public void addDiscipline(Discipline discipline) {
         disciplines.add(discipline);
         discipline.setDisciplineOwner(this);
