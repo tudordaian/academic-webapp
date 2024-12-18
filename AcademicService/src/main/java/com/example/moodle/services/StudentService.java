@@ -5,7 +5,7 @@ import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Student;
 import com.example.moodle.enums.AcademicDegree;
-import com.example.moodle.exceptions.DuplicateEmailException;
+import com.example.moodle.exceptions.*;
 import com.example.moodle.repositories.StudentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -50,9 +50,8 @@ public class StudentService {
     }
 
     public StudentDTO createStudent(StudentDTO studentDTO) {
-        if(studentRepository.existsByEmail(studentDTO.getEmail())) {
-            throw new DuplicateEmailException("Email already exists: " + studentDTO.getEmail());
-        }
+        validateInput(studentDTO);
+
         Student student = new Student();
         student.setFirstName(studentDTO.getFirstName());
         student.setLastName(studentDTO.getLastName());
@@ -67,6 +66,8 @@ public class StudentService {
     }
 
     public Optional<StudentDTO> updateStudent(Long id, StudentDTO studentDTO) {
+        validateInput(studentDTO);
+
         return studentRepository.findById(id).map(student -> {
             student.setFirstName(studentDTO.getFirstName());
             student.setLastName(studentDTO.getLastName());
@@ -86,6 +87,27 @@ public class StudentService {
             return true;
         } else {
             return false;
+        }
+    }
+
+    public void validateInput(StudentDTO studentDTO) {
+        if(studentRepository.existsByEmail(studentDTO.getEmail())) {
+            throw new DuplicateEmailException("Email already exists: " + studentDTO.getEmail());
+        }
+        if(studentDTO.getGroup() < 1101 || studentDTO.getGroup() > 1511) {
+            throw new InvalidGroupNumberException("Invalid group number: " + studentDTO.getGroup());
+        }
+        if(studentDTO.getStudyYear() < 1 || studentDTO.getStudyYear() > 5) {
+            throw new InvalidStudyYearException("Invalid study year: " + studentDTO.getStudyYear());
+        }
+        if((studentDTO.getStudyYear() <= 4 && !studentDTO.getAcademicDegree().equals(AcademicDegree.BACHELOR.toString())) ||
+                (studentDTO.getStudyYear() == 5 && !studentDTO.getAcademicDegree().equals(AcademicDegree.MASTER.toString()))) {
+            throw new YearDoesNotMatchDegreeException("Study year does not match degree: study year: " +
+                    studentDTO.getStudyYear() + ", degree: " + studentDTO.getAcademicDegree());
+        }
+        if(studentDTO.getStudyYear() != (studentDTO.getGroup() / 100) % 10) {
+            throw new YearDoesNotMatchGroupException("Study year does not match group: study year: " +
+                    studentDTO.getStudyYear() + ", group: " + studentDTO.getGroup());
         }
     }
 }

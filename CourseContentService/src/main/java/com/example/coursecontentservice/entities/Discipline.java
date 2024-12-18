@@ -15,7 +15,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.util.List;
 import java.util.Map;
 
-//TODO vezi daca o sa te incurce mai tare @JsonInclude
 
 @Document(collection = "disciplines")
 @Getter

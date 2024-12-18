@@ -3,7 +3,7 @@ package com.example.moodle.controllers;
 
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.StudentDTO;
-import com.example.moodle.exceptions.DuplicateEmailException;
+import com.example.moodle.exceptions.*;
 import com.example.moodle.services.StudentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,21 +41,37 @@ public class StudentController {
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
+    // TODO paseaza stringul erorilor in response
     @PostMapping
-    public ResponseEntity<StudentDTO> createStudent(@RequestBody StudentDTO studentDTO) {
+    public ResponseEntity<?> createStudent(@RequestBody StudentDTO studentDTO) {
         try {
             StudentDTO createdStudent = studentService.createStudent(studentDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(createdStudent);
         } catch (DuplicateEmailException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        } catch (InvalidGroupNumberException |
+                 InvalidStudyYearException |
+                 YearDoesNotMatchGroupException |
+                 YearDoesNotMatchDegreeException e) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
         }
     }
 
+    // TODO paseaza stringul erorilor in response
     @PutMapping("/{id}")
-    public ResponseEntity<StudentDTO> updateStudent(@PathVariable Long id, @RequestBody StudentDTO studentDTO) {
-        return studentService.updateStudent(id, studentDTO)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    public ResponseEntity<?> updateStudent(@PathVariable Long id, @RequestBody StudentDTO studentDTO) {
+        try {
+            return studentService.updateStudent(id, studentDTO)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        } catch (DuplicateEmailException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        } catch (InvalidGroupNumberException |
+                 InvalidStudyYearException |
+                 YearDoesNotMatchGroupException |
+                 YearDoesNotMatchDegreeException e) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+        }
     }
 
     @DeleteMapping("/{id}")

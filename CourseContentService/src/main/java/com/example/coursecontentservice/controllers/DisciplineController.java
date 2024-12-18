@@ -121,7 +121,6 @@ public class DisciplineController {
         }
     }
 
-    //TODO FA SA SE STEARGA SI FISIERELE ASOCIATE ODATA CU APELUL ACESTUI ENDPOINT
     @DeleteMapping
     public ResponseEntity<Void> deleteDiscipline(@RequestParam String code) {
         if(disciplineService.deleteDisciplineByCode(code)) {
