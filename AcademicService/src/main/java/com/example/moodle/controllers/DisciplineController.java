@@ -32,7 +32,7 @@ public class DisciplineController {
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String type,
             @RequestParam(required = false) String category) {
-        Optional<List<DisciplineDTO>> disciplinePage;
+        List<DisciplineDTO> disciplinePage;
         if (type != null && category != null) {
             try {
                 disciplinePage = disciplineService.getDisciplinesByTypeAndCategory(type, category);
@@ -42,9 +42,9 @@ public class DisciplineController {
         } else {
             disciplinePage = disciplineService.getAllDisciplines(page, size);
         }
-        Optional<Object> resources = Optional.ofNullable(disciplinePage.get()
+        Object resources = disciplinePage
                 .stream()
-                .map(this::toEntityModel));
+                .map(this::toEntityModel);
         return ResponseEntity.ok(resources);
     }
 

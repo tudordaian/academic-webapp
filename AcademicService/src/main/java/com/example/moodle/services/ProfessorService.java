@@ -52,16 +52,16 @@ public class ProfessorService {
                 .map(entity -> mapper.mapEntityToDto(entity, ProfessorDTO::new));
     }
 
+    public Optional<List<DisciplineDTO>> getDisciplinesByProfessorId(Long id) {
+        List<DisciplineDTO> disciplines = professorRepository.findDisciplinesByProfessorId(id);
+        return disciplines.isEmpty() ? Optional.empty() : Optional.of(disciplines);
+    }
+
     public List<ProfessorDTO> getProfessorsByName(String name) {
         return professorRepository.findByNameContainingIgnoreCase(name)
                 .stream()
                 .map(ProfessorDTO::new)
                 .collect(Collectors.toList());
-    }
-
-    public Optional<List<DisciplineDTO>> getDisciplinesByProfessorId(Long id) {
-        List<DisciplineDTO> disciplines = professorRepository.findDisciplinesByProfessorId(id);
-        return disciplines.isEmpty() ? Optional.empty() : Optional.of(disciplines);
     }
 
     public void save(Professor professor) {

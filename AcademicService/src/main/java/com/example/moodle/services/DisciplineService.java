@@ -29,11 +29,10 @@ public class DisciplineService {
         this.studentService = studentService;
     }
 
-    public Optional<List<DisciplineDTO>> getAllDisciplines(int page, int size) {
-        List<DisciplineDTO> disciplines = disciplineRepository.findAll(PageRequest.of(page, size)).stream()
+    public List<DisciplineDTO> getAllDisciplines(int page, int size) {
+        return disciplineRepository.findAll(PageRequest.of(page, size)).stream()
                 .map(DisciplineDTO::new)
                 .collect(Collectors.toList());
-        return Optional.of(disciplines);
     }
 
     public Optional<DisciplineDTO> getDisciplineByCode(String code) {
@@ -41,7 +40,7 @@ public class DisciplineService {
                 .map(discipline -> mapper.mapEntityToDto(discipline, DisciplineDTO::new));
     }
 
-    public Optional<List<DisciplineDTO>> getDisciplinesByTypeAndCategory(String type, String category) {
+    public List<DisciplineDTO> getDisciplinesByTypeAndCategory(String type, String category) {
         try {
             DisciplineType.valueOf(type);
         } catch (IllegalArgumentException e) {
@@ -52,12 +51,11 @@ public class DisciplineService {
         } catch (IllegalArgumentException e) {
             throw new InvalidDisciplineCategoryException("Invalid discipline category: " + category);
         }
-        List<DisciplineDTO> disciplines = disciplineRepository.findByDisciplineTypeAndDisciplineCategory(
+        return disciplineRepository.findByDisciplineTypeAndDisciplineCategory(
                         DisciplineType.valueOf(type), DisciplineCategory.valueOf(category))
                 .stream()
                 .map(DisciplineDTO::new)
                 .collect(Collectors.toList());
-        return Optional.of(disciplines);
     }
 
     public DisciplineDTO createOrUpdateDiscipline(String code, DisciplineDTO disciplineDTO) {
