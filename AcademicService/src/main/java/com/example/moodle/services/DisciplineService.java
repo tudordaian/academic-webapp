@@ -1,6 +1,7 @@
 package com.example.moodle.services;
 
 import com.example.moodle.dto.DisciplineDTO;
+import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.Discipline;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
@@ -38,6 +39,11 @@ public class DisciplineService {
     public Optional<DisciplineDTO> getDisciplineByCode(String code) {
         return disciplineRepository.findByCode(code)
                 .map(discipline -> mapper.mapEntityToDto(discipline, DisciplineDTO::new));
+    }
+
+    public Optional<List<StudentDTO>> getStudentsByDisciplineCode(String code) {
+        List<StudentDTO> students = disciplineRepository.findStudentsByDisciplineCode(code);
+        return students.isEmpty() ? Optional.empty() : Optional.of(students);
     }
 
     public List<DisciplineDTO> getDisciplinesByTypeAndCategory(String type, String category) {

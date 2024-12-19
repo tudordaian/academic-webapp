@@ -1,11 +1,11 @@
 package com.example.moodle.controllers;
 
 import com.example.moodle.dto.DisciplineDTO;
+import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.*;
 import com.example.moodle.services.DisciplineService;
+import com.example.moodle.utils.HateoasUtil;
 import org.springframework.hateoas.EntityModel;
-import org.springframework.hateoas.Link;
-import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +13,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/academicdb/disciplines")
@@ -43,15 +44,22 @@ public class DisciplineController {
         }
         Object resources = disciplinePage
                 .stream()
-                .map(this::toEntityModel);
+                .map(HateoasUtil::toDisciplineEntityModel);
         return ResponseEntity.ok(resources);
     }
 
     @GetMapping("/{code}")
     public ResponseEntity<EntityModel<DisciplineDTO>> getDisciplineByCode(@PathVariable String code) {
         return disciplineService.getDisciplineByCode(code)
-                .map(this::toEntityModel)
+                .map(HateoasUtil::toDisciplineEntityModel)
                 .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+    @GetMapping("/{code}/students")
+    public ResponseEntity<List<StudentDTO>> getStudentsByDisciplineCode(@PathVariable String code) {
+        Optional<List<StudentDTO>> students = disciplineService.getStudentsByDisciplineCode(code);
+        return students.map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
@@ -94,19 +102,5 @@ public class DisciplineController {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-    }
-
-    private EntityModel<DisciplineDTO> toEntityModel(DisciplineDTO disciplineDTO) {
-        // Mongo link
-        String mongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + disciplineDTO.getCode();
-        Link mongoLink = Link.of(mongoUrl).withRel("mongo");
-        // Self link
-        Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .getDisciplineByCode(disciplineDTO.getCode())).withSelfRel();
-        // Parent link
-        Link parentLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                        .getAllDisciplines(0, 10, null, null)).withRel("parent")
-                        .expand();
-        return EntityModel.of(disciplineDTO, mongoLink, selfLink, parentLink);
     }
 }

@@ -2,18 +2,21 @@ package com.example.moodle.controllers;
 
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.ProfessorDTO;
+import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.exceptions.InvalidAssociationException;
 import com.example.moodle.exceptions.InvalidTeachingQualificationException;
+import com.example.moodle.services.DisciplineService;
 import com.example.moodle.services.ProfessorService;
+import com.example.moodle.utils.HateoasUtil;
 import org.springframework.hateoas.EntityModel;
-import org.springframework.hateoas.Link;
-import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 
@@ -21,23 +24,37 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/academicdb/professors")
 public class ProfessorController {
     private final ProfessorService professorService;
+    private final DisciplineService disciplineService;
 
-    public ProfessorController(ProfessorService professorService) {
+    public ProfessorController(ProfessorService professorService, DisciplineService disciplineService) {
         this.professorService = professorService;
+        this.disciplineService = disciplineService;
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<EntityModel<ProfessorDTO>> getProfessorById(@PathVariable Long id) {
         return professorService.getProfessorById(id)
-                .map(this::toEntityModel)
+                .map(HateoasUtil::toProfessorEntityModel)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
     @GetMapping("/{id}/disciplines")
-    public ResponseEntity<List<DisciplineDTO>> getDisciplinesByProfessorId(@PathVariable Long id) {
+    public ResponseEntity<List<EntityModel<DisciplineDTO>>> getDisciplinesByProfessorId(@PathVariable Long id) {
         return professorService.getDisciplinesByProfessorId(id)
-                .map(ResponseEntity::ok)
+                .map(disciplines -> {
+                    List<EntityModel<DisciplineDTO>> resources = disciplines.stream()
+                            .map(HateoasUtil::toDisciplineEntityModelForProfessor)
+                            .collect(Collectors.toList());
+                    return ResponseEntity.ok(resources);
+                })
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+    @GetMapping("/disciplines/{code}/students")
+    public ResponseEntity<List<StudentDTO>> getStudentsByDisciplineCode(@PathVariable String code) {
+        Optional<List<StudentDTO>> students = disciplineService.getStudentsByDisciplineCode(code);
+        return students.map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
@@ -61,7 +78,7 @@ public class ProfessorController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         List<EntityModel<ProfessorDTO>> resources = professors.stream()
-                .map(this::toEntityModel)
+                .map(HateoasUtil::toProfessorEntityModel)
                 .collect(Collectors.toList());
         return ResponseEntity.ok(resources);
     }
@@ -100,17 +117,5 @@ public class ProfessorController {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-    }
-
-    private EntityModel<ProfessorDTO> toEntityModel(ProfessorDTO professorDTO) {
-        // Self link
-        Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
-                .getProfessorById(Long.valueOf(professorDTO.getId()))).withSelfRel();
-        // Parent link
-        Link parentLink = Link.of("http://localhost:8080/api/academicdb/professors").withRel("parent");
-        // Professor's disciplines link
-        Link disciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
-                .getDisciplinesByProfessorId(Long.valueOf(professorDTO.getId()))).withRel("disciplines");
-        return EntityModel.of(professorDTO, selfLink, parentLink, disciplinesLink);
     }
 }
