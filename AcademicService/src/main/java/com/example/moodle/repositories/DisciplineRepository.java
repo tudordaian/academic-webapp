@@ -1,5 +1,6 @@
 package com.example.moodle.repositories;
 
+import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.Discipline;
 import com.example.moodle.enums.DisciplineCategory;
 import com.example.moodle.enums.DisciplineType;
@@ -17,4 +18,7 @@ public interface DisciplineRepository extends JpaRepository<Discipline, Long> {
 
     @Query("SELECT d FROM Discipline d WHERE d.disciplineType = :type AND d.disciplineCategory = :category")
     List<Discipline> findByDisciplineTypeAndDisciplineCategory(DisciplineType type, DisciplineCategory category);
+
+    @Query("SELECT new com.example.moodle.dto.StudentDTO(s) FROM Discipline d JOIN d.students s WHERE d.code = :disciplineCode")
+    List<StudentDTO> findStudentsByDisciplineCode(String disciplineCode);
 }

@@ -6,11 +6,15 @@ import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.exceptions.InvalidAssociationException;
 import com.example.moodle.exceptions.InvalidTeachingQualificationException;
 import com.example.moodle.services.ProfessorService;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.Link;
+import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 @RestController
@@ -23,8 +27,9 @@ public class ProfessorController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProfessorDTO> getProfessorById(@PathVariable Long id) {
+    public ResponseEntity<EntityModel<ProfessorDTO>> getProfessorById(@PathVariable Long id) {
         return professorService.getProfessorById(id)
+                .map(this::toEntityModel)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
@@ -55,7 +60,10 @@ public class ProfessorController {
         if (professors.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-        return ResponseEntity.ok(professors);
+        List<EntityModel<ProfessorDTO>> resources = professors.stream()
+                .map(this::toEntityModel)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(resources);
     }
 
     @PostMapping()
@@ -92,5 +100,17 @@ public class ProfessorController {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
+    }
+
+    private EntityModel<ProfessorDTO> toEntityModel(ProfessorDTO professorDTO) {
+        // Self link
+        Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
+                .getProfessorById(Long.valueOf(professorDTO.getId()))).withSelfRel();
+        // Parent link
+        Link parentLink = Link.of("http://localhost:8080/api/academicdb/professors").withRel("parent");
+        // Professor's disciplines link
+        Link disciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
+                .getDisciplinesByProfessorId(Long.valueOf(professorDTO.getId()))).withRel("disciplines");
+        return EntityModel.of(professorDTO, selfLink, parentLink, disciplinesLink);
     }
 }

@@ -13,7 +13,6 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/academicdb/disciplines")
@@ -49,8 +48,9 @@ public class DisciplineController {
     }
 
     @GetMapping("/{code}")
-    public ResponseEntity<DisciplineDTO> getDisciplineByCode(@PathVariable String code) {
+    public ResponseEntity<EntityModel<DisciplineDTO>> getDisciplineByCode(@PathVariable String code) {
         return disciplineService.getDisciplineByCode(code)
+                .map(this::toEntityModel)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
@@ -98,7 +98,7 @@ public class DisciplineController {
 
     private EntityModel<DisciplineDTO> toEntityModel(DisciplineDTO disciplineDTO) {
         // Mongo link
-        String mongoUrl = "http://localhost:8081/api/mongodb/disciplines/" + disciplineDTO.getCode();
+        String mongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + disciplineDTO.getCode();
         Link mongoLink = Link.of(mongoUrl).withRel("mongo");
         // Self link
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
