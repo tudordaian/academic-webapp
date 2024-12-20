@@ -10,6 +10,7 @@ import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.exceptions.InvalidAssociationException;
 import com.example.moodle.exceptions.InvalidTeachingQualificationException;
 import com.example.moodle.repositories.ProfessorRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,8 +26,8 @@ public class ProfessorService {
         this.professorRepository = professorRepository;
     }
 
-    public List<ProfessorDTO> getAllProfessors() {
-        return professorRepository.findAll().stream()
+    public List<ProfessorDTO> getAllProfessors(int page, int size) {
+        return professorRepository.findAll(PageRequest.of(page, size)).stream()
                 .map(ProfessorDTO::new)
                 .collect(Collectors.toList());
     }

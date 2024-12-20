@@ -31,6 +31,33 @@ public class ProfessorController {
         this.disciplineService = disciplineService;
     }
 
+    @GetMapping
+    public ResponseEntity<?> getAllProfessors(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String qualification,
+            @RequestParam(required = false) String first_name) {
+        List<ProfessorDTO> professors;
+        if (qualification != null) {
+            try {
+                professors = professorService.getProfessorsByQualification(qualification);
+            } catch (InvalidTeachingQualificationException e) {
+                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            }
+        } else if (first_name != null) {
+            professors = professorService.getProfessorsByName(first_name);
+        } else {
+            professors = professorService.getAllProfessors(page, size);
+        }
+        if (professors.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        List<EntityModel<ProfessorDTO>> resources = professors.stream()
+                .map(HateoasUtil::toProfessorEntityModel)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(resources);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<EntityModel<ProfessorDTO>> getProfessorById(@PathVariable Long id) {
         return professorService.getProfessorById(id)
@@ -56,31 +83,6 @@ public class ProfessorController {
         Optional<List<StudentDTO>> students = disciplineService.getStudentsByDisciplineCode(code);
         return students.map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
-    }
-
-    @GetMapping
-    public ResponseEntity<?> getAllProfessors(
-            @RequestParam(required = false) String qualification,
-            @RequestParam(required = false) String first_name) {
-        List<ProfessorDTO> professors;
-        if (qualification != null) {
-            try {
-                professors = professorService.getProfessorsByQualification(qualification);
-            } catch (InvalidTeachingQualificationException e) {
-                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
-            }
-        } else if (first_name != null) {
-            professors = professorService.getProfessorsByName(first_name);
-        } else {
-            professors = professorService.getAllProfessors();
-        }
-        if (professors.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-        List<EntityModel<ProfessorDTO>> resources = professors.stream()
-                .map(HateoasUtil::toProfessorEntityModel)
-                .collect(Collectors.toList());
-        return ResponseEntity.ok(resources);
     }
 
     @PostMapping()

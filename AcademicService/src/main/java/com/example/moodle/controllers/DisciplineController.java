@@ -42,6 +42,9 @@ public class DisciplineController {
         } else {
             disciplinePage = disciplineService.getAllDisciplines(page, size);
         }
+        if(disciplinePage.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
         Object resources = disciplinePage
                 .stream()
                 .map(HateoasUtil::toDisciplineEntityModel);

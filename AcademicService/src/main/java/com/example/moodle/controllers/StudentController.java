@@ -6,6 +6,8 @@ import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.*;
 import com.example.moodle.services.StudentService;
 import com.example.moodle.utils.HateoasUtil;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
 
 @RestController
 @RequestMapping("/api/academicdb/students")
@@ -24,9 +27,18 @@ public class StudentController {
         this.studentService = studentService;
     }
 
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved students"),
+            @ApiResponse(responseCode = "404", description = "No students found")
+    })
     @GetMapping
-    public ResponseEntity<?> getAllStudents() {
-        List<StudentDTO> students = studentService.getAllStudents();
+    public ResponseEntity<?> getAllStudents(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        List<StudentDTO> students = studentService.getAllStudents(page, size);
+        if(students.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
         List<EntityModel<StudentDTO>> resources = students.stream()
                 .map(HateoasUtil::toStudentEntityModel)
                 .collect(Collectors.toList());

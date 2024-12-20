@@ -7,6 +7,7 @@ import com.example.moodle.entities.Student;
 import com.example.moodle.enums.AcademicDegree;
 import com.example.moodle.exceptions.*;
 import com.example.moodle.repositories.StudentRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,8 +24,8 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public List<StudentDTO> getAllStudents() {
-        return studentRepository.findAll().stream()
+    public List<StudentDTO> getAllStudents(int page, int size) {
+        return studentRepository.findAll(PageRequest.of(page, size)).stream()
                 .map(StudentDTO::new)
                 .collect(Collectors.toList());
     }
