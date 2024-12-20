@@ -27,10 +27,6 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Successfully retrieved students"),
-            @ApiResponse(responseCode = "404", description = "No students found")
-    })
     @GetMapping
     public ResponseEntity<?> getAllStudents(
             @RequestParam(defaultValue = "0") int page,
