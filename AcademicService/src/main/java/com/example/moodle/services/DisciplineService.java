@@ -68,18 +68,26 @@ public class DisciplineService {
         validateInput(disciplineDTO);
         Discipline discipline = disciplineRepository.findByCode(code).orElseGet(Discipline::new);
         discipline.setCode(code);
-        discipline.setDisciplineName(disciplineDTO.getDisciplineName());
-        discipline.setStudyYear(disciplineDTO.getStudyYear());
-        discipline.setDisciplineType(DisciplineType.valueOf(disciplineDTO.getDisciplineType()));
-        discipline.setDisciplineCategory(DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory()));
-        discipline.setExamType(ExamType.valueOf(disciplineDTO.getExamType()));
-
+        if (disciplineDTO.getDisciplineName() != null) {
+            discipline.setDisciplineName(disciplineDTO.getDisciplineName());
+        }
+        if (disciplineDTO.getStudyYear() != 0) {
+            discipline.setStudyYear(disciplineDTO.getStudyYear());
+        }
+        if (disciplineDTO.getDisciplineType() != null) {
+            discipline.setDisciplineType(DisciplineType.valueOf(disciplineDTO.getDisciplineType()));
+        }
+        if (disciplineDTO.getDisciplineCategory() != null) {
+            discipline.setDisciplineCategory(DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory()));
+        }
+        if (disciplineDTO.getExamType() != null) {
+            discipline.setExamType(ExamType.valueOf(disciplineDTO.getExamType()));
+        }
         Professor professor = professorService.getProfessorEntityById(disciplineDTO.getDisciplineOwnerId())
                 .orElseThrow(() -> new InvalidProfessorIdException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId()));
         discipline.setDisciplineOwner(professor);
         professor.addDiscipline(discipline);
         professorService.save(professor);
-
         Discipline savedDiscipline = disciplineRepository.save(discipline);
         studentService.addDisciplineToStudentsByStudyYear(savedDiscipline.getCode(), savedDiscipline.getStudyYear());
 

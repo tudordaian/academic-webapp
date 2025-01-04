@@ -1,6 +1,5 @@
 package com.example.moodle.entities;
 
-import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.enums.DisciplineCategory;
 import com.example.moodle.enums.DisciplineType;
 import com.example.moodle.enums.ExamType;

@@ -1,6 +1,5 @@
 package com.example.moodle.entities;
 
-import com.example.moodle.dto.ProfessorDTO;
 import com.example.moodle.enums.AssociationType;
 import com.example.moodle.enums.TeachingQualification;
 import jakarta.persistence.*;

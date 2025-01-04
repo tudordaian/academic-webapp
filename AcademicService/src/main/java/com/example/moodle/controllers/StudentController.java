@@ -6,8 +6,6 @@ import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.*;
 import com.example.moodle.services.StudentService;
 import com.example.moodle.utils.HateoasUtil;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -50,10 +48,15 @@ public class StudentController {
     }
 
     @GetMapping("/{id}/disciplines")
-    public ResponseEntity<List<DisciplineDTO>> getDisciplnesByStudentId(@PathVariable Long id) {
+    public ResponseEntity<List<EntityModel<DisciplineDTO>>> getDisciplnesByStudentId(@PathVariable Long id) {
         Optional<List<DisciplineDTO>> disciplines = studentService.getDisciplinesByStudentId(id);
-        return disciplines.map(ResponseEntity::ok)
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+        if (disciplines.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        List<EntityModel<DisciplineDTO>> resources = disciplines.get().stream()
+                .map(HateoasUtil::toMongoDisciplineEntityModel)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(resources);
     }
 
     @PostMapping

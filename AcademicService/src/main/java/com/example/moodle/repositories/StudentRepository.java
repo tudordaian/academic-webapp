@@ -19,6 +19,9 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Student s JOIN s.disciplines d WHERE s.id = :studentId")
     List<DisciplineDTO> findDisciplinesByStudentId(Long studentId);
 
+    @Query("SELECT s.id FROM Student s WHERE s.email LIKE %:email%")
+    Long findIdByEmail(@Param("email") String email);
+
     // Adaug asocierea in tabela student_discipline (ManyToMany) cand creez o disciplina noua
     @Modifying
     @Transactional

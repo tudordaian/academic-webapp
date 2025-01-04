@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package IdmService;
+
+option java_outer_classname = "IDMServiceProto";
+
+service IDMService {
+  rpc Authenticate (AuthRequest) returns (AuthResponse);
+  rpc ValidateToken (TokenRequest) returns (TokenResponse);
+  rpc DestroyToken (TokenRequest) returns (DestroyResponse);
+}
+
+message AuthRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  string token = 1;
+}
+
+message TokenRequest {
+  string token = 1;
+}
+
+message TokenResponse {
+  bool valid = 1;
+  bool expired = 2;
+  bool success = 3;
+  string sub = 4;
+  string role = 5;
+}
+
+message DestroyResponse {
+  bool success = 1;
+}

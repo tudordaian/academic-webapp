@@ -35,6 +35,10 @@ public class StudentService {
                 .map(entity -> mapper.mapEntityToDto(entity, StudentDTO::new));
     }
 
+    public Long findIdByEmail(String email) {
+        return studentRepository.findIdByEmail(email);
+    }
+
     public Optional<List<DisciplineDTO>> getDisciplinesByStudentId(Long id) {
         List<DisciplineDTO> disciplines = studentRepository.findDisciplinesByStudentId(id);
         return disciplines.isEmpty() ? Optional.empty() : Optional.of(disciplines);
@@ -67,14 +71,25 @@ public class StudentService {
     }
 
     public Optional<StudentDTO> updateStudent(Long id, StudentDTO studentDTO) {
-        validateInput(studentDTO);
         return studentRepository.findById(id).map(student -> {
-            student.setFirstName(studentDTO.getFirstName());
-            student.setLastName(studentDTO.getLastName());
-            student.setEmail(studentDTO.getEmail());
-            student.setAcademicDegree(AcademicDegree.valueOf(studentDTO.getAcademicDegree()));
-            student.setStudyYear(studentDTO.getStudyYear());
-            student.setGroup(studentDTO.getGroup());
+            if (studentDTO.getFirstName() != null) {
+                student.setFirstName(studentDTO.getFirstName());
+            }
+            if (studentDTO.getLastName() != null) {
+                student.setLastName(studentDTO.getLastName());
+            }
+            if (studentDTO.getEmail() != null) {
+                student.setEmail(studentDTO.getEmail());
+            }
+            if (studentDTO.getAcademicDegree() != null) {
+                student.setAcademicDegree(AcademicDegree.valueOf(studentDTO.getAcademicDegree()));
+            }
+            if (studentDTO.getStudyYear() != 0) {
+                student.setStudyYear(studentDTO.getStudyYear());
+            }
+            if (studentDTO.getGroup() != 0) {
+                student.setGroup(studentDTO.getGroup());
+            }
 
             studentRepository.save(student);
             return new StudentDTO(student);

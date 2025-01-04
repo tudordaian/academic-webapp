@@ -86,12 +86,24 @@ public class ProfessorService {
     public Optional<ProfessorDTO> updateProfessor(Long id, ProfessorDTO professorDTO) {
         validateInput(professorDTO);
         return professorRepository.findById(id).map(professor -> {
-            professor.setFirstName(professorDTO.getFirstName());
-            professor.setLastName(professorDTO.getLastName());
-            professor.setEmail(professorDTO.getEmail());
-            professor.setTeachingQualification(TeachingQualification.valueOf(professorDTO.getTeachingQualification()));
-            professor.setAssociationType(AssociationType.valueOf(professorDTO.getAssociationType()));
-            professor.setAffiliation(professorDTO.getAffiliation());
+            if (professorDTO.getFirstName() != null) {
+                professor.setFirstName(professorDTO.getFirstName());
+            }
+            if (professorDTO.getLastName() != null) {
+                professor.setLastName(professorDTO.getLastName());
+            }
+            if (professorDTO.getEmail() != null) {
+                professor.setEmail(professorDTO.getEmail());
+            }
+            if (professorDTO.getTeachingQualification() != null) {
+                professor.setTeachingQualification(TeachingQualification.valueOf(professorDTO.getTeachingQualification()));
+            }
+            if (professorDTO.getAssociationType() != null) {
+                professor.setAssociationType(AssociationType.valueOf(professorDTO.getAssociationType()));
+            }
+            if (professorDTO.getAffiliation() != null) {
+                professor.setAffiliation(professorDTO.getAffiliation());
+            }
 
             Professor savedProfessor = professorRepository.save(professor);
             return new ProfessorDTO(savedProfessor);

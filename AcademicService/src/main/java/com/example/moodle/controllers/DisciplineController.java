@@ -32,6 +32,7 @@ public class DisciplineController {
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String type,
             @RequestParam(required = false) String category) {
+
         List<DisciplineDTO> disciplinePage;
         if (type != null && category != null) {
             try {

@@ -4,8 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class MoodleApplication {
+public class AcademicServiceApplication {
 	public static void main(String[] args) {
-		SpringApplication.run(MoodleApplication.class, args);
+		SpringApplication.run(AcademicServiceApplication.class, args);
 	}
 }

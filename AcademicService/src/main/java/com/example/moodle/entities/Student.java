@@ -1,6 +1,5 @@
 package com.example.moodle.entities;
 
-import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.enums.AcademicDegree;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
