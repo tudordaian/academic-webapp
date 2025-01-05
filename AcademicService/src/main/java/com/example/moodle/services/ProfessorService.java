@@ -2,6 +2,7 @@ package com.example.moodle.services;
 
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.ProfessorDTO;
+import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
 import com.example.moodle.enums.AssociationType;
@@ -9,6 +10,7 @@ import com.example.moodle.enums.TeachingQualification;
 import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.exceptions.InvalidAssociationException;
 import com.example.moodle.exceptions.InvalidTeachingQualificationException;
+import com.example.moodle.repositories.DisciplineRepository;
 import com.example.moodle.repositories.ProfessorRepository;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -20,10 +22,13 @@ import java.util.stream.Collectors;
 @Service
 public class ProfessorService {
     private final ProfessorRepository professorRepository;
+    private final DisciplineRepository disciplineRepository;
     private final GenericMapper<ProfessorDTO, Professor> mapper = new GenericMapper<>();
 
-    public ProfessorService(ProfessorRepository professorRepository) {
+    public ProfessorService(ProfessorRepository professorRepository,
+                            DisciplineRepository disciplineRepository) {
         this.professorRepository = professorRepository;
+        this.disciplineRepository = disciplineRepository;
     }
 
     public List<ProfessorDTO> getAllProfessors(int page, int size) {
@@ -48,9 +53,22 @@ public class ProfessorService {
         return professorRepository.findById(id);
     }
 
+    public Optional<ProfessorDTO> getProfessorByUsername(String username) {
+        return professorRepository.findByEmail(username)
+                .map(entity -> mapper.mapEntityToDto(entity, ProfessorDTO::new));
+    }
+
     public Optional<ProfessorDTO> getProfessorById(long id) {
         return professorRepository.findById(id)
                 .map(entity -> mapper.mapEntityToDto(entity, ProfessorDTO::new));
+    }
+
+    public Long findIdByEmail(String email) {
+        return professorRepository.findIdByEmail(email);
+    }
+
+    public boolean ownsDiscipline(Long professorId, String disciplineCode) {
+        return disciplineRepository.existsByDisciplineOwnerIdAndCode(professorId, disciplineCode);
     }
 
     public Optional<List<DisciplineDTO>> getDisciplinesByProfessorId(Long id) {

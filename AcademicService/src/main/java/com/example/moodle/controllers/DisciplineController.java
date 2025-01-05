@@ -67,17 +67,14 @@ public class DisciplineController {
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    @PutMapping("/{code}")
-    public ResponseEntity<?> createOrUpdateDiscipline(
-            @PathVariable String code,
-            @RequestBody DisciplineDTO disciplineDTO) {
-        disciplineDTO.setCode(code);
+    @PutMapping
+    public ResponseEntity<?> createOrUpdateDiscipline(@RequestBody DisciplineDTO disciplineDTO) {
         try {
-            if (disciplineService.getDisciplineByCode(code).isPresent()) {
-                DisciplineDTO updatedDiscipline = disciplineService.createOrUpdateDiscipline(code, disciplineDTO);
+            if (disciplineService.getDisciplineByCode(disciplineDTO.getCode()).isPresent()) {
+                DisciplineDTO updatedDiscipline = disciplineService.createOrUpdateDiscipline(disciplineDTO);
                 return ResponseEntity.ok(updatedDiscipline);
             } else {
-                DisciplineDTO createdDiscipline = disciplineService.createOrUpdateDiscipline(code, disciplineDTO);
+                DisciplineDTO createdDiscipline = disciplineService.createOrUpdateDiscipline(disciplineDTO);
                 return ResponseEntity.status(HttpStatus.CREATED).body(createdDiscipline);
             }
         } catch (IllegalArgumentException e) {

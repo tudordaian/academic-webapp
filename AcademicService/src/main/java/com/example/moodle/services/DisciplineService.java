@@ -64,10 +64,10 @@ public class DisciplineService {
                 .collect(Collectors.toList());
     }
 
-    public DisciplineDTO createOrUpdateDiscipline(String code, DisciplineDTO disciplineDTO) {
+    public DisciplineDTO createOrUpdateDiscipline(DisciplineDTO disciplineDTO) {
         validateInput(disciplineDTO);
-        Discipline discipline = disciplineRepository.findByCode(code).orElseGet(Discipline::new);
-        discipline.setCode(code);
+        Discipline discipline = disciplineRepository.findByCode(disciplineDTO.getCode()).orElseGet(Discipline::new);
+        discipline.setCode(disciplineDTO.getCode());
         if (disciplineDTO.getDisciplineName() != null) {
             discipline.setDisciplineName(disciplineDTO.getDisciplineName());
         }

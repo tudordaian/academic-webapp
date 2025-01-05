@@ -10,11 +10,16 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Long> {
+
     List<Student> findAll();
+
     boolean existsByEmail(String email);
+
+    Optional<Student> findByEmail(String email);
 
     @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Student s JOIN s.disciplines d WHERE s.id = :studentId")
     List<DisciplineDTO> findDisciplinesByStudentId(Long studentId);
@@ -38,9 +43,15 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
             "WHERE d.study_year = :studyYear", nativeQuery = true)
     void addDisciplinesToNewStudent(@Param("studentId") Long studentId, @Param("studyYear") int studyYear);
 
-    // Sterg asocierea din student_discipline inainte sa sterg disciplina insasi
+    // Sterg asocierea din student_discipline inainte sa sterg DISCIPLINA insasi
     @Modifying
     @Transactional
     @Query(value = "DELETE FROM student_discipline WHERE discipline_code = :disciplineCode", nativeQuery = true)
     void deleteAssociationsByDisciplineCode(@Param("disciplineCode") String disciplineCode);
+
+    // Sterg asocierea din student_discipline inainte sa sterg STUDENTUL insasi
+    @Modifying
+    @Transactional
+    @Query(value = "DELETE FROM student_discipline WHERE student_id = :studentId", nativeQuery = true)
+    void deleteAssociationsByStudentId(@Param("studentId") Long studentId);
 }

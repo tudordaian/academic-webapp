@@ -30,6 +30,11 @@ public class StudentService {
                 .collect(Collectors.toList());
     }
 
+    public Optional<StudentDTO> getStudentByUsername(String username) {
+        return studentRepository.findByEmail(username)
+                .map(entity -> mapper.mapEntityToDto(entity, StudentDTO::new));
+    }
+
     public Optional<StudentDTO> getStudentById(Long id) {
         return studentRepository.findById(id)
                 .map(entity -> mapper.mapEntityToDto(entity, StudentDTO::new));
@@ -71,33 +76,41 @@ public class StudentService {
     }
 
     public Optional<StudentDTO> updateStudent(Long id, StudentDTO studentDTO) {
+        validateInput(studentDTO);
         return studentRepository.findById(id).map(student -> {
+            boolean studyYearChanged = false;
+
             if (studentDTO.getFirstName() != null) {
                 student.setFirstName(studentDTO.getFirstName());
             }
             if (studentDTO.getLastName() != null) {
                 student.setLastName(studentDTO.getLastName());
             }
-            if (studentDTO.getEmail() != null) {
-                student.setEmail(studentDTO.getEmail());
-            }
             if (studentDTO.getAcademicDegree() != null) {
                 student.setAcademicDegree(AcademicDegree.valueOf(studentDTO.getAcademicDegree()));
             }
-            if (studentDTO.getStudyYear() != 0) {
+            if (studentDTO.getStudyYear() != null && !studentDTO.getStudyYear().equals(student.getStudyYear())) {
                 student.setStudyYear(studentDTO.getStudyYear());
+                studyYearChanged = true;
             }
-            if (studentDTO.getGroup() != 0) {
+            if (studentDTO.getGroup() != null) {
                 student.setGroup(studentDTO.getGroup());
             }
 
-            studentRepository.save(student);
-            return new StudentDTO(student);
+            Student savedStudent = studentRepository.save(student);
+
+            if (studyYearChanged) {
+                studentRepository.deleteAssociationsByStudentId(id);
+                studentRepository.addDisciplinesToNewStudent(id, student.getStudyYear());
+            }
+
+            return new StudentDTO(savedStudent);
         });
     }
 
     public boolean deleteStudent(Long id) {
         if (studentRepository.existsById(id)) {
+            studentRepository.deleteAssociationsByStudentId(id);
             studentRepository.deleteById(id);
             return true;
         } else {

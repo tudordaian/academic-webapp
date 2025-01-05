@@ -13,8 +13,12 @@ import java.util.Optional;
 
 @Repository
 public interface DisciplineRepository extends JpaRepository<Discipline, Long> {
+
     List<Discipline> findAll();
+
     Optional<Discipline> findByCode(String code);
+
+    boolean existsByDisciplineOwnerIdAndCode(Long professorId, String code);
 
     @Query("SELECT d FROM Discipline d WHERE d.disciplineType = :type AND d.disciplineCategory = :category")
     List<Discipline> findByDisciplineTypeAndDisciplineCategory(DisciplineType type, DisciplineCategory category);

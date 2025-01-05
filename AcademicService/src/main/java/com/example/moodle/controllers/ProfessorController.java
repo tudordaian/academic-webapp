@@ -58,6 +58,14 @@ public class ProfessorController {
         return ResponseEntity.ok(resources);
     }
 
+    @GetMapping("/user")
+    public ResponseEntity<EntityModel<ProfessorDTO>> getProfessorByUsername(@RequestParam String username) {
+        return professorService.getProfessorByUsername(username)
+                .map(HateoasUtil::toProfessorEntityModel)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<EntityModel<ProfessorDTO>> getProfessorById(@PathVariable Long id) {
         return professorService.getProfessorById(id)
@@ -78,7 +86,7 @@ public class ProfessorController {
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    @GetMapping("/disciplines/{code}/students")
+    @GetMapping("{id}/disciplines/{code}/students")
     public ResponseEntity<List<StudentDTO>> getStudentsByDisciplineCode(@PathVariable String code) {
         Optional<List<StudentDTO>> students = disciplineService.getStudentsByDisciplineCode(code);
         return students.map(ResponseEntity::ok)

@@ -18,8 +18,8 @@ public class StudentDTO {
     private String lastName;
     private String email;
     private String academicDegree;
-    private int studyYear;
-    private int group;
+    private Integer studyYear;
+    private Integer group;
 
     public StudentDTO(Student student) {
         this.id = student.getId();

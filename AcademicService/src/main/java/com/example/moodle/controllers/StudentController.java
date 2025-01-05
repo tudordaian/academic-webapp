@@ -39,6 +39,14 @@ public class StudentController {
         return ResponseEntity.ok(resources);
     }
 
+    @GetMapping("/user")
+    public ResponseEntity<EntityModel<StudentDTO>> getStudentByUsername(@RequestParam String username) {
+        return studentService.getStudentByUsername(username)
+                .map(HateoasUtil::toStudentEntityModel)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<EntityModel<StudentDTO>> getStudentById(@PathVariable Long id) {
         return studentService.getStudentById(id)
