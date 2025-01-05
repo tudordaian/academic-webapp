@@ -95,6 +95,9 @@ public class HateoasUtil {
     }
 
     public static EntityModel<DisciplineDTO> toDisciplineEntityModelForProfessor(DisciplineDTO disciplineDTO) {
+        // Mongo link
+        String mongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + disciplineDTO.getCode();
+        Link mongoLink = Link.of(mongoUrl).withRel("mongo").withType("GET");
         // Self link
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .getDisciplinesByProfessorId((long) disciplineDTO.getDisciplineOwnerId()))
@@ -113,6 +116,6 @@ public class HateoasUtil {
         // Delete link
         Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                 .deleteDiscipline(disciplineDTO.getCode())).withRel("delete").withType("DELETE");
-        return EntityModel.of(disciplineDTO, selfLink, parentLink, disciplinesStudentsLink, updateLink, deleteLink);
+        return EntityModel.of(disciplineDTO, mongoLink, selfLink, parentLink, disciplinesStudentsLink, updateLink, deleteLink);
     }
 }
