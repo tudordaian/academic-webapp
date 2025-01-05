@@ -110,9 +110,6 @@ public class ProfessorService {
             if (professorDTO.getLastName() != null) {
                 professor.setLastName(professorDTO.getLastName());
             }
-            if (professorDTO.getEmail() != null) {
-                professor.setEmail(professorDTO.getEmail());
-            }
             if (professorDTO.getTeachingQualification() != null) {
                 professor.setTeachingQualification(TeachingQualification.valueOf(professorDTO.getTeachingQualification()));
             }
@@ -138,18 +135,22 @@ public class ProfessorService {
     }
 
     public void validateInput(ProfessorDTO professorDTO) {
-        if (professorRepository.existsByEmail(professorDTO.getEmail())) {
+        if (professorDTO.getEmail() != null && professorRepository.existsByEmail(professorDTO.getEmail())) {
             throw new DuplicateEmailException("Email already exists: " + professorDTO.getEmail());
         }
-        try {
-            TeachingQualification.valueOf(professorDTO.getTeachingQualification());
-        } catch (IllegalArgumentException e) {
-            throw new InvalidTeachingQualificationException("Invalid teaching qualification: " + professorDTO.getTeachingQualification());
+        if (professorDTO.getTeachingQualification() != null) {
+            try {
+                TeachingQualification.valueOf(professorDTO.getTeachingQualification());
+            } catch (IllegalArgumentException e) {
+                throw new InvalidTeachingQualificationException("Invalid teaching qualification: " + professorDTO.getTeachingQualification());
+            }
         }
-        try {
-            AssociationType.valueOf(professorDTO.getAssociationType());
-        } catch (IllegalArgumentException e) {
-            throw new InvalidAssociationException("Invalid association type: " + professorDTO.getAssociationType());
+        if (professorDTO.getAssociationType() != null) {
+            try {
+                AssociationType.valueOf(professorDTO.getAssociationType());
+            } catch (IllegalArgumentException e) {
+                throw new InvalidAssociationException("Invalid association type: " + professorDTO.getAssociationType());
+            }
         }
     }
 }

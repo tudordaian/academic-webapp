@@ -99,6 +99,7 @@ public class StudentService {
 
             Student savedStudent = studentRepository.save(student);
 
+            // Daca schimb anul de studiu actualizez si disciplinele asociate studentului
             if (studyYearChanged) {
                 studentRepository.deleteAssociationsByStudentId(id);
                 studentRepository.addDisciplinesToNewStudent(id, student.getStudyYear());
@@ -119,23 +120,27 @@ public class StudentService {
     }
 
     public void validateInput(StudentDTO studentDTO) {
-        if(studentRepository.existsByEmail(studentDTO.getEmail())) {
+        if (studentDTO.getEmail() != null && studentRepository.existsByEmail(studentDTO.getEmail())) {
             throw new DuplicateEmailException("Email already exists: " + studentDTO.getEmail());
         }
-        if(studentDTO.getGroup() < 1101 || studentDTO.getGroup() > 1511) {
+        if (studentDTO.getGroup() != null && (studentDTO.getGroup() < 1101 || studentDTO.getGroup() > 1511)) {
             throw new InvalidGroupNumberException("Invalid group number: " + studentDTO.getGroup());
         }
-        if(studentDTO.getStudyYear() < 1 || studentDTO.getStudyYear() > 5) {
+        if (studentDTO.getStudyYear() != null && (studentDTO.getStudyYear() < 1 || studentDTO.getStudyYear() > 5)) {
             throw new InvalidStudyYearException("Invalid study year: " + studentDTO.getStudyYear());
         }
-        if((studentDTO.getStudyYear() <= 4 && !studentDTO.getAcademicDegree().equals(AcademicDegree.BACHELOR.toString())) ||
-                (studentDTO.getStudyYear() == 5 && !studentDTO.getAcademicDegree().equals(AcademicDegree.MASTER.toString()))) {
-            throw new YearDoesNotMatchDegreeException("Study year does not match degree: study year: " +
-                    studentDTO.getStudyYear() + ", degree: " + studentDTO.getAcademicDegree());
+        if (studentDTO.getStudyYear() != null && studentDTO.getAcademicDegree() != null) {
+            if ((studentDTO.getStudyYear() <= 4 && !studentDTO.getAcademicDegree().equals(AcademicDegree.BACHELOR.toString())) ||
+                    (studentDTO.getStudyYear() == 5 && !studentDTO.getAcademicDegree().equals(AcademicDegree.MASTER.toString()))) {
+                throw new YearDoesNotMatchDegreeException("Study year does not match degree: study year: " +
+                        studentDTO.getStudyYear() + ", degree: " + studentDTO.getAcademicDegree());
+            }
         }
-        if(studentDTO.getStudyYear() != (studentDTO.getGroup() / 100) % 10) {
-            throw new YearDoesNotMatchGroupException("Study year does not match group: study year: " +
-                    studentDTO.getStudyYear() + ", group: " + studentDTO.getGroup());
+        if (studentDTO.getStudyYear() != null && studentDTO.getGroup() != null) {
+            if (studentDTO.getStudyYear() != (studentDTO.getGroup() / 100) % 10) {
+                throw new YearDoesNotMatchGroupException("Study year does not match group: study year: " +
+                        studentDTO.getStudyYear() + ", group: " + studentDTO.getGroup());
+            }
         }
     }
 }

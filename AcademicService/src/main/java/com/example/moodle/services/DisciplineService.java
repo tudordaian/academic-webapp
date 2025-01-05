@@ -112,20 +112,26 @@ public class DisciplineService {
     }
 
     public void validateInput(DisciplineDTO disciplineDTO) {
-        try {
-            DisciplineType.valueOf(disciplineDTO.getDisciplineType());
-        } catch (IllegalArgumentException e) {
-            throw new InvalidDisciplineTypeException("Invalid discipline type: " + disciplineDTO.getDisciplineType());
+        if (disciplineDTO.getDisciplineType() != null) {
+            try {
+                DisciplineType.valueOf(disciplineDTO.getDisciplineType());
+            } catch (IllegalArgumentException e) {
+                throw new InvalidDisciplineTypeException("Invalid discipline type: " + disciplineDTO.getDisciplineType());
+            }
         }
-        try {
-            DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory());
-        } catch (IllegalArgumentException e) {
-            throw new InvalidDisciplineCategoryException("Invalid discipline category: " + disciplineDTO.getDisciplineCategory());
+        if (disciplineDTO.getDisciplineCategory() != null) {
+            try {
+                DisciplineCategory.valueOf(disciplineDTO.getDisciplineCategory());
+            } catch (IllegalArgumentException e) {
+                throw new InvalidDisciplineCategoryException("Invalid discipline category: " + disciplineDTO.getDisciplineCategory());
+            }
         }
-        try {
-            ExamType.valueOf(disciplineDTO.getExamType());
-        } catch (IllegalArgumentException e) {
-            throw new InvalidExamTypeException("Invalid exam type: " + disciplineDTO.getExamType());
+        if (disciplineDTO.getExamType() != null) {
+            try {
+                ExamType.valueOf(disciplineDTO.getExamType());
+            } catch (IllegalArgumentException e) {
+                throw new InvalidExamTypeException("Invalid exam type: " + disciplineDTO.getExamType());
+            }
         }
     }
 }
