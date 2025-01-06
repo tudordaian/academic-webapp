@@ -17,7 +17,7 @@ public class HateoasUtil {
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(StudentController.class)
                 .getStudentById(Long.valueOf(studentDTO.getId()))).withSelfRel().withType("GET");
         // Parent link
-        Link parentLink = Link.of("http://localhost:8080/api/academicdb/students?page=0&size=10")
+        Link parentLink = Link.of("http://localhost:8080/api/academicdb/students/all?page=0&size=10")
                 .withRel("parent").withType("GET");
         // Student's disciplines link
         Link disciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(StudentController.class)
@@ -34,7 +34,7 @@ public class HateoasUtil {
         return EntityModel.of(studentDTO, selfLink, parentLink, disciplinesLink, postLink, updateLink, deleteLink);
     }
 
-    public static EntityModel<DisciplineDTO> toDisciplineEntityModel(DisciplineDTO disciplineDTO) {
+    public static EntityModel<DisciplineDTO> toDisciplineEntityModel(DisciplineDTO disciplineDTO, Long professorId) {
         // Mongo link
         String mongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + disciplineDTO.getCode();
         Link mongoLink = Link.of(mongoUrl).withRel("mongo").withType("GET");
@@ -44,17 +44,17 @@ public class HateoasUtil {
         // Parent link
         Link parentLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                         .getAllDisciplines(0, 10, null, null)).withRel("parent")
-                        .expand().withType("GET");
+                .expand().withType("GET");
         // Discipline's students link
         String disciplinesStudentsUrl = "http://localhost:8080/api/academicdb/disciplines/" + disciplineDTO.getCode() + "/students";
         Link disciplinesStudentsLink = Link.of(disciplinesStudentsUrl)
                 .withRel("discipline's students").withType("GET");
         // Post link
         Link postLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .createOrUpdateDiscipline(disciplineDTO)).withRel("create").withType("POST");
+                .createOrUpdateDiscipline(professorId, disciplineDTO)).withRel("create").withType("POST");
         // Update link
         Link updateLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .createOrUpdateDiscipline(disciplineDTO)).withRel("update").withType("PUT");
+                .createOrUpdateDiscipline(professorId, disciplineDTO)).withRel("update").withType("PUT");
         // Delete link
         Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                 .deleteDiscipline(disciplineDTO.getCode())).withRel("delete").withType("DELETE");
@@ -74,7 +74,7 @@ public class HateoasUtil {
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .getProfessorById(Long.valueOf(professorDTO.getId()))).withSelfRel().withType("GET");
         // Parent link
-        Link parentLink = Link.of("http://localhost:8080/api/academicdb/professors")
+        Link parentLink = Link.of("http://localhost:8080/api/academicdb/professors/all?page=0&size=10")
                 .withRel("parent").withType("GET");
         // Professor's disciplines link
         Link disciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
@@ -111,7 +111,7 @@ public class HateoasUtil {
                 + disciplineDTO.getCode() + "/students").withRel("students").withType("GET");
         // Update link
         Link updateLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .createOrUpdateDiscipline(disciplineDTO))
+                .createOrUpdateDiscipline(disciplineDTO.getDisciplineOwnerId(), disciplineDTO))
                 .withRel("update").withType("PUT");
         // Delete link
         Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)

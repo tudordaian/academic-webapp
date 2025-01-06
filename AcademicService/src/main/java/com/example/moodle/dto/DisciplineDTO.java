@@ -14,7 +14,7 @@ import lombok.Setter;
 public class DisciplineDTO {
     @Id
     private String code;
-    private int disciplineOwnerId;
+    private Long disciplineOwnerId;
     private String disciplineName;
     private int studyYear;
     private String disciplineType;
@@ -23,7 +23,7 @@ public class DisciplineDTO {
 
     public DisciplineDTO(Discipline discipline) {
         this.code = discipline.getCode();
-        this.disciplineOwnerId = discipline.getDisciplineOwner().getId();
+        this.disciplineOwnerId = Long.valueOf(discipline.getDisciplineOwner().getId());
         this.disciplineName = discipline.getDisciplineName();
         this.studyYear = discipline.getStudyYear();
         this.disciplineType = String.valueOf(discipline.getDisciplineType());

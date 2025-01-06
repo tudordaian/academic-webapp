@@ -31,23 +31,17 @@ public class ProfessorController {
         this.disciplineService = disciplineService;
     }
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<?> getAllProfessors(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String qualification,
             @RequestParam(required = false) String first_name) {
         List<ProfessorDTO> professors;
-        if (qualification != null) {
-            try {
-                professors = professorService.getProfessorsByQualification(qualification);
-            } catch (InvalidTeachingQualificationException e) {
-                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
-            }
-        } else if (first_name != null) {
-            professors = professorService.getProfessorsByName(first_name);
-        } else {
-            professors = professorService.getAllProfessors(page, size);
+        try {
+            professors = professorService.getAllProfessors(page, size, qualification, first_name);
+        } catch (InvalidTeachingQualificationException e) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
         }
         if (professors.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();

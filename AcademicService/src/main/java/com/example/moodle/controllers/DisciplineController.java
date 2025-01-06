@@ -14,6 +14,7 @@ import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/academicdb/disciplines")
@@ -26,7 +27,7 @@ public class DisciplineController {
         this.restTemplate = restTemplate;
     }
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<?> getAllDisciplines(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
@@ -48,14 +49,16 @@ public class DisciplineController {
         }
         Object resources = disciplinePage
                 .stream()
-                .map(HateoasUtil::toDisciplineEntityModel);
+                .map(disciplineDTO -> HateoasUtil.toDisciplineEntityModel(disciplineDTO, disciplineDTO.getDisciplineOwnerId()))
+                .collect(Collectors.toList());
         return ResponseEntity.ok(resources);
     }
+
 
     @GetMapping("/{code}")
     public ResponseEntity<EntityModel<DisciplineDTO>> getDisciplineByCode(@PathVariable String code) {
         return disciplineService.getDisciplineByCode(code)
-                .map(HateoasUtil::toDisciplineEntityModel)
+                .map(disciplineDTO -> HateoasUtil.toDisciplineEntityModel(disciplineDTO, disciplineDTO.getDisciplineOwnerId()))
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
@@ -67,14 +70,14 @@ public class DisciplineController {
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    @PutMapping
-    public ResponseEntity<?> createOrUpdateDiscipline(@RequestBody DisciplineDTO disciplineDTO) {
+    @PutMapping("/{id}")
+    public ResponseEntity<?> createOrUpdateDiscipline(@PathVariable Long id, @RequestBody DisciplineDTO disciplineDTO) {
         try {
             if (disciplineService.getDisciplineByCode(disciplineDTO.getCode()).isPresent()) {
-                DisciplineDTO updatedDiscipline = disciplineService.createOrUpdateDiscipline(disciplineDTO);
+                DisciplineDTO updatedDiscipline = disciplineService.createOrUpdateDiscipline(id, disciplineDTO);
                 return ResponseEntity.ok(updatedDiscipline);
             } else {
-                DisciplineDTO createdDiscipline = disciplineService.createOrUpdateDiscipline(disciplineDTO);
+                DisciplineDTO createdDiscipline = disciplineService.createOrUpdateDiscipline(id, disciplineDTO);
                 return ResponseEntity.status(HttpStatus.CREATED).body(createdDiscipline);
             }
         } catch (IllegalArgumentException e) {

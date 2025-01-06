@@ -64,7 +64,7 @@ public class DisciplineService {
                 .collect(Collectors.toList());
     }
 
-    public DisciplineDTO createOrUpdateDiscipline(DisciplineDTO disciplineDTO) {
+    public DisciplineDTO createOrUpdateDiscipline(Long professorId, DisciplineDTO disciplineDTO) {
         validateInput(disciplineDTO);
         Discipline discipline = disciplineRepository.findByCode(disciplineDTO.getCode()).orElseGet(Discipline::new);
         discipline.setCode(disciplineDTO.getCode());
@@ -83,8 +83,8 @@ public class DisciplineService {
         if (disciplineDTO.getExamType() != null) {
             discipline.setExamType(ExamType.valueOf(disciplineDTO.getExamType()));
         }
-        Professor professor = professorService.getProfessorEntityById(disciplineDTO.getDisciplineOwnerId())
-                .orElseThrow(() -> new InvalidProfessorIdException("Invalid disciplineOwnerId: " + disciplineDTO.getDisciplineOwnerId()));
+        Professor professor = professorService.getProfessorEntityById(professorId)
+                .orElseThrow(() -> new InvalidProfessorIdException("Invalid disciplineOwnerId: " + professorId));
         discipline.setDisciplineOwner(professor);
         professor.addDiscipline(discipline);
         professorService.save(professor);

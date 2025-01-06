@@ -2,7 +2,6 @@ package com.example.moodle.services;
 
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.ProfessorDTO;
-import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.entities.GenericMapper;
 import com.example.moodle.entities.Professor;
 import com.example.moodle.enums.AssociationType;
@@ -12,6 +11,7 @@ import com.example.moodle.exceptions.InvalidAssociationException;
 import com.example.moodle.exceptions.InvalidTeachingQualificationException;
 import com.example.moodle.repositories.DisciplineRepository;
 import com.example.moodle.repositories.ProfessorRepository;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -31,20 +31,28 @@ public class ProfessorService {
         this.disciplineRepository = disciplineRepository;
     }
 
-    public List<ProfessorDTO> getAllProfessors(int page, int size) {
-        return professorRepository.findAll(PageRequest.of(page, size)).stream()
-                .map(ProfessorDTO::new)
-                .collect(Collectors.toList());
-    }
-
-    public List<ProfessorDTO> getProfessorsByQualification(String qualification) {
-        try {
-            TeachingQualification.valueOf(qualification);
-        } catch (IllegalArgumentException e) {
-            throw new InvalidTeachingQualificationException("Invalid teaching qualification: " + qualification);
+    public List<ProfessorDTO> getAllProfessors(int page, int size, String qualification, String firstName) {
+        Page<Professor> professorPage;
+        if (qualification != null && !qualification.isEmpty()) {
+            try {
+                TeachingQualification.valueOf(qualification);
+            } catch (IllegalArgumentException e) {
+                throw new InvalidTeachingQualificationException("Invalid teaching qualification: " + qualification);
+            }
+            if (firstName != null && !firstName.isEmpty()) {
+                professorPage = professorRepository.findByTeachingQualificationAndFirstNameContainingIgnoreCase(
+                        TeachingQualification.valueOf(qualification), firstName, PageRequest.of(page, size));
+            } else {
+                professorPage = professorRepository.findByTeachingQualification(
+                        TeachingQualification.valueOf(qualification), PageRequest.of(page, size));
+            }
+        } else if (firstName != null && !firstName.isEmpty()) {
+            professorPage = professorRepository.findByNameContainingIgnoreCase(firstName, PageRequest.of(page, size));
+        } else {
+            professorPage = professorRepository.findAll(PageRequest.of(page, size));
         }
-        return professorRepository.findByTeachingQualification(TeachingQualification.valueOf(qualification))
-                .stream()
+        List<Professor> professors = professorPage.getContent();
+        return professors.stream()
                 .map(ProfessorDTO::new)
                 .collect(Collectors.toList());
     }
@@ -76,12 +84,6 @@ public class ProfessorService {
         return disciplines.isEmpty() ? Optional.empty() : Optional.of(disciplines);
     }
 
-    public List<ProfessorDTO> getProfessorsByName(String name) {
-        return professorRepository.findByNameContainingIgnoreCase(name)
-                .stream()
-                .map(ProfessorDTO::new)
-                .collect(Collectors.toList());
-    }
 
     public void save(Professor professor) {
         professorRepository.save(professor);
