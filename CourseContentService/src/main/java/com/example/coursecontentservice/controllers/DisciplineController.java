@@ -1,13 +1,16 @@
 package com.example.coursecontentservice.controllers;
 
 import com.example.coursecontentservice.dto.DisciplineDTO;
+import com.example.coursecontentservice.utils.HateoasUtil;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.io.Resource;
 import com.example.coursecontentservice.services.DisciplineService;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
@@ -19,8 +22,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/mongodb/disciplines")
+@SecurityRequirement(name = "bearerAuth")
 public class DisciplineController {
+
     private final DisciplineService disciplineService;
+
     private final RestTemplate restTemplate;    // Pentru a face request-uri catre celalalt serviciu REST
 
     public DisciplineController(DisciplineService disciplineService, RestTemplate restTemplate) {
@@ -29,16 +35,16 @@ public class DisciplineController {
     }
 
     @GetMapping
-    public ResponseEntity<DisciplineDTO> getDisciplineByCode(@RequestParam String code) {
+    public ResponseEntity<EntityModel<DisciplineDTO>> getDisciplineByCode(@RequestParam String code) {
         DisciplineDTO disciplineDTO = disciplineService.findByCode(code);
         if(disciplineDTO != null) {
-            return ResponseEntity.ok(disciplineDTO);
+            return ResponseEntity.ok(HateoasUtil.toDisciplineEntityModel(disciplineDTO));
         } else {
             return ResponseEntity.notFound().build();
         }
     }
 
-    @GetMapping("/file")
+    @GetMapping("/file/{code}")
     public ResponseEntity<Resource> getFile(@RequestParam String filename) {
         Resource resource = disciplineService.downloadFile(filename);
         if (resource != null) {
@@ -50,18 +56,29 @@ public class DisciplineController {
         }
     }
 
-    @PostMapping
-    public ResponseEntity<DisciplineDTO> createDiscipline(@RequestBody DisciplineDTO disciplineDTO) {
-        // Preiau codul disciplinei din DTO si creez URL-ul pentru a face un request catre celalalt serviciu REST
+    @PostMapping("/{code}")
+    public ResponseEntity<EntityModel<DisciplineDTO>> createDiscipline(@RequestBody DisciplineDTO disciplineDTO, HttpServletRequest request) {
+
+        // Preiau codul disciplinei din DTO si creez URL ul pentru a face un request catre celalalt serviciu REST
         String disciplineCode = disciplineDTO.getCode();
         String url = "http://localhost:8080/api/academicdb/disciplines/" + disciplineCode;
 
-        // Trimit un GET catre celalalt serviciu sa verific daca exista disciplina corespunzatoare
-        try {
-            restTemplate.getForObject(url, DisciplineDTO.class);
-        } catch (HttpClientErrorException.NotFound e) {
-            // Daca nu exista disciplina cu acest cod, returnez 404
-            return ResponseEntity.notFound().build();
+        // Preiau tokenul jwt din headerul requestului
+        String token = request.getHeader("Authorization");
+        if (token != null && token.startsWith("Bearer ")) {
+            token = token.substring(7);
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Bearer " + token);
+            HttpEntity<String> httpEntity = new HttpEntity<>(headers);
+
+            // Trimit un GET catre celalalt serviciu sa verific daca exista disciplina corespunzatoare
+            try {
+                restTemplate.exchange(url, HttpMethod.GET, httpEntity, DisciplineDTO.class);
+            } catch (HttpClientErrorException.NotFound e) {
+                return ResponseEntity.notFound().build();
+            }
+        } else {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
         // Verific daca nu cumva exista deja o disciplina cu acest cod in Mongo
@@ -69,26 +86,26 @@ public class DisciplineController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
         } else {
             DisciplineDTO createdDiscipline = disciplineService.createDiscipline(disciplineDTO);
-            return ResponseEntity.ok(createdDiscipline);
+            return ResponseEntity.ok(HateoasUtil.toDisciplineEntityModel(createdDiscipline));
         }
     }
 
 
     @PatchMapping(value = "/{code}", consumes = {"application/json"})
-    public ResponseEntity<DisciplineDTO> updateDiscipline(
+    public ResponseEntity<EntityModel<DisciplineDTO>> updateDiscipline(
             @PathVariable String code,
             @RequestBody DisciplineDTO disciplineDTO) {
         DisciplineDTO updatedDiscipline = disciplineService.updateDiscipline(code, disciplineDTO);
         if (updatedDiscipline != null) {
-            return ResponseEntity.ok(updatedDiscipline);
+            return ResponseEntity.ok(HateoasUtil.toDisciplineEntityModel(updatedDiscipline));
         } else {
             return ResponseEntity.notFound().build();
         }
     }
 
-    @PostMapping("/upload")
+    @PostMapping("/upload/{code}")
     public ResponseEntity<String> uploadFiles(
-            @RequestParam("code") String code,
+            @PathVariable String code,
             @RequestPart(value = "course_files", required = false) List<MultipartFile> courseFiles,
             @RequestPart(value = "course_titles", required = false) String courseTitlesJson,
             @RequestPart(value = "lab_files", required = false) List<MultipartFile> labFiles,
@@ -121,12 +138,21 @@ public class DisciplineController {
         }
     }
 
-    @DeleteMapping
+    @DeleteMapping("/delete")
     public ResponseEntity<Void> deleteDiscipline(@RequestParam String code) {
         if(disciplineService.deleteDisciplineByCode(code)) {
             return ResponseEntity.noContent().build();
         } else {
             return ResponseEntity.notFound().build();
+        }
+    }
+
+    @DeleteMapping("/deletefile/{code}")
+    public ResponseEntity<Void> deleteFile(@RequestParam String filename) {
+        if (disciplineService.deleteFile(filename)) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
 

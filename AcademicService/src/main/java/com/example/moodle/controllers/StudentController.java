@@ -4,8 +4,12 @@ package com.example.moodle.controllers;
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.*;
+import com.example.moodle.grpc.JwtInterceptor;
 import com.example.moodle.services.StudentService;
 import com.example.moodle.utils.HateoasUtil;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +22,11 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/academicdb/students")
+@SecurityRequirement(name = "bearerAuth")
 public class StudentController {
+
+    private static final Logger logger = LoggerFactory.getLogger(JwtInterceptor.class);
+
     private final StudentService studentService;
 
     public StudentController(StudentService studentService) {
@@ -105,6 +113,14 @@ public class StudentController {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
+    }
+
+    @GetMapping("/isEnrolled")
+    public ResponseEntity<Boolean> isStudentEnrolledInCourse(@RequestParam String email, @RequestParam String courseCode) {
+        Long studentId = studentService.findIdByEmail(email);
+        boolean isEnrolled = studentService.isStudentEnrolledInCourse(studentId, courseCode);
+        logger.info("Student with email {} is enrolled in course {}: {}", email, courseCode, isEnrolled);
+        return ResponseEntity.ok(isEnrolled);
     }
 
 }

@@ -56,8 +56,8 @@ public class HateoasUtil {
         Link updateLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                 .createOrUpdateDiscipline(professorId, disciplineDTO)).withRel("update").withType("PUT");
         // Delete link
-        Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .deleteDiscipline(disciplineDTO.getCode())).withRel("delete").withType("DELETE");
+        Link deleteLink = Link.of("http://localhost:8080/api/academicdb/disciplines/" + disciplineDTO.getCode())
+                .withRel("delete").withType("DELETE");
 
         return EntityModel.of(disciplineDTO, mongoLink, selfLink, parentLink, disciplinesStudentsLink, postLink, updateLink, deleteLink);
     }
@@ -114,8 +114,8 @@ public class HateoasUtil {
                 .createOrUpdateDiscipline(disciplineDTO.getDisciplineOwnerId(), disciplineDTO))
                 .withRel("update").withType("PUT");
         // Delete link
-        Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .deleteDiscipline(disciplineDTO.getCode())).withRel("delete").withType("DELETE");
+        Link deleteLink = Link.of("http://localhost:8080/api/academicdb/disciplines/" + disciplineDTO.getCode())
+                .withRel("delete").withType("DELETE");
         return EntityModel.of(disciplineDTO, mongoLink, selfLink, parentLink, disciplinesStudentsLink, updateLink, deleteLink);
     }
 }

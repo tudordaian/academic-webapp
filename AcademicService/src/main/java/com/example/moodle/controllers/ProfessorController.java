@@ -6,9 +6,13 @@ import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.DuplicateEmailException;
 import com.example.moodle.exceptions.InvalidAssociationException;
 import com.example.moodle.exceptions.InvalidTeachingQualificationException;
+import com.example.moodle.grpc.JwtInterceptor;
 import com.example.moodle.services.DisciplineService;
 import com.example.moodle.services.ProfessorService;
 import com.example.moodle.utils.HateoasUtil;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,8 +26,13 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/academicdb/professors")
+@SecurityRequirement(name = "bearerAuth")
 public class ProfessorController {
+
+    private static final Logger logger = LoggerFactory.getLogger(JwtInterceptor.class);
+
     private final ProfessorService professorService;
+
     private final DisciplineService disciplineService;
 
     public ProfessorController(ProfessorService professorService, DisciplineService disciplineService) {
@@ -121,5 +130,13 @@ public class ProfessorController {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
+    }
+
+    @GetMapping("/isOwner")
+    public ResponseEntity<Boolean> isProfessorOwner(@RequestParam String email, @RequestParam String courseCode) {
+        Long professorId = professorService.findIdByEmail(email);
+        boolean isOwner = professorService.ownsDiscipline(professorId, courseCode);
+        logger.info("Professor with email {} is owner of discipline {}: {}", email, courseCode, isOwner);
+        return ResponseEntity.ok(isOwner);
     }
 }

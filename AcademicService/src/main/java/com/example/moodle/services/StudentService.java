@@ -44,6 +44,10 @@ public class StudentService {
         return studentRepository.findIdByEmail(email);
     }
 
+    public boolean isStudentEnrolledInCourse(Long studentId, String courseCode) {
+        return studentRepository.isStudentEnrolledInCourse(studentId, courseCode);
+    }
+
     public Optional<List<DisciplineDTO>> getDisciplinesByStudentId(Long id) {
         List<DisciplineDTO> disciplines = studentRepository.findDisciplinesByStudentId(id);
         return disciplines.isEmpty() ? Optional.empty() : Optional.of(disciplines);
@@ -143,4 +147,5 @@ public class StudentService {
             }
         }
     }
+
 }

@@ -8,6 +8,7 @@ import com.example.moodle.entities.Professor;
 import com.example.moodle.enums.*;
 import com.example.moodle.exceptions.*;
 import com.example.moodle.repositories.DisciplineRepository;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -30,8 +31,39 @@ public class DisciplineService {
         this.studentService = studentService;
     }
 
-    public List<DisciplineDTO> getAllDisciplines(int page, int size) {
-        return disciplineRepository.findAll(PageRequest.of(page, size)).stream()
+    public List<DisciplineDTO> getAllDisciplines(int page, int size, String type, String category) {
+        Page<Discipline> disciplinePage;
+        if (type != null && !type.isEmpty()) {
+            try {
+                DisciplineType.valueOf(type);
+            } catch (IllegalArgumentException e) {
+                throw new InvalidDisciplineTypeException("Invalid discipline type: " + type);
+            }
+            if (category != null && !category.isEmpty()) {
+                try {
+                    DisciplineCategory.valueOf(category);
+                } catch (IllegalArgumentException e) {
+                    throw new InvalidDisciplineCategoryException("Invalid discipline category: " + category);
+                }
+                disciplinePage = disciplineRepository.findByDisciplineTypeAndDisciplineCategory(
+                        DisciplineType.valueOf(type), DisciplineCategory.valueOf(category), PageRequest.of(page, size));
+            } else {
+                disciplinePage = disciplineRepository.findByDisciplineType(
+                        DisciplineType.valueOf(type), PageRequest.of(page, size));
+            }
+        } else if (category != null && !category.isEmpty()) {
+            try {
+                DisciplineCategory.valueOf(category);
+            } catch (IllegalArgumentException e) {
+                throw new InvalidDisciplineCategoryException("Invalid discipline category: " + category);
+            }
+            disciplinePage = disciplineRepository.findByDisciplineCategory(
+                    DisciplineCategory.valueOf(category), PageRequest.of(page, size));
+        } else {
+            disciplinePage = disciplineRepository.findAll(PageRequest.of(page, size));
+        }
+        List<Discipline> disciplines = disciplinePage.getContent();
+        return disciplines.stream()
                 .map(DisciplineDTO::new)
                 .collect(Collectors.toList());
     }
@@ -44,24 +76,6 @@ public class DisciplineService {
     public Optional<List<StudentDTO>> getStudentsByDisciplineCode(String code) {
         List<StudentDTO> students = disciplineRepository.findStudentsByDisciplineCode(code);
         return students.isEmpty() ? Optional.empty() : Optional.of(students);
-    }
-
-    public List<DisciplineDTO> getDisciplinesByTypeAndCategory(String type, String category) {
-        try {
-            DisciplineType.valueOf(type);
-        } catch (IllegalArgumentException e) {
-            throw new InvalidDisciplineTypeException("Invalid discipline type: " + type);
-        }
-        try {
-            DisciplineCategory.valueOf(category);
-        } catch (IllegalArgumentException e) {
-            throw new InvalidDisciplineCategoryException("Invalid discipline category: " + category);
-        }
-        return disciplineRepository.findByDisciplineTypeAndDisciplineCategory(
-                        DisciplineType.valueOf(type), DisciplineCategory.valueOf(category))
-                .stream()
-                .map(DisciplineDTO::new)
-                .collect(Collectors.toList());
     }
 
     public DisciplineDTO createOrUpdateDiscipline(Long professorId, DisciplineDTO disciplineDTO) {

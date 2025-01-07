@@ -1,9 +1,7 @@
 package com.example.moodle.grpc;
 
-import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.services.ProfessorService;
 import com.example.moodle.services.StudentService;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
@@ -25,7 +23,8 @@ public class JwtInterceptor implements HandlerInterceptor {
     private final ProfessorService professorService;
 
     public JwtInterceptor(IdmServiceClient idmServiceClient,
-                          StudentService studentService, ProfessorService professorService) {
+                          StudentService studentService,
+                          ProfessorService professorService) {
         this.idmServiceClient = idmServiceClient;
         this.studentService = studentService;
         this.professorService = professorService;
@@ -42,15 +41,14 @@ public class JwtInterceptor implements HandlerInterceptor {
             return false;
         }
 
+        // Extrag tokenul din header si il prevalidez
         token = token.substring(7);
         TokenResponse tokenResponse = idmServiceClient.validateToken(token);
-
         if (!tokenResponse.getValid()) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Unauthorized: Invalid token");
             return false;
         }
-
         if (tokenResponse.getExpired()) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Unauthorized: Token expired");
@@ -59,8 +57,12 @@ public class JwtInterceptor implements HandlerInterceptor {
 
         String role = tokenResponse.getRole();
         String username = tokenResponse.getSub();
-        request.setAttribute("role", role);
         String requestURI = request.getRequestURI();
+
+        // OPENAPI descriptors
+        if (requestURI.matches("/v3/api-docs") || requestURI.matches("/swagger-ui/index.html")) {
+            return true;
+        }
 
         logger.info("Role: {}, Username: {}, Request URI: {}", role, username, requestURI);
 
@@ -68,6 +70,7 @@ public class JwtInterceptor implements HandlerInterceptor {
             case "student" -> {
                 Long studentId = studentService.findIdByEmail(username);
                 String[] uriParts = requestURI.split("/");
+
                 // GET student's disciplines
                 if (requestURI.matches("/api/academicdb/students/\\d+/disciplines")) {
                     Long pathStudentId = Long.parseLong(uriParts[uriParts.length - 2]);
@@ -94,6 +97,10 @@ public class JwtInterceptor implements HandlerInterceptor {
                         logger.warn("Forbidden: Username mismatch");
                         yield false;
                     }
+                }
+                // GET isEnrolled
+                else if (requestURI.contains("/api/academicdb/students/isEnrolled")) {
+                    yield true;
                 }
                 else {
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
@@ -171,12 +178,24 @@ public class JwtInterceptor implements HandlerInterceptor {
                         }
                     }
                 }
+                // DELETE discipline
+                else if (requestURI.matches("/api/academicdb/disciplines/[^/]+") && "DELETE".equalsIgnoreCase(request.getMethod())) {
+                    String disciplineCode = uriParts[uriParts.length - 1];
+                    if (!professorService.ownsDiscipline(professorId, disciplineCode)) {
+                        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                        logger.warn("Forbidden: You are not the owner of this discipline");
+                        yield false;
+                    }
+                }
+                // GET isOwner
+                else if (requestURI.contains("/api/academicdb/professors/isOwner")) {
+                    yield true;
+                }
                 else {
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                     logger.warn("Forbidden: Invalid professor request");
                     yield false;
                 }
-
                 yield true;
             }
             case "admin" -> {

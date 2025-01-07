@@ -6,6 +6,7 @@ import com.example.coursecontentservice.dto.ResourceFile;
 import com.example.coursecontentservice.entities.Discipline;
 import com.example.coursecontentservice.entities.GenericMapper;
 import com.example.coursecontentservice.repositories.DisciplineRepository;
+import com.example.coursecontentservice.utils.HateoasUtil;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
@@ -21,8 +22,11 @@ import java.util.stream.Stream;
 
 @Service
 public class DisciplineService {
+
     private final DisciplineRepository disciplineRepository;
+
     private final GenericMapper<DisciplineDTO, Discipline> mapper = new GenericMapper<>();
+
     private final Path fileStorageLocation = Paths.get("CourseContentService/src/main/resources/course").toAbsolutePath().normalize();
 
     public DisciplineService(DisciplineRepository disciplineRepository) {
@@ -43,12 +47,19 @@ public class DisciplineService {
     public DisciplineDTO updateDiscipline(String code, DisciplineDTO disciplineDTO) {
         Discipline existingDiscipline = disciplineRepository.findByCode(code).orElse(null);
         if (existingDiscipline != null) {
-            if(disciplineDTO != null) {
-                existingDiscipline.setName(disciplineDTO.getName());
-                existingDiscipline.setCode(disciplineDTO.getCode());
-                existingDiscipline.setEvaluations(disciplineDTO.getEvaluations());
-                existingDiscipline.setCourse_resources(disciplineDTO.getCourse_resources());
-                existingDiscipline.setLab_resources(disciplineDTO.getLab_resources());
+            if (disciplineDTO != null) {
+                if (disciplineDTO.getName() != null) {
+                    existingDiscipline.setName(disciplineDTO.getName());
+                }
+                if (disciplineDTO.getEvaluations() != null) {
+                    existingDiscipline.setEvaluations(disciplineDTO.getEvaluations());
+                }
+                if (disciplineDTO.getCourse_resources() != null) {
+                    existingDiscipline.setCourse_resources(disciplineDTO.getCourse_resources());
+                }
+                if (disciplineDTO.getLab_resources() != null) {
+                    existingDiscipline.setLab_resources(disciplineDTO.getLab_resources());
+                }
             }
             Discipline updatedDiscipline = disciplineRepository.save(existingDiscipline);
             return mapper.mapEntityToDto(updatedDiscipline, DisciplineDTO::new);
@@ -75,44 +86,21 @@ public class DisciplineService {
         Discipline discipline = disciplineRepository.findByCode(code)
                 .orElseThrow(() -> new RuntimeException("Discipline not found"));
 
-        List<ResourceFile> courseResources = discipline.getCourse_resources() != null ? discipline.getCourse_resources() : new ArrayList<>();
-        List<ResourceFile> labResources = discipline.getLab_resources() != null ? discipline.getLab_resources() : new ArrayList<>();
+        List<ResourceFile> courseResources =
+                discipline.getCourse_resources() != null ? discipline.getCourse_resources() : new ArrayList<>();
+        List<ResourceFile> labResources =
+                discipline.getLab_resources() != null ? discipline.getLab_resources() : new ArrayList<>();
 
-        courseResources.addAll(saveFiles(courseFiles, courseTitles));
-        labResources.addAll(saveFiles(labFiles, labTitles));
+        courseResources.addAll(saveFiles(code, courseFiles, courseTitles));
+        labResources.addAll(saveFiles(code, labFiles, labTitles));
 
         discipline.setCourse_resources(courseResources);
         discipline.setLab_resources(labResources);
         disciplineRepository.save(discipline);
     }
 
-    private List<ResourceFile> saveFiles(List<MultipartFile> files, List<String> titles) {
-        List<ResourceFile> resources = new ArrayList<>();
-        if (files != null && !files.isEmpty()) {
-            for (int i = 0; i < files.size(); i++) {
-                MultipartFile file = files.get(i);
-                validateFile(file);
-                try {
-                    String fileName = file.getOriginalFilename();
-                    Path targetLocation = fileStorageLocation.resolve(fileName != null ? fileName : "MISSING FILENAME");
-                    Files.copy(file.getInputStream(), targetLocation);
-                    String fileUrl = "/api/mongodb/disciplines/file?filename=" + fileName;
-                    resources.add(new ResourceFile(titles.get(i), fileUrl));
-                } catch (IOException ex) {
-                    throw new RuntimeException("Could not store file " + file.getOriginalFilename(), ex);
-                }
-            }
-        }
-        return resources;
-    }
-
-    private void validateFile(MultipartFile file) {
-        if (file.isEmpty()) {
-            throw new RuntimeException("Failed to store empty file " + file.getOriginalFilename());
-        }
-        if (file.getSize() > 10 * 1024 * 1024) {
-            throw new RuntimeException("File size exceeds 10 MB " + file.getOriginalFilename());
-        }
+    private List<ResourceFile> saveFiles(String code, List<MultipartFile> files, List<String> titles) {
+        return HateoasUtil.saveFiles(fileStorageLocation, code, files, titles);
     }
 
     public boolean deleteDisciplineByCode(String code) {
@@ -122,6 +110,16 @@ public class DisciplineService {
             return true;
         } else {
             return false;
+        }
+    }
+
+    public boolean deleteFile(String filename) {
+        try {
+            Path filePath = fileStorageLocation.resolve(filename).normalize();
+            Files.deleteIfExists(filePath);
+            return true;
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to delete file: " + filename, e);
         }
     }
 

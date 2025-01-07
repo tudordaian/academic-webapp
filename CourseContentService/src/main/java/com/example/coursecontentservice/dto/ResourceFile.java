@@ -12,4 +12,5 @@ import lombok.Setter;
 public class ResourceFile {
     private String title;
     private String file;
+    private String deleteFileUrl;
 }

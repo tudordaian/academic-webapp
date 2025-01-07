@@ -5,9 +5,10 @@ import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.*;
 import com.example.moodle.services.DisciplineService;
 import com.example.moodle.utils.HateoasUtil;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.hateoas.EntityModel;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
@@ -18,6 +19,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/academicdb/disciplines")
+@SecurityRequirement(name = "bearerAuth")
 public class DisciplineController {
     private final DisciplineService disciplineService;
     private final RestTemplate restTemplate;
@@ -35,16 +37,12 @@ public class DisciplineController {
             @RequestParam(required = false) String category) {
 
         List<DisciplineDTO> disciplinePage;
-        if (type != null && category != null) {
-            try {
-                disciplinePage = disciplineService.getDisciplinesByTypeAndCategory(type, category);
-            } catch (InvalidDisciplineTypeException | InvalidDisciplineCategoryException e) {
-                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
-            }
-        } else {
-            disciplinePage = disciplineService.getAllDisciplines(page, size);
+        try {
+            disciplinePage = disciplineService.getAllDisciplines(page, size, type, category);
+        } catch (InvalidDisciplineTypeException | InvalidDisciplineCategoryException e) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
         }
-        if(disciplinePage.isEmpty()) {
+        if (disciplinePage.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         Object resources = disciplinePage
@@ -91,15 +89,27 @@ public class DisciplineController {
     }
 
     @DeleteMapping("/{code}")
-    public ResponseEntity<Void> deleteDiscipline(@PathVariable String code) {
+    public ResponseEntity<Void> deleteDiscipline(@PathVariable String code, HttpServletRequest request) {
+        if (disciplineService.getDisciplineByCode(code).isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
         // Verific intai daca exista si continutul disciplinei in Mongo ca sa il sterg
-        String mongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + code;
-        try {
-            ResponseEntity<DisciplineDTO> mongoResponse = restTemplate.getForEntity(mongoUrl, DisciplineDTO.class);
-            if (mongoResponse.getStatusCode() == HttpStatus.OK) {
-                restTemplate.delete(mongoUrl);
-            }
-        } catch (HttpClientErrorException.NotFound ignored) {}
+        // Pt asta atasez tokenul jwt la requesturile catre serviciul mongo
+        String getMongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + code;
+        String deleteMongoUrl = "http://localhost:8081/api/mongodb/disciplines/delete?code=" + code;
+        String token = request.getHeader("Authorization");
+        if (token != null && token.startsWith("Bearer ")) {
+            token = token.substring(7);
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Bearer " + token);
+            HttpEntity<String> httpEntity = new HttpEntity<>(headers);
+            try {
+                ResponseEntity<DisciplineDTO> mongoResponse = restTemplate.exchange(getMongoUrl, HttpMethod.GET, httpEntity, DisciplineDTO.class);
+                if (mongoResponse.getStatusCode() == HttpStatus.OK) {
+                    restTemplate.exchange(deleteMongoUrl, HttpMethod.DELETE, httpEntity, Void.class);
+                }
+            } catch (HttpClientErrorException.NotFound ignored) {}
+        }
 
         if (disciplineService.deleteDiscipline(code)) {
             return ResponseEntity.noContent().build();

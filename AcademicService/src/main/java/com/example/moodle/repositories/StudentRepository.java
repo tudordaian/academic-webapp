@@ -21,16 +21,17 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     Optional<Student> findByEmail(String email);
 
-    @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Student s JOIN s.disciplines d WHERE s.id = :studentId")
-    List<DisciplineDTO> findDisciplinesByStudentId(Long studentId);
-
     @Query("SELECT s.id FROM Student s WHERE s.email LIKE %:email%")
     Long findIdByEmail(@Param("email") String email);
+
+    @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Student s JOIN s.disciplines d WHERE s.id = :studentId")
+    List<DisciplineDTO> findDisciplinesByStudentId(Long studentId);
 
     // Adaug asocierea in tabela student_discipline (ManyToMany) cand creez o disciplina noua
     @Modifying
     @Transactional
-    @Query(value = "INSERT IGNORE INTO student_discipline (student_id, discipline_code) " +
+    @Query(value =
+            "INSERT IGNORE INTO student_discipline (student_id, discipline_code) " +
             "SELECT s.id, :disciplineCode FROM student s " +
             "WHERE s.study_year = :studyYear", nativeQuery = true)
     void addStudentsToNewDiscipline(@Param("disciplineCode") String disciplineCode, @Param("studyYear") int studyYear);
@@ -38,7 +39,8 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     // Adaug asocierea in tabela student_discipline (ManyToMany) cand creez un student nou
     @Modifying
     @Transactional
-    @Query(value = "INSERT INTO student_discipline (student_id, discipline_code) " +
+    @Query(value =
+            "INSERT INTO student_discipline (student_id, discipline_code) " +
             "SELECT :studentId, d.code FROM discipline d " +
             "WHERE d.study_year = :studyYear", nativeQuery = true)
     void addDisciplinesToNewStudent(@Param("studentId") Long studentId, @Param("studyYear") int studyYear);
@@ -54,4 +56,9 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     @Transactional
     @Query(value = "DELETE FROM student_discipline WHERE student_id = :studentId", nativeQuery = true)
     void deleteAssociationsByStudentId(@Param("studentId") Long studentId);
+
+    @Query("SELECT CASE WHEN COUNT(sd) > 0 THEN true ELSE false END " +
+            "FROM Student s JOIN s.disciplines sd " +
+            "WHERE s.id = :studentId AND sd.code = :courseCode")
+    boolean isStudentEnrolledInCourse(@Param("studentId") Long studentId, @Param("courseCode") String courseCode);
 }
