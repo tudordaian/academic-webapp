@@ -24,6 +24,9 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     @Query("SELECT s.id FROM Student s WHERE s.email LIKE %:email%")
     Long findIdByEmail(@Param("email") String email);
 
+    @Query("SELECT s.email FROM Student s WHERE s.id = :id")
+    String findEmailById(@Param("id") Long id);
+
     @Query("SELECT new com.example.moodle.dto.DisciplineDTO(d) FROM Student s JOIN s.disciplines d WHERE s.id = :studentId")
     List<DisciplineDTO> findDisciplinesByStudentId(Long studentId);
 

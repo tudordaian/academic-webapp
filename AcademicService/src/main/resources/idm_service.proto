@@ -8,6 +8,8 @@ service IDMService {
   rpc Authenticate (AuthRequest) returns (AuthResponse);
   rpc ValidateToken (TokenRequest) returns (TokenResponse);
   rpc DestroyToken (TokenRequest) returns (DestroyResponse);
+  rpc InsertUser (InsertUserRequest) returns (InsertUserResponse);
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserResponse);
 }
 
 message AuthRequest {
@@ -32,5 +34,22 @@ message TokenResponse {
 }
 
 message DestroyResponse {
+  bool success = 1;
+}
+
+message InsertUserRequest {
+  string email = 1;
+  string role = 2;
+}
+
+message DeleteUserRequest {
+  string email = 1;
+}
+
+message InsertUserResponse {
+  bool success = 1;
+}
+
+message DeleteUserResponse {
   bool success = 1;
 }

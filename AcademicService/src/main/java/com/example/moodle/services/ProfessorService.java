@@ -75,6 +75,10 @@ public class ProfessorService {
         return professorRepository.findIdByEmail(email);
     }
 
+    public String findEmailById(Long id) {
+        return professorRepository.findEmailById(id);
+    }
+
     public boolean ownsDiscipline(Long professorId, String disciplineCode) {
         return disciplineRepository.existsByDisciplineOwnerIdAndCode(professorId, disciplineCode);
     }

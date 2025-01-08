@@ -1,9 +1,11 @@
 package com.example.moodle.controllers;
 
 
+import IdmService.IDMServiceProto;
 import com.example.moodle.dto.DisciplineDTO;
 import com.example.moodle.dto.StudentDTO;
 import com.example.moodle.exceptions.*;
+import com.example.moodle.grpc.IdmServiceClient;
 import com.example.moodle.grpc.JwtInterceptor;
 import com.example.moodle.services.StudentService;
 import com.example.moodle.utils.HateoasUtil;
@@ -29,8 +31,12 @@ public class StudentController {
 
     private final StudentService studentService;
 
-    public StudentController(StudentService studentService) {
+    private final IdmServiceClient idmServiceClient;
+
+    public StudentController(StudentService studentService,
+                             IdmServiceClient idmServiceClient) {
         this.studentService = studentService;
+        this.idmServiceClient = idmServiceClient;
     }
 
     @GetMapping("/all")
@@ -77,7 +83,17 @@ public class StudentController {
 
     @PostMapping
     public ResponseEntity<?> createStudent(@RequestBody StudentDTO studentDTO) {
+        // Inserez user ul corespunzator in tabela users din serviciul IDM
         try {
+            IDMServiceProto.InsertUserRequest insertUserRequest = IDMServiceProto.InsertUserRequest.newBuilder()
+                    .setEmail(studentDTO.getEmail())
+                    .setRole("student")
+                    .build();
+            IDMServiceProto.InsertUserResponse insertUserResponse = idmServiceClient.insertUser(insertUserRequest);
+            if (!insertUserResponse.getSuccess()) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to insert user in IDM service");
+            }
+
             StudentDTO createdStudent = studentService.createStudent(studentDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(createdStudent);
         } catch (DuplicateEmailException e) {
@@ -108,6 +124,19 @@ public class StudentController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
+        String email = studentService.findEmailById(id);
+        if (email == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        // Sterg intai user ul corespunzator din tabela users din serviciul IDM
+        IDMServiceProto.DeleteUserRequest deleteUserRequest = IDMServiceProto.DeleteUserRequest.newBuilder()
+                .setEmail(email)
+                .build();
+        IDMServiceProto.DeleteUserResponse deleteUserResponse = idmServiceClient.deleteUser(deleteUserRequest);
+
+        if (!deleteUserResponse.getSuccess()) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
         if (studentService.deleteStudent(id)) {
             return ResponseEntity.noContent().build();
         } else {

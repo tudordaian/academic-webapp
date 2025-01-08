@@ -4,6 +4,7 @@ import IdmService.IDMServiceGrpc;
 
 import IdmService.IDMServiceProto.TokenResponse;
 import IdmService.IDMServiceProto.TokenRequest;
+import IdmService.IDMServiceProto;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.StatusRuntimeException;
@@ -27,5 +28,13 @@ public class IdmServiceClient {
                                 .setSuccess(false)
                                 .build();
         }
+    }
+
+    public IDMServiceProto.InsertUserResponse insertUser(IDMServiceProto.InsertUserRequest request) {
+        return blockingStub.insertUser(request);
+    }
+
+    public IDMServiceProto.DeleteUserResponse deleteUser(IDMServiceProto.DeleteUserRequest request) {
+        return blockingStub.deleteUser(request);
     }
 }

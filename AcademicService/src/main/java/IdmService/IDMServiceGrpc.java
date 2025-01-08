@@ -4,7 +4,7 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  */
-@jakarta.annotation.Generated(
+@javax.annotation.Generated(
     value = "by gRPC proto compiler (version 1.42.1)",
     comments = "Source: idm_service.proto")
 @io.grpc.stub.annotations.GrpcGenerated
@@ -108,6 +108,68 @@ public final class IDMServiceGrpc {
     return getDestroyTokenMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<IdmService.IDMServiceProto.InsertUserRequest,
+      IdmService.IDMServiceProto.InsertUserResponse> getInsertUserMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "InsertUser",
+      requestType = IdmService.IDMServiceProto.InsertUserRequest.class,
+      responseType = IdmService.IDMServiceProto.InsertUserResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<IdmService.IDMServiceProto.InsertUserRequest,
+      IdmService.IDMServiceProto.InsertUserResponse> getInsertUserMethod() {
+    io.grpc.MethodDescriptor<IdmService.IDMServiceProto.InsertUserRequest, IdmService.IDMServiceProto.InsertUserResponse> getInsertUserMethod;
+    if ((getInsertUserMethod = IDMServiceGrpc.getInsertUserMethod) == null) {
+      synchronized (IDMServiceGrpc.class) {
+        if ((getInsertUserMethod = IDMServiceGrpc.getInsertUserMethod) == null) {
+          IDMServiceGrpc.getInsertUserMethod = getInsertUserMethod =
+              io.grpc.MethodDescriptor.<IdmService.IDMServiceProto.InsertUserRequest, IdmService.IDMServiceProto.InsertUserResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "InsertUser"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  IdmService.IDMServiceProto.InsertUserRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  IdmService.IDMServiceProto.InsertUserResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IDMServiceMethodDescriptorSupplier("InsertUser"))
+              .build();
+        }
+      }
+    }
+    return getInsertUserMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<IdmService.IDMServiceProto.DeleteUserRequest,
+      IdmService.IDMServiceProto.DeleteUserResponse> getDeleteUserMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteUser",
+      requestType = IdmService.IDMServiceProto.DeleteUserRequest.class,
+      responseType = IdmService.IDMServiceProto.DeleteUserResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<IdmService.IDMServiceProto.DeleteUserRequest,
+      IdmService.IDMServiceProto.DeleteUserResponse> getDeleteUserMethod() {
+    io.grpc.MethodDescriptor<IdmService.IDMServiceProto.DeleteUserRequest, IdmService.IDMServiceProto.DeleteUserResponse> getDeleteUserMethod;
+    if ((getDeleteUserMethod = IDMServiceGrpc.getDeleteUserMethod) == null) {
+      synchronized (IDMServiceGrpc.class) {
+        if ((getDeleteUserMethod = IDMServiceGrpc.getDeleteUserMethod) == null) {
+          IDMServiceGrpc.getDeleteUserMethod = getDeleteUserMethod =
+              io.grpc.MethodDescriptor.<IdmService.IDMServiceProto.DeleteUserRequest, IdmService.IDMServiceProto.DeleteUserResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteUser"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  IdmService.IDMServiceProto.DeleteUserRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  IdmService.IDMServiceProto.DeleteUserResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new IDMServiceMethodDescriptorSupplier("DeleteUser"))
+              .build();
+        }
+      }
+    }
+    return getDeleteUserMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -177,6 +239,20 @@ public final class IDMServiceGrpc {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDestroyTokenMethod(), responseObserver);
     }
 
+    /**
+     */
+    public void insertUser(IdmService.IDMServiceProto.InsertUserRequest request,
+        io.grpc.stub.StreamObserver<IdmService.IDMServiceProto.InsertUserResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getInsertUserMethod(), responseObserver);
+    }
+
+    /**
+     */
+    public void deleteUser(IdmService.IDMServiceProto.DeleteUserRequest request,
+        io.grpc.stub.StreamObserver<IdmService.IDMServiceProto.DeleteUserResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteUserMethod(), responseObserver);
+    }
+
     @java.lang.Override public final io.grpc.ServerServiceDefinition bindService() {
       return io.grpc.ServerServiceDefinition.builder(getServiceDescriptor())
           .addMethod(
@@ -200,6 +276,20 @@ public final class IDMServiceGrpc {
                 IdmService.IDMServiceProto.TokenRequest,
                 IdmService.IDMServiceProto.DestroyResponse>(
                   this, METHODID_DESTROY_TOKEN)))
+          .addMethod(
+            getInsertUserMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+              new MethodHandlers<
+                IdmService.IDMServiceProto.InsertUserRequest,
+                IdmService.IDMServiceProto.InsertUserResponse>(
+                  this, METHODID_INSERT_USER)))
+          .addMethod(
+            getDeleteUserMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+              new MethodHandlers<
+                IdmService.IDMServiceProto.DeleteUserRequest,
+                IdmService.IDMServiceProto.DeleteUserResponse>(
+                  this, METHODID_DELETE_USER)))
           .build();
     }
   }
@@ -241,6 +331,22 @@ public final class IDMServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getDestroyTokenMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     */
+    public void insertUser(IdmService.IDMServiceProto.InsertUserRequest request,
+        io.grpc.stub.StreamObserver<IdmService.IDMServiceProto.InsertUserResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getInsertUserMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     */
+    public void deleteUser(IdmService.IDMServiceProto.DeleteUserRequest request,
+        io.grpc.stub.StreamObserver<IdmService.IDMServiceProto.DeleteUserResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteUserMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -276,6 +382,20 @@ public final class IDMServiceGrpc {
     public IdmService.IDMServiceProto.DestroyResponse destroyToken(IdmService.IDMServiceProto.TokenRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getDestroyTokenMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public IdmService.IDMServiceProto.InsertUserResponse insertUser(IdmService.IDMServiceProto.InsertUserRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getInsertUserMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public IdmService.IDMServiceProto.DeleteUserResponse deleteUser(IdmService.IDMServiceProto.DeleteUserRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteUserMethod(), getCallOptions(), request);
     }
   }
 
@@ -316,11 +436,29 @@ public final class IDMServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getDestroyTokenMethod(), getCallOptions()), request);
     }
+
+    /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<IdmService.IDMServiceProto.InsertUserResponse> insertUser(
+        IdmService.IDMServiceProto.InsertUserRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getInsertUserMethod(), getCallOptions()), request);
+    }
+
+    /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<IdmService.IDMServiceProto.DeleteUserResponse> deleteUser(
+        IdmService.IDMServiceProto.DeleteUserRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteUserMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_AUTHENTICATE = 0;
   private static final int METHODID_VALIDATE_TOKEN = 1;
   private static final int METHODID_DESTROY_TOKEN = 2;
+  private static final int METHODID_INSERT_USER = 3;
+  private static final int METHODID_DELETE_USER = 4;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -350,6 +488,14 @@ public final class IDMServiceGrpc {
         case METHODID_DESTROY_TOKEN:
           serviceImpl.destroyToken((IdmService.IDMServiceProto.TokenRequest) request,
               (io.grpc.stub.StreamObserver<IdmService.IDMServiceProto.DestroyResponse>) responseObserver);
+          break;
+        case METHODID_INSERT_USER:
+          serviceImpl.insertUser((IdmService.IDMServiceProto.InsertUserRequest) request,
+              (io.grpc.stub.StreamObserver<IdmService.IDMServiceProto.InsertUserResponse>) responseObserver);
+          break;
+        case METHODID_DELETE_USER:
+          serviceImpl.deleteUser((IdmService.IDMServiceProto.DeleteUserRequest) request,
+              (io.grpc.stub.StreamObserver<IdmService.IDMServiceProto.DeleteUserResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -415,6 +561,8 @@ public final class IDMServiceGrpc {
               .addMethod(getAuthenticateMethod())
               .addMethod(getValidateTokenMethod())
               .addMethod(getDestroyTokenMethod())
+              .addMethod(getInsertUserMethod())
+              .addMethod(getDeleteUserMethod())
               .build();
         }
       }

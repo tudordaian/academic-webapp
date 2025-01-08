@@ -25,6 +25,9 @@ public interface ProfessorRepository extends JpaRepository<Professor, Long> {
     @Query("SELECT p.id FROM Professor p WHERE p.email LIKE %:email%")
     Long findIdByEmail(@Param("email") String email);
 
+    @Query("SELECT p.email FROM Professor p WHERE p.id = :id")
+    String findEmailById(@Param("id") Long id);
+
     @Query("SELECT p FROM Professor p WHERE p.teachingQualification = :qualification")
     Page<Professor> findByTeachingQualification(@Param("qualification") TeachingQualification qualification, Pageable pageable);
 

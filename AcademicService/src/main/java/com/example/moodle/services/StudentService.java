@@ -44,6 +44,10 @@ public class StudentService {
         return studentRepository.findIdByEmail(email);
     }
 
+    public String findEmailById(Long id) {
+        return studentRepository.findEmailById(id);
+    }
+
     public boolean isStudentEnrolledInCourse(Long studentId, String courseCode) {
         return studentRepository.isStudentEnrolledInCourse(studentId, courseCode);
     }
