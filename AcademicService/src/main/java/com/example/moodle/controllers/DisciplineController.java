@@ -95,8 +95,8 @@ public class DisciplineController {
         }
         // Verific intai daca exista si continutul disciplinei in Mongo ca sa il sterg
         // Pt asta atasez tokenul jwt la requesturile catre serviciul mongo
-        String getMongoUrl = "http://localhost:8081/api/mongodb/disciplines?code=" + code;
-        String deleteMongoUrl = "http://localhost:8081/api/mongodb/disciplines/delete?code=" + code;
+        String getMongoUrl = "http://course-content-mongo-service:8081/api/mongodb/disciplines?code=" + code;
+        String deleteMongoUrl = "http://course-content-mongo-service:8081/api/mongodb/disciplines/delete?code=" + code;
         String token = request.getHeader("Authorization");
         if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);

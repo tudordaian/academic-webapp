@@ -61,7 +61,7 @@ public class DisciplineController {
 
         // Preiau codul disciplinei din DTO si creez URL ul pentru a face un request catre celalalt serviciu REST
         String disciplineCode = disciplineDTO.getCode();
-        String url = "http://localhost:8080/api/academicdb/disciplines/" + disciplineCode;
+        String url = "http://academic-sql-service:8080/api/academicdb/disciplines/" + disciplineCode;
 
         // Preiau tokenul jwt din headerul requestului
         String token = request.getHeader("Authorization");

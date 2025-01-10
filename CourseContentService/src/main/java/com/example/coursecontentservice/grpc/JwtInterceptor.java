@@ -88,7 +88,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     String disciplineCode = request.getParameter("code");
 
                     // Trimit un request sa verific daca studentul este inscris la discipiplina respectiva
-                    String url = "http://localhost:8080/api/academicdb/students/isEnrolled?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/students/isEnrolled?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isEnrolled = responseEntity.getBody();
                     logger.info("Response from isEnrolled: {}", isEnrolled);
@@ -109,7 +109,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     String disciplineCode = uriParts[uriParts.length - 1];
 
                     // Trimit un request sa verific daca studentul este inscris la discipiplina respectiva
-                    String url = "http://localhost:8080/api/academicdb/students/isEnrolled?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/students/isEnrolled?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isEnrolled = responseEntity.getBody();
                     logger.info("Response from isEnrolled: {}", isEnrolled);
@@ -139,7 +139,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     String disciplineCode = request.getParameter("code");
 
                     // Trimit un request sa verific daca profesorul este ownerul disciplinei respective
-                    String url = "http://localhost:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isOwner = responseEntity.getBody();
                     logger.info("Response from isOwner: {}", isOwner);
@@ -159,7 +159,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     String disciplineCode = uriParts[uriParts.length - 1];
 
                     // Trimit un request sa verific daca profesorul este ownerul disciplinei respective
-                    String url = "http://localhost:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isOwner = responseEntity.getBody();
                     logger.info("Response from isOwner: {}", isOwner);
@@ -177,7 +177,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     String disciplineCode = uriParts[uriParts.length - 1];
 
                     // Trimit un request sa verific daca profesorul este ownerul disciplinei respective
-                    String url = "http://localhost:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isOwner = responseEntity.getBody();
                     logger.info("Response from isOwner: {}", isOwner);
@@ -194,7 +194,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     String disciplineCode = uriParts[uriParts.length - 1];
 
                     // Trimit un request sa verific daca profesorul este ownerul disciplinei respective
-                    String url = "http://localhost:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isOwner = responseEntity.getBody();
                     logger.info("Response from isOwner: {}", isOwner);
@@ -211,7 +211,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     String disciplineCode = uriParts[uriParts.length - 1];
 
                     // Trimit un request sa verific daca profesorul este ownerul disciplinei respective
-                    String url = "http://localhost:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isOwner = responseEntity.getBody();
                     logger.info("Response from isOwner: {}", isOwner);
@@ -235,7 +235,7 @@ public class JwtInterceptor implements HandlerInterceptor {
                     }
 
                     // Trimit un request sa verific daca profesorul este ownerul disciplinei respective
-                    String url = "http://localhost:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
+                    String url = "http://academic-sql-service:8080/api/academicdb/professors/isOwner?email=" + username + "&courseCode=" + disciplineCode;
                     ResponseEntity<Boolean> responseEntity = restTemplate.exchange(url, HttpMethod.GET, httpEntity, Boolean.class);
                     Boolean isOwner = responseEntity.getBody();
                     logger.info("Response from isOwner: {}", isOwner);

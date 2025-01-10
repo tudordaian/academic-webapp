@@ -80,6 +80,9 @@ public class HateoasUtil {
         Link disciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .getDisciplinesByProfessorId(Long.valueOf(professorDTO.getId())))
                 .withRel("disciplines").withType("GET");
+        Link allDisciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
+                .getAllDisciplines(0, 10, null, null))
+                .withRel("all disciplines").withType("GET");
         // Post link
         Link postLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .createProfessor(professorDTO)).withRel("create").withType("POST");
@@ -91,7 +94,7 @@ public class HateoasUtil {
         Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .deleteProfessor(Long.valueOf(professorDTO.getId())))
                 .withRel("delete").withType("DELETE");
-        return EntityModel.of(professorDTO, selfLink, parentLink, disciplinesLink, postLink, updateLink, deleteLink);
+        return EntityModel.of(professorDTO, selfLink, parentLink, disciplinesLink, allDisciplinesLink, postLink, updateLink, deleteLink);
     }
 
     public static EntityModel<DisciplineDTO> toDisciplineEntityModelForProfessor(DisciplineDTO disciplineDTO) {
