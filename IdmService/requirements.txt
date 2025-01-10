@@ -1,0 +1,7 @@
+grpcio~=1.69.0
+PyJWT~=2.10.1
+mysql~=0.0.3
+mysql-connector-python~=9.1.0
+python-dotenv~=1.0.1
+google~=3.0.0
+protobuf~=5.29.3

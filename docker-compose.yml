@@ -1,0 +1,57 @@
+version: '3.8'
+services:
+  academic-sql-service:
+    build:
+      context: ./AcademicService
+      dockerfile: Dockerfile
+    container_name: academic-sql-service
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: academic-mariadb # numele containerului de mariadb
+      DB_PORT: 3306
+      DB_NAME: academicdb
+      DB_USER: root
+      DB_PASSWORD: root
+    networks:
+      - app-network
+
+  course-content-mongo-service:
+    build:
+      context: ./CourseContentService
+      dockerfile: Dockerfile
+    container_name: course-content-mongo-service
+    ports:
+      - "8081:8081"
+    environment:
+      MONGO_HOST: academic-mongodb # numele containerului de mongodb
+      MONGO_PORT: 27017
+      MONGO_DBNAME: coursedb
+      MONGO_USER: CustomUser
+      MONGO_PASSWORD: CustomUserPassword
+    volumes:  # pentru a persista continutul si schimbarile din folderul course unde sunt stocate pdf-uri
+      - ./CourseContentService/src/main/resources/course:/app/src/main/resources/course
+    networks:
+      - app-network
+
+  idm-grpc-service:
+    build:
+      context: ./IdmService
+      dockerfile: Dockerfile
+    container_name: idm-grpc-service
+    ports:
+      - "50051:50051"
+    environment:
+      IDM_DB_HOST: usersdb-mariadb # numele containerului de mongodb
+      IDM_DB_PORT: 3306
+      IDM_DB_NAME: usersdb
+      IDM_DB_USER: user
+      IDM_DB_PASSWORD: root
+      IDM_JWT_SECRET_KEY: my-very-secret-key
+    networks:
+      - app-network
+
+
+networks:
+  app-network:
+    external: true

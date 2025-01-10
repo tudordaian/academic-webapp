@@ -18,7 +18,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Bean
     public IdmServiceClient idmServiceClient() {
-        return new IdmServiceClient("localhost", 50051);
+        return new IdmServiceClient("idm-grpc-service", 50051);
     }
 
     @Override

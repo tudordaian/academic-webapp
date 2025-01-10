@@ -20,24 +20,20 @@ public final class IDMServiceProto {
 
     /**
      * <code>string email = 1;</code>
-     * @return The email.
      */
     java.lang.String getEmail();
     /**
      * <code>string email = 1;</code>
-     * @return The bytes for email.
      */
     com.google.protobuf.ByteString
         getEmailBytes();
 
     /**
      * <code>string password = 2;</code>
-     * @return The password.
      */
     java.lang.String getPassword();
     /**
      * <code>string password = 2;</code>
-     * @return The bytes for password.
      */
     com.google.protobuf.ByteString
         getPasswordBytes();
@@ -45,7 +41,7 @@ public final class IDMServiceProto {
   /**
    * Protobuf type {@code IdmService.AuthRequest}
    */
-  public static final class AuthRequest extends
+  public  static final class AuthRequest extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.AuthRequest)
       AuthRequestOrBuilder {
@@ -60,16 +56,59 @@ public final class IDMServiceProto {
     }
 
     @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new AuthRequest();
-    }
-
-    @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private AuthRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              email_ = s;
+              break;
+            }
+            case 18: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              password_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -85,13 +124,10 @@ public final class IDMServiceProto {
     }
 
     public static final int EMAIL_FIELD_NUMBER = 1;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object email_ = "";
+    private volatile java.lang.Object email_;
     /**
      * <code>string email = 1;</code>
-     * @return The email.
      */
-    @java.lang.Override
     public java.lang.String getEmail() {
       java.lang.Object ref = email_;
       if (ref instanceof java.lang.String) {
@@ -106,9 +142,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string email = 1;</code>
-     * @return The bytes for email.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getEmailBytes() {
       java.lang.Object ref = email_;
@@ -124,13 +158,10 @@ public final class IDMServiceProto {
     }
 
     public static final int PASSWORD_FIELD_NUMBER = 2;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object password_ = "";
+    private volatile java.lang.Object password_;
     /**
      * <code>string password = 2;</code>
-     * @return The password.
      */
-    @java.lang.Override
     public java.lang.String getPassword() {
       java.lang.Object ref = password_;
       if (ref instanceof java.lang.String) {
@@ -145,9 +176,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string password = 2;</code>
-     * @return The bytes for password.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getPasswordBytes() {
       java.lang.Object ref = password_;
@@ -176,13 +205,13 @@ public final class IDMServiceProto {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(email_)) {
+      if (!getEmailBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, email_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(password_)) {
+      if (!getPasswordBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, password_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -191,13 +220,13 @@ public final class IDMServiceProto {
       if (size != -1) return size;
 
       size = 0;
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(email_)) {
+      if (!getEmailBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, email_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(password_)) {
+      if (!getPasswordBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, password_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -212,12 +241,13 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.AuthRequest other = (IdmService.IDMServiceProto.AuthRequest) obj;
 
-      if (!getEmail()
-          .equals(other.getEmail())) return false;
-      if (!getPassword()
-          .equals(other.getPassword())) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && getEmail()
+          .equals(other.getEmail());
+      result = result && getPassword()
+          .equals(other.getPassword());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -231,7 +261,7 @@ public final class IDMServiceProto {
       hash = (53 * hash) + getEmail().hashCode();
       hash = (37 * hash) + PASSWORD_FIELD_NUMBER;
       hash = (53 * hash) + getPassword().hashCode();
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -348,20 +378,26 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.AuthRequest.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         email_ = "";
+
         password_ = "";
+
         return this;
       }
 
@@ -388,52 +424,43 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.AuthRequest buildPartial() {
         IdmService.IDMServiceProto.AuthRequest result = new IdmService.IDMServiceProto.AuthRequest(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.email_ = email_;
+        result.password_ = password_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.AuthRequest result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.email_ = email_;
-        }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.password_ = password_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -449,15 +476,13 @@ public final class IDMServiceProto {
         if (other == IdmService.IDMServiceProto.AuthRequest.getDefaultInstance()) return this;
         if (!other.getEmail().isEmpty()) {
           email_ = other.email_;
-          bitField0_ |= 0x00000001;
           onChanged();
         }
         if (!other.getPassword().isEmpty()) {
           password_ = other.password_;
-          bitField0_ |= 0x00000002;
           onChanged();
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -472,48 +497,23 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.AuthRequest parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 10: {
-                email_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 10
-              case 18: {
-                password_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 18
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.AuthRequest) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private java.lang.Object email_ = "";
       /**
        * <code>string email = 1;</code>
-       * @return The email.
        */
       public java.lang.String getEmail() {
         java.lang.Object ref = email_;
@@ -529,7 +529,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string email = 1;</code>
-       * @return The bytes for email.
        */
       public com.google.protobuf.ByteString
           getEmailBytes() {
@@ -546,38 +545,37 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string email = 1;</code>
-       * @param value The email to set.
-       * @return This builder for chaining.
        */
       public Builder setEmail(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         email_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>string email = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearEmail() {
+        
         email_ = getDefaultInstance().getEmail();
-        bitField0_ = (bitField0_ & ~0x00000001);
         onChanged();
         return this;
       }
       /**
        * <code>string email = 1;</code>
-       * @param value The bytes for email to set.
-       * @return This builder for chaining.
        */
       public Builder setEmailBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         email_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -585,7 +583,6 @@ public final class IDMServiceProto {
       private java.lang.Object password_ = "";
       /**
        * <code>string password = 2;</code>
-       * @return The password.
        */
       public java.lang.String getPassword() {
         java.lang.Object ref = password_;
@@ -601,7 +598,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string password = 2;</code>
-       * @return The bytes for password.
        */
       public com.google.protobuf.ByteString
           getPasswordBytes() {
@@ -618,45 +614,44 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string password = 2;</code>
-       * @param value The password to set.
-       * @return This builder for chaining.
        */
       public Builder setPassword(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         password_ = value;
-        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
        * <code>string password = 2;</code>
-       * @return This builder for chaining.
        */
       public Builder clearPassword() {
+        
         password_ = getDefaultInstance().getPassword();
-        bitField0_ = (bitField0_ & ~0x00000002);
         onChanged();
         return this;
       }
       /**
        * <code>string password = 2;</code>
-       * @param value The bytes for password to set.
-       * @return This builder for chaining.
        */
       public Builder setPasswordBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         password_ = value;
-        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -686,18 +681,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new AuthRequest(input, extensionRegistry);
       }
     };
 
@@ -723,12 +707,10 @@ public final class IDMServiceProto {
 
     /**
      * <code>string token = 1;</code>
-     * @return The token.
      */
     java.lang.String getToken();
     /**
      * <code>string token = 1;</code>
-     * @return The bytes for token.
      */
     com.google.protobuf.ByteString
         getTokenBytes();
@@ -736,7 +718,7 @@ public final class IDMServiceProto {
   /**
    * Protobuf type {@code IdmService.AuthResponse}
    */
-  public static final class AuthResponse extends
+  public  static final class AuthResponse extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.AuthResponse)
       AuthResponseOrBuilder {
@@ -750,16 +732,53 @@ public final class IDMServiceProto {
     }
 
     @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new AuthResponse();
-    }
-
-    @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private AuthResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              token_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -775,13 +794,10 @@ public final class IDMServiceProto {
     }
 
     public static final int TOKEN_FIELD_NUMBER = 1;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object token_ = "";
+    private volatile java.lang.Object token_;
     /**
      * <code>string token = 1;</code>
-     * @return The token.
      */
-    @java.lang.Override
     public java.lang.String getToken() {
       java.lang.Object ref = token_;
       if (ref instanceof java.lang.String) {
@@ -796,9 +812,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string token = 1;</code>
-     * @return The bytes for token.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getTokenBytes() {
       java.lang.Object ref = token_;
@@ -827,10 +841,10 @@ public final class IDMServiceProto {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(token_)) {
+      if (!getTokenBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, token_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -839,10 +853,10 @@ public final class IDMServiceProto {
       if (size != -1) return size;
 
       size = 0;
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(token_)) {
+      if (!getTokenBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, token_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -857,10 +871,11 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.AuthResponse other = (IdmService.IDMServiceProto.AuthResponse) obj;
 
-      if (!getToken()
-          .equals(other.getToken())) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && getToken()
+          .equals(other.getToken());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -872,7 +887,7 @@ public final class IDMServiceProto {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + TOKEN_FIELD_NUMBER;
       hash = (53 * hash) + getToken().hashCode();
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -989,19 +1004,24 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.AuthResponse.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         token_ = "";
+
         return this;
       }
 
@@ -1028,49 +1048,42 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.AuthResponse buildPartial() {
         IdmService.IDMServiceProto.AuthResponse result = new IdmService.IDMServiceProto.AuthResponse(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.token_ = token_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.AuthResponse result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.token_ = token_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -1086,10 +1099,9 @@ public final class IDMServiceProto {
         if (other == IdmService.IDMServiceProto.AuthResponse.getDefaultInstance()) return this;
         if (!other.getToken().isEmpty()) {
           token_ = other.token_;
-          bitField0_ |= 0x00000001;
           onChanged();
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -1104,43 +1116,23 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.AuthResponse parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 10: {
-                token_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 10
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.AuthResponse) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private java.lang.Object token_ = "";
       /**
        * <code>string token = 1;</code>
-       * @return The token.
        */
       public java.lang.String getToken() {
         java.lang.Object ref = token_;
@@ -1156,7 +1148,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string token = 1;</code>
-       * @return The bytes for token.
        */
       public com.google.protobuf.ByteString
           getTokenBytes() {
@@ -1173,45 +1164,44 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string token = 1;</code>
-       * @param value The token to set.
-       * @return This builder for chaining.
        */
       public Builder setToken(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         token_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>string token = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearToken() {
+        
         token_ = getDefaultInstance().getToken();
-        bitField0_ = (bitField0_ & ~0x00000001);
         onChanged();
         return this;
       }
       /**
        * <code>string token = 1;</code>
-       * @param value The bytes for token to set.
-       * @return This builder for chaining.
        */
       public Builder setTokenBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         token_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -1241,18 +1231,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new AuthResponse(input, extensionRegistry);
       }
     };
 
@@ -1278,12 +1257,10 @@ public final class IDMServiceProto {
 
     /**
      * <code>string token = 1;</code>
-     * @return The token.
      */
     java.lang.String getToken();
     /**
      * <code>string token = 1;</code>
-     * @return The bytes for token.
      */
     com.google.protobuf.ByteString
         getTokenBytes();
@@ -1291,7 +1268,7 @@ public final class IDMServiceProto {
   /**
    * Protobuf type {@code IdmService.TokenRequest}
    */
-  public static final class TokenRequest extends
+  public  static final class TokenRequest extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.TokenRequest)
       TokenRequestOrBuilder {
@@ -1305,16 +1282,53 @@ public final class IDMServiceProto {
     }
 
     @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new TokenRequest();
-    }
-
-    @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private TokenRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              token_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -1330,13 +1344,10 @@ public final class IDMServiceProto {
     }
 
     public static final int TOKEN_FIELD_NUMBER = 1;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object token_ = "";
+    private volatile java.lang.Object token_;
     /**
      * <code>string token = 1;</code>
-     * @return The token.
      */
-    @java.lang.Override
     public java.lang.String getToken() {
       java.lang.Object ref = token_;
       if (ref instanceof java.lang.String) {
@@ -1351,9 +1362,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string token = 1;</code>
-     * @return The bytes for token.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getTokenBytes() {
       java.lang.Object ref = token_;
@@ -1382,10 +1391,10 @@ public final class IDMServiceProto {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(token_)) {
+      if (!getTokenBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, token_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -1394,10 +1403,10 @@ public final class IDMServiceProto {
       if (size != -1) return size;
 
       size = 0;
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(token_)) {
+      if (!getTokenBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, token_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -1412,10 +1421,11 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.TokenRequest other = (IdmService.IDMServiceProto.TokenRequest) obj;
 
-      if (!getToken()
-          .equals(other.getToken())) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && getToken()
+          .equals(other.getToken());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -1427,7 +1437,7 @@ public final class IDMServiceProto {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + TOKEN_FIELD_NUMBER;
       hash = (53 * hash) + getToken().hashCode();
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -1544,19 +1554,24 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.TokenRequest.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         token_ = "";
+
         return this;
       }
 
@@ -1583,49 +1598,42 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.TokenRequest buildPartial() {
         IdmService.IDMServiceProto.TokenRequest result = new IdmService.IDMServiceProto.TokenRequest(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.token_ = token_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.TokenRequest result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.token_ = token_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -1641,10 +1649,9 @@ public final class IDMServiceProto {
         if (other == IdmService.IDMServiceProto.TokenRequest.getDefaultInstance()) return this;
         if (!other.getToken().isEmpty()) {
           token_ = other.token_;
-          bitField0_ |= 0x00000001;
           onChanged();
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -1659,43 +1666,23 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.TokenRequest parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 10: {
-                token_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 10
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.TokenRequest) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private java.lang.Object token_ = "";
       /**
        * <code>string token = 1;</code>
-       * @return The token.
        */
       public java.lang.String getToken() {
         java.lang.Object ref = token_;
@@ -1711,7 +1698,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string token = 1;</code>
-       * @return The bytes for token.
        */
       public com.google.protobuf.ByteString
           getTokenBytes() {
@@ -1728,45 +1714,44 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string token = 1;</code>
-       * @param value The token to set.
-       * @return This builder for chaining.
        */
       public Builder setToken(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         token_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>string token = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearToken() {
+        
         token_ = getDefaultInstance().getToken();
-        bitField0_ = (bitField0_ & ~0x00000001);
         onChanged();
         return this;
       }
       /**
        * <code>string token = 1;</code>
-       * @param value The bytes for token to set.
-       * @return This builder for chaining.
        */
       public Builder setTokenBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         token_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -1796,18 +1781,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new TokenRequest(input, extensionRegistry);
       }
     };
 
@@ -1833,42 +1807,35 @@ public final class IDMServiceProto {
 
     /**
      * <code>bool valid = 1;</code>
-     * @return The valid.
      */
     boolean getValid();
 
     /**
      * <code>bool expired = 2;</code>
-     * @return The expired.
      */
     boolean getExpired();
 
     /**
      * <code>bool success = 3;</code>
-     * @return The success.
      */
     boolean getSuccess();
 
     /**
      * <code>string sub = 4;</code>
-     * @return The sub.
      */
     java.lang.String getSub();
     /**
      * <code>string sub = 4;</code>
-     * @return The bytes for sub.
      */
     com.google.protobuf.ByteString
         getSubBytes();
 
     /**
      * <code>string role = 5;</code>
-     * @return The role.
      */
     java.lang.String getRole();
     /**
      * <code>string role = 5;</code>
-     * @return The bytes for role.
      */
     com.google.protobuf.ByteString
         getRoleBytes();
@@ -1876,7 +1843,7 @@ public final class IDMServiceProto {
   /**
    * Protobuf type {@code IdmService.TokenResponse}
    */
-  public static final class TokenResponse extends
+  public  static final class TokenResponse extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.TokenResponse)
       TokenResponseOrBuilder {
@@ -1886,21 +1853,82 @@ public final class IDMServiceProto {
       super(builder);
     }
     private TokenResponse() {
+      valid_ = false;
+      expired_ = false;
+      success_ = false;
       sub_ = "";
       role_ = "";
-    }
-
-    @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new TokenResponse();
     }
 
     @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private TokenResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              valid_ = input.readBool();
+              break;
+            }
+            case 16: {
+
+              expired_ = input.readBool();
+              break;
+            }
+            case 24: {
+
+              success_ = input.readBool();
+              break;
+            }
+            case 34: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              sub_ = s;
+              break;
+            }
+            case 42: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              role_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -1916,46 +1944,37 @@ public final class IDMServiceProto {
     }
 
     public static final int VALID_FIELD_NUMBER = 1;
-    private boolean valid_ = false;
+    private boolean valid_;
     /**
      * <code>bool valid = 1;</code>
-     * @return The valid.
      */
-    @java.lang.Override
     public boolean getValid() {
       return valid_;
     }
 
     public static final int EXPIRED_FIELD_NUMBER = 2;
-    private boolean expired_ = false;
+    private boolean expired_;
     /**
      * <code>bool expired = 2;</code>
-     * @return The expired.
      */
-    @java.lang.Override
     public boolean getExpired() {
       return expired_;
     }
 
     public static final int SUCCESS_FIELD_NUMBER = 3;
-    private boolean success_ = false;
+    private boolean success_;
     /**
      * <code>bool success = 3;</code>
-     * @return The success.
      */
-    @java.lang.Override
     public boolean getSuccess() {
       return success_;
     }
 
     public static final int SUB_FIELD_NUMBER = 4;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object sub_ = "";
+    private volatile java.lang.Object sub_;
     /**
      * <code>string sub = 4;</code>
-     * @return The sub.
      */
-    @java.lang.Override
     public java.lang.String getSub() {
       java.lang.Object ref = sub_;
       if (ref instanceof java.lang.String) {
@@ -1970,9 +1989,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string sub = 4;</code>
-     * @return The bytes for sub.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getSubBytes() {
       java.lang.Object ref = sub_;
@@ -1988,13 +2005,10 @@ public final class IDMServiceProto {
     }
 
     public static final int ROLE_FIELD_NUMBER = 5;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object role_ = "";
+    private volatile java.lang.Object role_;
     /**
      * <code>string role = 5;</code>
-     * @return The role.
      */
-    @java.lang.Override
     public java.lang.String getRole() {
       java.lang.Object ref = role_;
       if (ref instanceof java.lang.String) {
@@ -2009,9 +2023,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string role = 5;</code>
-     * @return The bytes for role.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getRoleBytes() {
       java.lang.Object ref = role_;
@@ -2049,13 +2061,13 @@ public final class IDMServiceProto {
       if (success_ != false) {
         output.writeBool(3, success_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sub_)) {
+      if (!getSubBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 4, sub_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(role_)) {
+      if (!getRoleBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 5, role_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -2076,13 +2088,13 @@ public final class IDMServiceProto {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(3, success_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sub_)) {
+      if (!getSubBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, sub_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(role_)) {
+      if (!getRoleBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, role_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -2097,18 +2109,19 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.TokenResponse other = (IdmService.IDMServiceProto.TokenResponse) obj;
 
-      if (getValid()
-          != other.getValid()) return false;
-      if (getExpired()
-          != other.getExpired()) return false;
-      if (getSuccess()
-          != other.getSuccess()) return false;
-      if (!getSub()
-          .equals(other.getSub())) return false;
-      if (!getRole()
-          .equals(other.getRole())) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && (getValid()
+          == other.getValid());
+      result = result && (getExpired()
+          == other.getExpired());
+      result = result && (getSuccess()
+          == other.getSuccess());
+      result = result && getSub()
+          .equals(other.getSub());
+      result = result && getRole()
+          .equals(other.getRole());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -2131,7 +2144,7 @@ public final class IDMServiceProto {
       hash = (53 * hash) + getSub().hashCode();
       hash = (37 * hash) + ROLE_FIELD_NUMBER;
       hash = (53 * hash) + getRole().hashCode();
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -2248,23 +2261,32 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.TokenResponse.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         valid_ = false;
+
         expired_ = false;
+
         success_ = false;
+
         sub_ = "";
+
         role_ = "";
+
         return this;
       }
 
@@ -2291,61 +2313,46 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.TokenResponse buildPartial() {
         IdmService.IDMServiceProto.TokenResponse result = new IdmService.IDMServiceProto.TokenResponse(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.valid_ = valid_;
+        result.expired_ = expired_;
+        result.success_ = success_;
+        result.sub_ = sub_;
+        result.role_ = role_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.TokenResponse result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.valid_ = valid_;
-        }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.expired_ = expired_;
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.success_ = success_;
-        }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
-          result.sub_ = sub_;
-        }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
-          result.role_ = role_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -2370,15 +2377,13 @@ public final class IDMServiceProto {
         }
         if (!other.getSub().isEmpty()) {
           sub_ = other.sub_;
-          bitField0_ |= 0x00000008;
           onChanged();
         }
         if (!other.getRole().isEmpty()) {
           role_ = other.role_;
-          bitField0_ |= 0x00000010;
           onChanged();
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -2393,86 +2398,41 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.TokenResponse parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 8: {
-                valid_ = input.readBool();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 8
-              case 16: {
-                expired_ = input.readBool();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
-              case 24: {
-                success_ = input.readBool();
-                bitField0_ |= 0x00000004;
-                break;
-              } // case 24
-              case 34: {
-                sub_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
-                break;
-              } // case 34
-              case 42: {
-                role_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000010;
-                break;
-              } // case 42
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.TokenResponse) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private boolean valid_ ;
       /**
        * <code>bool valid = 1;</code>
-       * @return The valid.
        */
-      @java.lang.Override
       public boolean getValid() {
         return valid_;
       }
       /**
        * <code>bool valid = 1;</code>
-       * @param value The valid to set.
-       * @return This builder for chaining.
        */
       public Builder setValid(boolean value) {
         
         valid_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>bool valid = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearValid() {
-        bitField0_ = (bitField0_ & ~0x00000001);
+        
         valid_ = false;
         onChanged();
         return this;
@@ -2481,30 +2441,24 @@ public final class IDMServiceProto {
       private boolean expired_ ;
       /**
        * <code>bool expired = 2;</code>
-       * @return The expired.
        */
-      @java.lang.Override
       public boolean getExpired() {
         return expired_;
       }
       /**
        * <code>bool expired = 2;</code>
-       * @param value The expired to set.
-       * @return This builder for chaining.
        */
       public Builder setExpired(boolean value) {
         
         expired_ = value;
-        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
        * <code>bool expired = 2;</code>
-       * @return This builder for chaining.
        */
       public Builder clearExpired() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        
         expired_ = false;
         onChanged();
         return this;
@@ -2513,30 +2467,24 @@ public final class IDMServiceProto {
       private boolean success_ ;
       /**
        * <code>bool success = 3;</code>
-       * @return The success.
        */
-      @java.lang.Override
       public boolean getSuccess() {
         return success_;
       }
       /**
        * <code>bool success = 3;</code>
-       * @param value The success to set.
-       * @return This builder for chaining.
        */
       public Builder setSuccess(boolean value) {
         
         success_ = value;
-        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
       /**
        * <code>bool success = 3;</code>
-       * @return This builder for chaining.
        */
       public Builder clearSuccess() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        
         success_ = false;
         onChanged();
         return this;
@@ -2545,7 +2493,6 @@ public final class IDMServiceProto {
       private java.lang.Object sub_ = "";
       /**
        * <code>string sub = 4;</code>
-       * @return The sub.
        */
       public java.lang.String getSub() {
         java.lang.Object ref = sub_;
@@ -2561,7 +2508,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string sub = 4;</code>
-       * @return The bytes for sub.
        */
       public com.google.protobuf.ByteString
           getSubBytes() {
@@ -2578,38 +2524,37 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string sub = 4;</code>
-       * @param value The sub to set.
-       * @return This builder for chaining.
        */
       public Builder setSub(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         sub_ = value;
-        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
       /**
        * <code>string sub = 4;</code>
-       * @return This builder for chaining.
        */
       public Builder clearSub() {
+        
         sub_ = getDefaultInstance().getSub();
-        bitField0_ = (bitField0_ & ~0x00000008);
         onChanged();
         return this;
       }
       /**
        * <code>string sub = 4;</code>
-       * @param value The bytes for sub to set.
-       * @return This builder for chaining.
        */
       public Builder setSubBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         sub_ = value;
-        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -2617,7 +2562,6 @@ public final class IDMServiceProto {
       private java.lang.Object role_ = "";
       /**
        * <code>string role = 5;</code>
-       * @return The role.
        */
       public java.lang.String getRole() {
         java.lang.Object ref = role_;
@@ -2633,7 +2577,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string role = 5;</code>
-       * @return The bytes for role.
        */
       public com.google.protobuf.ByteString
           getRoleBytes() {
@@ -2650,45 +2593,44 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string role = 5;</code>
-       * @param value The role to set.
-       * @return This builder for chaining.
        */
       public Builder setRole(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         role_ = value;
-        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       /**
        * <code>string role = 5;</code>
-       * @return This builder for chaining.
        */
       public Builder clearRole() {
+        
         role_ = getDefaultInstance().getRole();
-        bitField0_ = (bitField0_ & ~0x00000010);
         onChanged();
         return this;
       }
       /**
        * <code>string role = 5;</code>
-       * @param value The bytes for role to set.
-       * @return This builder for chaining.
        */
       public Builder setRoleBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         role_ = value;
-        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -2718,18 +2660,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new TokenResponse(input, extensionRegistry);
       }
     };
 
@@ -2755,14 +2686,13 @@ public final class IDMServiceProto {
 
     /**
      * <code>bool success = 1;</code>
-     * @return The success.
      */
     boolean getSuccess();
   }
   /**
    * Protobuf type {@code IdmService.DestroyResponse}
    */
-  public static final class DestroyResponse extends
+  public  static final class DestroyResponse extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.DestroyResponse)
       DestroyResponseOrBuilder {
@@ -2772,19 +2702,56 @@ public final class IDMServiceProto {
       super(builder);
     }
     private DestroyResponse() {
-    }
-
-    @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new DestroyResponse();
+      success_ = false;
     }
 
     @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private DestroyResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              success_ = input.readBool();
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -2800,12 +2767,10 @@ public final class IDMServiceProto {
     }
 
     public static final int SUCCESS_FIELD_NUMBER = 1;
-    private boolean success_ = false;
+    private boolean success_;
     /**
      * <code>bool success = 1;</code>
-     * @return The success.
      */
-    @java.lang.Override
     public boolean getSuccess() {
       return success_;
     }
@@ -2827,7 +2792,7 @@ public final class IDMServiceProto {
       if (success_ != false) {
         output.writeBool(1, success_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -2840,7 +2805,7 @@ public final class IDMServiceProto {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(1, success_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -2855,10 +2820,11 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.DestroyResponse other = (IdmService.IDMServiceProto.DestroyResponse) obj;
 
-      if (getSuccess()
-          != other.getSuccess()) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && (getSuccess()
+          == other.getSuccess());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -2871,7 +2837,7 @@ public final class IDMServiceProto {
       hash = (37 * hash) + SUCCESS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getSuccess());
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -2988,19 +2954,24 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.DestroyResponse.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         success_ = false;
+
         return this;
       }
 
@@ -3027,49 +2998,42 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.DestroyResponse buildPartial() {
         IdmService.IDMServiceProto.DestroyResponse result = new IdmService.IDMServiceProto.DestroyResponse(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.success_ = success_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.DestroyResponse result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.success_ = success_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -3086,7 +3050,7 @@ public final class IDMServiceProto {
         if (other.getSuccess() != false) {
           setSuccess(other.getSuccess());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -3101,66 +3065,41 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.DestroyResponse parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 8: {
-                success_ = input.readBool();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 8
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.DestroyResponse) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private boolean success_ ;
       /**
        * <code>bool success = 1;</code>
-       * @return The success.
        */
-      @java.lang.Override
       public boolean getSuccess() {
         return success_;
       }
       /**
        * <code>bool success = 1;</code>
-       * @param value The success to set.
-       * @return This builder for chaining.
        */
       public Builder setSuccess(boolean value) {
         
         success_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>bool success = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearSuccess() {
-        bitField0_ = (bitField0_ & ~0x00000001);
+        
         success_ = false;
         onChanged();
         return this;
@@ -3168,7 +3107,7 @@ public final class IDMServiceProto {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -3198,18 +3137,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new DestroyResponse(input, extensionRegistry);
       }
     };
 
@@ -3235,24 +3163,20 @@ public final class IDMServiceProto {
 
     /**
      * <code>string email = 1;</code>
-     * @return The email.
      */
     java.lang.String getEmail();
     /**
      * <code>string email = 1;</code>
-     * @return The bytes for email.
      */
     com.google.protobuf.ByteString
         getEmailBytes();
 
     /**
      * <code>string role = 2;</code>
-     * @return The role.
      */
     java.lang.String getRole();
     /**
      * <code>string role = 2;</code>
-     * @return The bytes for role.
      */
     com.google.protobuf.ByteString
         getRoleBytes();
@@ -3260,7 +3184,7 @@ public final class IDMServiceProto {
   /**
    * Protobuf type {@code IdmService.InsertUserRequest}
    */
-  public static final class InsertUserRequest extends
+  public  static final class InsertUserRequest extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.InsertUserRequest)
       InsertUserRequestOrBuilder {
@@ -3275,16 +3199,59 @@ public final class IDMServiceProto {
     }
 
     @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new InsertUserRequest();
-    }
-
-    @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private InsertUserRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              email_ = s;
+              break;
+            }
+            case 18: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              role_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -3300,13 +3267,10 @@ public final class IDMServiceProto {
     }
 
     public static final int EMAIL_FIELD_NUMBER = 1;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object email_ = "";
+    private volatile java.lang.Object email_;
     /**
      * <code>string email = 1;</code>
-     * @return The email.
      */
-    @java.lang.Override
     public java.lang.String getEmail() {
       java.lang.Object ref = email_;
       if (ref instanceof java.lang.String) {
@@ -3321,9 +3285,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string email = 1;</code>
-     * @return The bytes for email.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getEmailBytes() {
       java.lang.Object ref = email_;
@@ -3339,13 +3301,10 @@ public final class IDMServiceProto {
     }
 
     public static final int ROLE_FIELD_NUMBER = 2;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object role_ = "";
+    private volatile java.lang.Object role_;
     /**
      * <code>string role = 2;</code>
-     * @return The role.
      */
-    @java.lang.Override
     public java.lang.String getRole() {
       java.lang.Object ref = role_;
       if (ref instanceof java.lang.String) {
@@ -3360,9 +3319,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string role = 2;</code>
-     * @return The bytes for role.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getRoleBytes() {
       java.lang.Object ref = role_;
@@ -3391,13 +3348,13 @@ public final class IDMServiceProto {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(email_)) {
+      if (!getEmailBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, email_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(role_)) {
+      if (!getRoleBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, role_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -3406,13 +3363,13 @@ public final class IDMServiceProto {
       if (size != -1) return size;
 
       size = 0;
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(email_)) {
+      if (!getEmailBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, email_);
       }
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(role_)) {
+      if (!getRoleBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, role_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -3427,12 +3384,13 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.InsertUserRequest other = (IdmService.IDMServiceProto.InsertUserRequest) obj;
 
-      if (!getEmail()
-          .equals(other.getEmail())) return false;
-      if (!getRole()
-          .equals(other.getRole())) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && getEmail()
+          .equals(other.getEmail());
+      result = result && getRole()
+          .equals(other.getRole());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -3446,7 +3404,7 @@ public final class IDMServiceProto {
       hash = (53 * hash) + getEmail().hashCode();
       hash = (37 * hash) + ROLE_FIELD_NUMBER;
       hash = (53 * hash) + getRole().hashCode();
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -3563,20 +3521,26 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.InsertUserRequest.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         email_ = "";
+
         role_ = "";
+
         return this;
       }
 
@@ -3603,52 +3567,43 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.InsertUserRequest buildPartial() {
         IdmService.IDMServiceProto.InsertUserRequest result = new IdmService.IDMServiceProto.InsertUserRequest(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.email_ = email_;
+        result.role_ = role_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.InsertUserRequest result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.email_ = email_;
-        }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.role_ = role_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -3664,15 +3619,13 @@ public final class IDMServiceProto {
         if (other == IdmService.IDMServiceProto.InsertUserRequest.getDefaultInstance()) return this;
         if (!other.getEmail().isEmpty()) {
           email_ = other.email_;
-          bitField0_ |= 0x00000001;
           onChanged();
         }
         if (!other.getRole().isEmpty()) {
           role_ = other.role_;
-          bitField0_ |= 0x00000002;
           onChanged();
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -3687,48 +3640,23 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.InsertUserRequest parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 10: {
-                email_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 10
-              case 18: {
-                role_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 18
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.InsertUserRequest) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private java.lang.Object email_ = "";
       /**
        * <code>string email = 1;</code>
-       * @return The email.
        */
       public java.lang.String getEmail() {
         java.lang.Object ref = email_;
@@ -3744,7 +3672,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string email = 1;</code>
-       * @return The bytes for email.
        */
       public com.google.protobuf.ByteString
           getEmailBytes() {
@@ -3761,38 +3688,37 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string email = 1;</code>
-       * @param value The email to set.
-       * @return This builder for chaining.
        */
       public Builder setEmail(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         email_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>string email = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearEmail() {
+        
         email_ = getDefaultInstance().getEmail();
-        bitField0_ = (bitField0_ & ~0x00000001);
         onChanged();
         return this;
       }
       /**
        * <code>string email = 1;</code>
-       * @param value The bytes for email to set.
-       * @return This builder for chaining.
        */
       public Builder setEmailBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         email_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
@@ -3800,7 +3726,6 @@ public final class IDMServiceProto {
       private java.lang.Object role_ = "";
       /**
        * <code>string role = 2;</code>
-       * @return The role.
        */
       public java.lang.String getRole() {
         java.lang.Object ref = role_;
@@ -3816,7 +3741,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string role = 2;</code>
-       * @return The bytes for role.
        */
       public com.google.protobuf.ByteString
           getRoleBytes() {
@@ -3833,45 +3757,44 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string role = 2;</code>
-       * @param value The role to set.
-       * @return This builder for chaining.
        */
       public Builder setRole(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         role_ = value;
-        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       /**
        * <code>string role = 2;</code>
-       * @return This builder for chaining.
        */
       public Builder clearRole() {
+        
         role_ = getDefaultInstance().getRole();
-        bitField0_ = (bitField0_ & ~0x00000002);
         onChanged();
         return this;
       }
       /**
        * <code>string role = 2;</code>
-       * @param value The bytes for role to set.
-       * @return This builder for chaining.
        */
       public Builder setRoleBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         role_ = value;
-        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -3901,18 +3824,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new InsertUserRequest(input, extensionRegistry);
       }
     };
 
@@ -3938,12 +3850,10 @@ public final class IDMServiceProto {
 
     /**
      * <code>string email = 1;</code>
-     * @return The email.
      */
     java.lang.String getEmail();
     /**
      * <code>string email = 1;</code>
-     * @return The bytes for email.
      */
     com.google.protobuf.ByteString
         getEmailBytes();
@@ -3951,7 +3861,7 @@ public final class IDMServiceProto {
   /**
    * Protobuf type {@code IdmService.DeleteUserRequest}
    */
-  public static final class DeleteUserRequest extends
+  public  static final class DeleteUserRequest extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.DeleteUserRequest)
       DeleteUserRequestOrBuilder {
@@ -3965,16 +3875,53 @@ public final class IDMServiceProto {
     }
 
     @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new DeleteUserRequest();
-    }
-
-    @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private DeleteUserRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              email_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -3990,13 +3937,10 @@ public final class IDMServiceProto {
     }
 
     public static final int EMAIL_FIELD_NUMBER = 1;
-    @SuppressWarnings("serial")
-    private volatile java.lang.Object email_ = "";
+    private volatile java.lang.Object email_;
     /**
      * <code>string email = 1;</code>
-     * @return The email.
      */
-    @java.lang.Override
     public java.lang.String getEmail() {
       java.lang.Object ref = email_;
       if (ref instanceof java.lang.String) {
@@ -4011,9 +3955,7 @@ public final class IDMServiceProto {
     }
     /**
      * <code>string email = 1;</code>
-     * @return The bytes for email.
      */
-    @java.lang.Override
     public com.google.protobuf.ByteString
         getEmailBytes() {
       java.lang.Object ref = email_;
@@ -4042,10 +3984,10 @@ public final class IDMServiceProto {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(email_)) {
+      if (!getEmailBytes().isEmpty()) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, email_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -4054,10 +3996,10 @@ public final class IDMServiceProto {
       if (size != -1) return size;
 
       size = 0;
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(email_)) {
+      if (!getEmailBytes().isEmpty()) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, email_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -4072,10 +4014,11 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.DeleteUserRequest other = (IdmService.IDMServiceProto.DeleteUserRequest) obj;
 
-      if (!getEmail()
-          .equals(other.getEmail())) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && getEmail()
+          .equals(other.getEmail());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -4087,7 +4030,7 @@ public final class IDMServiceProto {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + EMAIL_FIELD_NUMBER;
       hash = (53 * hash) + getEmail().hashCode();
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -4204,19 +4147,24 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.DeleteUserRequest.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         email_ = "";
+
         return this;
       }
 
@@ -4243,49 +4191,42 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.DeleteUserRequest buildPartial() {
         IdmService.IDMServiceProto.DeleteUserRequest result = new IdmService.IDMServiceProto.DeleteUserRequest(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.email_ = email_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.DeleteUserRequest result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.email_ = email_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -4301,10 +4242,9 @@ public final class IDMServiceProto {
         if (other == IdmService.IDMServiceProto.DeleteUserRequest.getDefaultInstance()) return this;
         if (!other.getEmail().isEmpty()) {
           email_ = other.email_;
-          bitField0_ |= 0x00000001;
           onChanged();
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -4319,43 +4259,23 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.DeleteUserRequest parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 10: {
-                email_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 10
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.DeleteUserRequest) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private java.lang.Object email_ = "";
       /**
        * <code>string email = 1;</code>
-       * @return The email.
        */
       public java.lang.String getEmail() {
         java.lang.Object ref = email_;
@@ -4371,7 +4291,6 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string email = 1;</code>
-       * @return The bytes for email.
        */
       public com.google.protobuf.ByteString
           getEmailBytes() {
@@ -4388,45 +4307,44 @@ public final class IDMServiceProto {
       }
       /**
        * <code>string email = 1;</code>
-       * @param value The email to set.
-       * @return This builder for chaining.
        */
       public Builder setEmail(
           java.lang.String value) {
-        if (value == null) { throw new NullPointerException(); }
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
         email_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>string email = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearEmail() {
+        
         email_ = getDefaultInstance().getEmail();
-        bitField0_ = (bitField0_ & ~0x00000001);
         onChanged();
         return this;
       }
       /**
        * <code>string email = 1;</code>
-       * @param value The bytes for email to set.
-       * @return This builder for chaining.
        */
       public Builder setEmailBytes(
           com.google.protobuf.ByteString value) {
-        if (value == null) { throw new NullPointerException(); }
-        checkByteStringIsUtf8(value);
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
         email_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -4456,18 +4374,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new DeleteUserRequest(input, extensionRegistry);
       }
     };
 
@@ -4493,14 +4400,13 @@ public final class IDMServiceProto {
 
     /**
      * <code>bool success = 1;</code>
-     * @return The success.
      */
     boolean getSuccess();
   }
   /**
    * Protobuf type {@code IdmService.InsertUserResponse}
    */
-  public static final class InsertUserResponse extends
+  public  static final class InsertUserResponse extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.InsertUserResponse)
       InsertUserResponseOrBuilder {
@@ -4510,19 +4416,56 @@ public final class IDMServiceProto {
       super(builder);
     }
     private InsertUserResponse() {
-    }
-
-    @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new InsertUserResponse();
+      success_ = false;
     }
 
     @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private InsertUserResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              success_ = input.readBool();
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -4538,12 +4481,10 @@ public final class IDMServiceProto {
     }
 
     public static final int SUCCESS_FIELD_NUMBER = 1;
-    private boolean success_ = false;
+    private boolean success_;
     /**
      * <code>bool success = 1;</code>
-     * @return The success.
      */
-    @java.lang.Override
     public boolean getSuccess() {
       return success_;
     }
@@ -4565,7 +4506,7 @@ public final class IDMServiceProto {
       if (success_ != false) {
         output.writeBool(1, success_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -4578,7 +4519,7 @@ public final class IDMServiceProto {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(1, success_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -4593,10 +4534,11 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.InsertUserResponse other = (IdmService.IDMServiceProto.InsertUserResponse) obj;
 
-      if (getSuccess()
-          != other.getSuccess()) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && (getSuccess()
+          == other.getSuccess());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -4609,7 +4551,7 @@ public final class IDMServiceProto {
       hash = (37 * hash) + SUCCESS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getSuccess());
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -4726,19 +4668,24 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.InsertUserResponse.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         success_ = false;
+
         return this;
       }
 
@@ -4765,49 +4712,42 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.InsertUserResponse buildPartial() {
         IdmService.IDMServiceProto.InsertUserResponse result = new IdmService.IDMServiceProto.InsertUserResponse(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.success_ = success_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.InsertUserResponse result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.success_ = success_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -4824,7 +4764,7 @@ public final class IDMServiceProto {
         if (other.getSuccess() != false) {
           setSuccess(other.getSuccess());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -4839,66 +4779,41 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.InsertUserResponse parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 8: {
-                success_ = input.readBool();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 8
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.InsertUserResponse) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private boolean success_ ;
       /**
        * <code>bool success = 1;</code>
-       * @return The success.
        */
-      @java.lang.Override
       public boolean getSuccess() {
         return success_;
       }
       /**
        * <code>bool success = 1;</code>
-       * @param value The success to set.
-       * @return This builder for chaining.
        */
       public Builder setSuccess(boolean value) {
         
         success_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>bool success = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearSuccess() {
-        bitField0_ = (bitField0_ & ~0x00000001);
+        
         success_ = false;
         onChanged();
         return this;
@@ -4906,7 +4821,7 @@ public final class IDMServiceProto {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -4936,18 +4851,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new InsertUserResponse(input, extensionRegistry);
       }
     };
 
@@ -4973,14 +4877,13 @@ public final class IDMServiceProto {
 
     /**
      * <code>bool success = 1;</code>
-     * @return The success.
      */
     boolean getSuccess();
   }
   /**
    * Protobuf type {@code IdmService.DeleteUserResponse}
    */
-  public static final class DeleteUserResponse extends
+  public  static final class DeleteUserResponse extends
       com.google.protobuf.GeneratedMessageV3 implements
       // @@protoc_insertion_point(message_implements:IdmService.DeleteUserResponse)
       DeleteUserResponseOrBuilder {
@@ -4990,19 +4893,56 @@ public final class IDMServiceProto {
       super(builder);
     }
     private DeleteUserResponse() {
-    }
-
-    @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new DeleteUserResponse();
+      success_ = false;
     }
 
     @java.lang.Override
     public final com.google.protobuf.UnknownFieldSet
     getUnknownFields() {
       return this.unknownFields;
+    }
+    private DeleteUserResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              success_ = input.readBool();
+              break;
+            }
+            default: {
+              if (!parseUnknownFieldProto3(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
@@ -5018,12 +4958,10 @@ public final class IDMServiceProto {
     }
 
     public static final int SUCCESS_FIELD_NUMBER = 1;
-    private boolean success_ = false;
+    private boolean success_;
     /**
      * <code>bool success = 1;</code>
-     * @return The success.
      */
-    @java.lang.Override
     public boolean getSuccess() {
       return success_;
     }
@@ -5045,7 +4983,7 @@ public final class IDMServiceProto {
       if (success_ != false) {
         output.writeBool(1, success_);
       }
-      getUnknownFields().writeTo(output);
+      unknownFields.writeTo(output);
     }
 
     @java.lang.Override
@@ -5058,7 +4996,7 @@ public final class IDMServiceProto {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(1, success_);
       }
-      size += getUnknownFields().getSerializedSize();
+      size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
     }
@@ -5073,10 +5011,11 @@ public final class IDMServiceProto {
       }
       IdmService.IDMServiceProto.DeleteUserResponse other = (IdmService.IDMServiceProto.DeleteUserResponse) obj;
 
-      if (getSuccess()
-          != other.getSuccess()) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
+      boolean result = true;
+      result = result && (getSuccess()
+          == other.getSuccess());
+      result = result && unknownFields.equals(other.unknownFields);
+      return result;
     }
 
     @java.lang.Override
@@ -5089,7 +5028,7 @@ public final class IDMServiceProto {
       hash = (37 * hash) + SUCCESS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getSuccess());
-      hash = (29 * hash) + getUnknownFields().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
@@ -5206,19 +5145,24 @@ public final class IDMServiceProto {
 
       // Construct using IdmService.IDMServiceProto.DeleteUserResponse.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
       }
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        bitField0_ = 0;
         success_ = false;
+
         return this;
       }
 
@@ -5245,49 +5189,42 @@ public final class IDMServiceProto {
       @java.lang.Override
       public IdmService.IDMServiceProto.DeleteUserResponse buildPartial() {
         IdmService.IDMServiceProto.DeleteUserResponse result = new IdmService.IDMServiceProto.DeleteUserResponse(this);
-        if (bitField0_ != 0) { buildPartial0(result); }
+        result.success_ = success_;
         onBuilt();
         return result;
       }
 
-      private void buildPartial0(IdmService.IDMServiceProto.DeleteUserResponse result) {
-        int from_bitField0_ = bitField0_;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.success_ = success_;
-        }
-      }
-
       @java.lang.Override
       public Builder clone() {
-        return super.clone();
+        return (Builder) super.clone();
       }
       @java.lang.Override
       public Builder setField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.setField(field, value);
+        return (Builder) super.setField(field, value);
       }
       @java.lang.Override
       public Builder clearField(
           com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
+        return (Builder) super.clearField(field);
       }
       @java.lang.Override
       public Builder clearOneof(
           com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
+        return (Builder) super.clearOneof(oneof);
       }
       @java.lang.Override
       public Builder setRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
+        return (Builder) super.setRepeatedField(field, index, value);
       }
       @java.lang.Override
       public Builder addRepeatedField(
           com.google.protobuf.Descriptors.FieldDescriptor field,
           java.lang.Object value) {
-        return super.addRepeatedField(field, value);
+        return (Builder) super.addRepeatedField(field, value);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
@@ -5304,7 +5241,7 @@ public final class IDMServiceProto {
         if (other.getSuccess() != false) {
           setSuccess(other.getSuccess());
         }
-        this.mergeUnknownFields(other.getUnknownFields());
+        this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
       }
@@ -5319,66 +5256,41 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        if (extensionRegistry == null) {
-          throw new java.lang.NullPointerException();
-        }
+        IdmService.IDMServiceProto.DeleteUserResponse parsedMessage = null;
         try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 8: {
-                success_ = input.readBool();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 8
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (IdmService.IDMServiceProto.DeleteUserResponse) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
-          onChanged();
-        } // finally
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
         return this;
       }
-      private int bitField0_;
 
       private boolean success_ ;
       /**
        * <code>bool success = 1;</code>
-       * @return The success.
        */
-      @java.lang.Override
       public boolean getSuccess() {
         return success_;
       }
       /**
        * <code>bool success = 1;</code>
-       * @param value The success to set.
-       * @return This builder for chaining.
        */
       public Builder setSuccess(boolean value) {
         
         success_ = value;
-        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <code>bool success = 1;</code>
-       * @return This builder for chaining.
        */
       public Builder clearSuccess() {
-        bitField0_ = (bitField0_ & ~0x00000001);
+        
         success_ = false;
         onChanged();
         return this;
@@ -5386,7 +5298,7 @@ public final class IDMServiceProto {
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
+        return super.setUnknownFieldsProto3(unknownFields);
       }
 
       @java.lang.Override
@@ -5416,18 +5328,7 @@ public final class IDMServiceProto {
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.setUnfinishedMessage(builder.buildPartial());
-        } catch (com.google.protobuf.UninitializedMessageException e) {
-          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
-        } catch (java.io.IOException e) {
-          throw new com.google.protobuf.InvalidProtocolBufferException(e)
-              .setUnfinishedMessage(builder.buildPartial());
-        }
-        return builder.buildPartial();
+        return new DeleteUserResponse(input, extensionRegistry);
       }
     };
 
@@ -5523,10 +5424,18 @@ public final class IDMServiceProto {
       "e.DeleteUserRequest\032\036.IdmService.DeleteU" +
       "serResponseB\021B\017IDMServiceProtob\006proto3"
     };
-    descriptor = com.google.protobuf.Descriptors.FileDescriptor
+    com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
+        new com.google.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
+          public com.google.protobuf.ExtensionRegistry assignDescriptors(
+              com.google.protobuf.Descriptors.FileDescriptor root) {
+            descriptor = root;
+            return null;
+          }
+        };
+    com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
-        });
+        }, assigner);
     internal_static_IdmService_AuthRequest_descriptor =
       getDescriptor().getMessageTypes().get(0);
     internal_static_IdmService_AuthRequest_fieldAccessorTable = new

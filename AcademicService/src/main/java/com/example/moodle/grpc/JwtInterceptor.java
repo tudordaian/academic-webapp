@@ -43,8 +43,10 @@ public class JwtInterceptor implements HandlerInterceptor {
 
         // Extrag tokenul din header si il prevalidez
         token = token.substring(7);
+        logger.info("Token: {}", token);
         TokenResponse tokenResponse = idmServiceClient.validateToken(token);
         if (!tokenResponse.getValid()) {
+            logger.info("TokenResponse: {}", tokenResponse);
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Unauthorized: Invalid token");
             return false;
