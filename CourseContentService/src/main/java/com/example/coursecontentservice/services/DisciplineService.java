@@ -27,7 +27,7 @@ public class DisciplineService {
 
     private final GenericMapper<DisciplineDTO, Discipline> mapper = new GenericMapper<>();
 
-    private final Path fileStorageLocation = Paths.get("CourseContentService/src/main/resources/course").toAbsolutePath().normalize();
+    private final Path fileStorageLocation = Paths.get("/app/course_files").toAbsolutePath().normalize();
 
     public DisciplineService(DisciplineRepository disciplineRepository) {
         this.disciplineRepository = disciplineRepository;

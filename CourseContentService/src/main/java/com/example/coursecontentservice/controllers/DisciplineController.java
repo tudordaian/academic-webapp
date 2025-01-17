@@ -113,6 +113,7 @@ public class DisciplineController {
         List<String> courseTitles = convertJsonToList(courseTitlesJson);
         List<String> labTitles = convertJsonToList(labTitlesJson);
 
+        // Verific daca disciplina exista inainte sa i adaug fisiere
         if(disciplineService.findByCode(code) == null) {
             return ResponseEntity.notFound().build();
         }
@@ -126,6 +127,7 @@ public class DisciplineController {
         return ResponseEntity.ok().build();
     }
 
+    // metoda pentru a converti parametrii json in liste pt materiale curs/lab de la uploadFiles
     private List<String> convertJsonToList(String json) {
         if (json == null || json.isEmpty()) {
             return new ArrayList<>();

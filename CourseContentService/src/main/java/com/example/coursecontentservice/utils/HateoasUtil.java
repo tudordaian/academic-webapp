@@ -43,7 +43,6 @@ public class HateoasUtil {
                 MultipartFile file = files.get(i);
                 validateFile(file);
                 try {
-                    // Store files locally in the filesystem
                     String fileName = file.getOriginalFilename();
                     Path targetLocation = fileStorageLocation.resolve(fileName != null ? fileName : "MISSING FILENAME");
                     Files.copy(file.getInputStream(), targetLocation);

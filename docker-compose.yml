@@ -29,8 +29,8 @@ services:
       MONGO_DBNAME: coursedb
       MONGO_USER: CustomUser
       MONGO_PASSWORD: CustomUserPassword
-    volumes:  # pentru a persista continutul si schimbarile din folderul course unde sunt stocate pdf-uri
-      - ./CourseContentService/src/main/resources/course:/app/src/main/resources/course
+    volumes:  # host_path:container_path
+      - ./CourseContentService/src/main/resources/course_files:/app/course_files
     networks:
       - app-network
 
@@ -51,6 +51,15 @@ services:
     networks:
       - app-network
 
+  envoy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: envoy
+    ports:
+      - "8083:8083"
+    networks:
+      - app-network
 
 networks:
   app-network:
