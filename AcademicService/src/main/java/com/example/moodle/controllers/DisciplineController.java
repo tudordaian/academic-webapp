@@ -20,6 +20,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/academicdb/disciplines")
 @SecurityRequirement(name = "bearerAuth")
+@CrossOrigin(origins="http://localhost:3001")
 public class DisciplineController {
     private final DisciplineService disciplineService;
     private final RestTemplate restTemplate;

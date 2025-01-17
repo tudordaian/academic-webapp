@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/academicdb/professors")
 @SecurityRequirement(name = "bearerAuth")
+@CrossOrigin(origins="http://localhost:3001")
 public class ProfessorController {
 
     private static final Logger logger = LoggerFactory.getLogger(JwtInterceptor.class);

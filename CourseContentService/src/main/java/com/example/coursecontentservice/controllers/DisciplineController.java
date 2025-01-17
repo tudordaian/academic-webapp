@@ -23,6 +23,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/mongodb/disciplines")
 @SecurityRequirement(name = "bearerAuth")
+@CrossOrigin(origins="http://localhost:3001")
 public class DisciplineController {
 
     private final DisciplineService disciplineService;
