@@ -171,6 +171,10 @@ public class JwtInterceptor implements HandlerInterceptor {
                         yield false;
                     }
                 }
+                // POST partial discipline
+                else if (requestURI.matches("/api/mongodb/disciplines/createPartial")){
+                    yield true;
+                }
                 // POST discipline contents
                 else if (requestURI.matches("/api/mongodb/disciplines/[^/]+")
                         && ("POST".equalsIgnoreCase(request.getMethod()) || "PATCH".equalsIgnoreCase(request.getMethod()))) {

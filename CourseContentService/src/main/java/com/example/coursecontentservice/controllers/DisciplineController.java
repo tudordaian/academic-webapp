@@ -23,7 +23,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/mongodb/disciplines")
 @SecurityRequirement(name = "bearerAuth")
-@CrossOrigin(origins="http://localhost:3001")
+//@CrossOrigin(origins="http://localhost:3001")
 public class DisciplineController {
 
     private final DisciplineService disciplineService;
@@ -89,6 +89,25 @@ public class DisciplineController {
             DisciplineDTO createdDiscipline = disciplineService.createDiscipline(disciplineDTO);
             return ResponseEntity.ok(HateoasUtil.toDisciplineEntityModel(createdDiscipline));
         }
+    }
+
+
+    @PostMapping("/createPartial")
+    public ResponseEntity<EntityModel<DisciplineDTO>> createPartialDiscipline(
+            @RequestParam String code,
+            @RequestParam String name) {
+
+        // Verific daca exista deja disciplina
+        if (disciplineService.findByCode(code) != null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+
+        DisciplineDTO disciplineDTO = new DisciplineDTO();
+        disciplineDTO.setCode(code);
+        disciplineDTO.setName(name);
+        DisciplineDTO createdDiscipline = disciplineService.createDiscipline(disciplineDTO);
+
+        return ResponseEntity.ok(HateoasUtil.toDisciplineEntityModel(createdDiscipline));
     }
 
 

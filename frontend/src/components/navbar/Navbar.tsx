@@ -12,6 +12,7 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, setToken, setSub, setRole, setIsLoggedIn, token }) => {
+
     const handleLogout = async () => {
         // creez un obiect TokenRequest si fac un apel grpc catre destroyToken pt a face logout
         const request = TokenRequest.create();

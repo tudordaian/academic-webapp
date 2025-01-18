@@ -21,13 +21,13 @@ public class HateoasUtil {
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                 .getDisciplineByCode(disciplineDTO.getCode())).withSelfRel().withType("GET");
         // Post link
-        Link postLink = Link.of("http://localhost:8080/api/mongodb/disciplines/" + disciplineDTO.getCode())
+        Link postLink = Link.of("http://localhost:8081/api/mongodb/disciplines/" + disciplineDTO.getCode())
                 .withRel("create").withType("POST");
         // Update link
         Link updateLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
                 .updateDiscipline(disciplineDTO.getCode(), disciplineDTO)).withRel("update").withType("PATCH");
         // Upload file link
-        Link uploadFileLink = Link.of("http://localhost:8080/api/mongodb/disciplines/upload/" + disciplineDTO.getCode())
+        Link uploadFileLink = Link.of("http://localhost:8081/api/mongodb/disciplines/upload/" + disciplineDTO.getCode())
                 .withRel("upload-file").withType("POST");
         // Delete link
         Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
@@ -46,8 +46,8 @@ public class HateoasUtil {
                     String fileName = file.getOriginalFilename();
                     Path targetLocation = fileStorageLocation.resolve(fileName != null ? fileName : "MISSING FILENAME");
                     Files.copy(file.getInputStream(), targetLocation);
-                    String fileUrl = "/api/mongodb/disciplines/file/" + code + "?filename=" + fileName;
-                    String deleteFileUrl = "/api/mongodb/disciplines/deletefile/" + code + "?filename=" + fileName;
+                    String fileUrl = "http://localhost:8081/api/mongodb/disciplines/file/" + code + "?filename=" + fileName;
+                    String deleteFileUrl = "http://localhost:8081/api/mongodb/disciplines/deletefile/" + code + "?filename=" + fileName;
                     resources.add(new ResourceFile(titles.get(i), fileUrl, deleteFileUrl));
                 } catch (IOException ex) {
                     throw new RuntimeException("Could not store file " + file.getOriginalFilename(), ex);

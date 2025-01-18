@@ -17,6 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -25,7 +26,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/academicdb/students")
 @SecurityRequirement(name = "bearerAuth")
-@CrossOrigin(origins="http://localhost:3001")
+//@CrossOrigin(origins="http://localhost:3001")
 public class StudentController {
 
     private static final Logger logger = LoggerFactory.getLogger(JwtInterceptor.class);
@@ -103,7 +104,7 @@ public class StudentController {
                  InvalidStudyYearException |
                  YearDoesNotMatchGroupException |
                  YearDoesNotMatchDegreeException e) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Collections.singletonMap("error", e.getMessage()));
         }
     }
 
@@ -119,7 +120,7 @@ public class StudentController {
                  InvalidStudyYearException |
                  YearDoesNotMatchGroupException |
                  YearDoesNotMatchDegreeException e) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Collections.singletonMap("error", e.getMessage()));
         }
     }
 

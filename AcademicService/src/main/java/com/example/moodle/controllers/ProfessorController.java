@@ -21,6 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -29,7 +30,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/academicdb/professors")
 @SecurityRequirement(name = "bearerAuth")
-@CrossOrigin(origins="http://localhost:3001")
+//@CrossOrigin(origins="http://localhost:3001")
 public class ProfessorController {
 
     private static final Logger logger = LoggerFactory.getLogger(JwtInterceptor.class);
@@ -58,7 +59,7 @@ public class ProfessorController {
         try {
             professors = professorService.getAllProfessors(page, size, qualification, first_name);
         } catch (InvalidTeachingQualificationException e) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Collections.singletonMap("error", e.getMessage()));
         }
         if (professors.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
@@ -120,9 +121,9 @@ public class ProfessorController {
             ProfessorDTO createdProfessor = professorService.createProfessor(professorDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(createdProfessor);
         } catch (DuplicateEmailException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Collections.singletonMap("error", e.getMessage()));
         } catch (InvalidAssociationException | InvalidTeachingQualificationException e) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Collections.singletonMap("error", e.getMessage()));
         }
     }
 
@@ -135,9 +136,9 @@ public class ProfessorController {
                     .map(ResponseEntity::ok)
                     .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
         } catch (DuplicateEmailException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Collections.singletonMap("error", e.getMessage()));
         } catch (InvalidAssociationException | InvalidTeachingQualificationException e) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Collections.singletonMap("error", e.getMessage()));
         }
     }
 

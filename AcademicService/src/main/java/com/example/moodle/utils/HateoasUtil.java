@@ -51,10 +51,10 @@ public class HateoasUtil {
                 .withRel("discipline's students").withType("GET");
         // Post link
         Link postLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .createOrUpdateDiscipline(professorId, disciplineDTO)).withRel("create").withType("POST");
+                .createOrUpdateDiscipline(professorId, disciplineDTO, null)).withRel("create").withType("POST");
         // Update link
         Link updateLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .createOrUpdateDiscipline(professorId, disciplineDTO)).withRel("update").withType("PUT");
+                .createOrUpdateDiscipline(professorId, disciplineDTO, null)).withRel("update").withType("PUT");
         // Delete link
         Link deleteLink = Link.of("http://localhost:8080/api/academicdb/disciplines/" + disciplineDTO.getCode())
                 .withRel("delete").withType("DELETE");
@@ -94,7 +94,11 @@ public class HateoasUtil {
         Link deleteLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .deleteProfessor(Long.valueOf(professorDTO.getId())))
                 .withRel("delete").withType("DELETE");
-        return EntityModel.of(professorDTO, selfLink, parentLink, disciplinesLink, allDisciplinesLink, postLink, updateLink, deleteLink);
+        // Upsert discipline link
+        Link upsertDisciplineLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
+                .createOrUpdateDiscipline(Long.valueOf(professorDTO.getId()), null, null))
+                .withRel("upsert_discipline").withType("PUT");
+        return EntityModel.of(professorDTO, selfLink, parentLink, disciplinesLink, allDisciplinesLink, postLink, updateLink, deleteLink, upsertDisciplineLink);
     }
 
     public static EntityModel<DisciplineDTO> toDisciplineEntityModelForProfessor(DisciplineDTO disciplineDTO) {
@@ -114,7 +118,7 @@ public class HateoasUtil {
                 + disciplineDTO.getCode() + "/students").withRel("students").withType("GET");
         // Update link
         Link updateLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .createOrUpdateDiscipline(disciplineDTO.getDisciplineOwnerId(), disciplineDTO))
+                .createOrUpdateDiscipline(disciplineDTO.getDisciplineOwnerId(), disciplineDTO, null))
                 .withRel("update").withType("PUT");
         // Delete link
         Link deleteLink = Link.of("http://localhost:8080/api/academicdb/disciplines/" + disciplineDTO.getCode())

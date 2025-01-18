@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -20,7 +21,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/academicdb/disciplines")
 @SecurityRequirement(name = "bearerAuth")
-@CrossOrigin(origins="http://localhost:3001")
+//@CrossOrigin(origins="http://localhost:3001")
 public class DisciplineController {
     private final DisciplineService disciplineService;
     private final RestTemplate restTemplate;
@@ -41,7 +42,7 @@ public class DisciplineController {
         try {
             disciplinePage = disciplineService.getAllDisciplines(page, size, type, category);
         } catch (InvalidDisciplineTypeException | InvalidDisciplineCategoryException e) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Collections.singletonMap("error", e.getMessage()));
         }
         if (disciplinePage.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
@@ -70,13 +71,13 @@ public class DisciplineController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> createOrUpdateDiscipline(@PathVariable Long id, @RequestBody DisciplineDTO disciplineDTO) {
+    public ResponseEntity<?> createOrUpdateDiscipline(@PathVariable Long id, @RequestBody DisciplineDTO disciplineDTO, HttpServletRequest request) {
         try {
             if (disciplineService.getDisciplineByCode(disciplineDTO.getCode()).isPresent()) {
-                DisciplineDTO updatedDiscipline = disciplineService.createOrUpdateDiscipline(id, disciplineDTO);
+                DisciplineDTO updatedDiscipline = disciplineService.createOrUpdateDiscipline(id, disciplineDTO, request);
                 return ResponseEntity.ok(updatedDiscipline);
             } else {
-                DisciplineDTO createdDiscipline = disciplineService.createOrUpdateDiscipline(id, disciplineDTO);
+                DisciplineDTO createdDiscipline = disciplineService.createOrUpdateDiscipline(id, disciplineDTO, request);
                 return ResponseEntity.status(HttpStatus.CREATED).body(createdDiscipline);
             }
         } catch (IllegalArgumentException e) {
@@ -85,7 +86,7 @@ public class DisciplineController {
                  InvalidDisciplineTypeException |
                  InvalidDisciplineCategoryException |
                  InvalidExamTypeException e) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Collections.singletonMap("error", e.getMessage()));
         }
     }
 

@@ -115,8 +115,30 @@ public class DisciplineService {
 
     public boolean deleteFile(String filename) {
         try {
+            // Sterg fisierul din sistem
             Path filePath = fileStorageLocation.resolve(filename).normalize();
             Files.deleteIfExists(filePath);
+
+            // Iterez prin documentele mongo pt a sterge si metadatele fisierului stocate in document
+            List<Discipline> disciplines = disciplineRepository.findAll();
+            for (Discipline discipline : disciplines) {
+                boolean updated = false;
+
+                List<ResourceFile> courseResources = discipline.getCourse_resources();
+                if (courseResources != null) {
+                    courseResources.removeIf(resourceFile -> resourceFile.getFile().contains(filename));
+                    updated = true;
+                }
+
+                List<ResourceFile> labResources = discipline.getLab_resources();
+                if (labResources != null) {
+                    labResources.removeIf(resourceFile -> resourceFile.getFile().contains(filename));
+                    updated = true;
+                }
+                if (updated) {
+                    disciplineRepository.save(discipline);
+                }
+            }
             return true;
         } catch (IOException e) {
             throw new RuntimeException("Failed to delete file: " + filename, e);

@@ -8,9 +8,15 @@ import com.example.moodle.entities.Professor;
 import com.example.moodle.enums.*;
 import com.example.moodle.exceptions.*;
 import com.example.moodle.repositories.DisciplineRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,13 +28,16 @@ public class DisciplineService {
     private final ProfessorService professorService;
     private final StudentService studentService;
     private final GenericMapper<DisciplineDTO, Discipline> mapper = new GenericMapper<>();
+    private final RestTemplate restTemplate;
 
     public DisciplineService(DisciplineRepository disciplineRepository,
                              ProfessorService professorService,
-                             StudentService studentService) {
+                             StudentService studentService,
+                             RestTemplate restTemplate) {
         this.disciplineRepository = disciplineRepository;
         this.professorService = professorService;
         this.studentService = studentService;
+        this.restTemplate = restTemplate;
     }
 
     public List<DisciplineDTO> getAllDisciplines(int page, int size, String type, String category) {
@@ -78,7 +87,7 @@ public class DisciplineService {
         return students.isEmpty() ? Optional.empty() : Optional.of(students);
     }
 
-    public DisciplineDTO createOrUpdateDiscipline(Long professorId, DisciplineDTO disciplineDTO) {
+    public DisciplineDTO createOrUpdateDiscipline(Long professorId, DisciplineDTO disciplineDTO, HttpServletRequest request) {
         validateInput(disciplineDTO);
         Discipline discipline = disciplineRepository.findByCode(disciplineDTO.getCode()).orElseGet(Discipline::new);
         discipline.setCode(disciplineDTO.getCode());
@@ -104,6 +113,19 @@ public class DisciplineService {
         professorService.save(professor);
         Discipline savedDiscipline = disciplineRepository.save(discipline);
         studentService.addDisciplineToStudentsByStudyYear(savedDiscipline.getCode(), savedDiscipline.getStudyYear());
+
+        String url = "http://course-content-mongo-service:8081/api/mongodb/disciplines/createPartial?code=" + disciplineDTO.getCode() + "&name=" + disciplineDTO.getDisciplineName();
+        HttpHeaders headers = new HttpHeaders();
+        String token = request.getHeader("Authorization");
+        if (token != null && token.startsWith("Bearer ")) {
+            headers.set("Authorization", token);
+        }
+        HttpEntity<String> entity = new HttpEntity<>(headers);
+        try {
+            restTemplate.exchange(url, HttpMethod.POST, entity, Void.class);
+        } catch (HttpClientErrorException.Conflict e) {
+            // nimic
+        }
 
         return new DisciplineDTO(savedDiscipline);
     }

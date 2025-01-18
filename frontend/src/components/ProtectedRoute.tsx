@@ -1,12 +1,8 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import ProtectedRouteProps from "../props/ProtectedRouteProps.ts";
 
-interface ProtectedRouteProps {
-    isLoggedIn: boolean;
-    role: string;
-    allowedRoles: string[];
-    children: React.ReactNode;
-}
+
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ isLoggedIn, role, allowedRoles, children }) => {
     if (!isLoggedIn) {
