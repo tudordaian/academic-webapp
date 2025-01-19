@@ -1,3 +1,9 @@
+interface DisciplineLink {
+    rel: string;
+    href: string;
+    type: string;
+}
+
 interface ProfessorDiscipline {
     code: string,
     disciplineOwnerId: number,
@@ -6,14 +12,7 @@ interface ProfessorDiscipline {
     disciplineType: string,
     disciplineCategory: string,
     examType: string,
-    links: [
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string }
-    ]
+    links: DisciplineLink[];
 }
 
 export default ProfessorDiscipline;

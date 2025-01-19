@@ -221,6 +221,10 @@ public class JwtInterceptor implements HandlerInterceptor {
                 else if (requestURI.matches("/api/academicdb/professors") && "POST".equalsIgnoreCase(request.getMethod())) {
                     yield true;
                 }
+                // PUT professor
+                else if (requestURI.matches("/api/academicdb/professors/\\d+") && "PUT".equalsIgnoreCase(request.getMethod())) {
+                    yield true;
+                }
                 // DELETE professor
                 else if (requestURI.matches("/api/academicdb/professors/\\d+") && "DELETE".equalsIgnoreCase(request.getMethod())) {
                     yield true;

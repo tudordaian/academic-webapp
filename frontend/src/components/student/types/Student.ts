@@ -1,3 +1,9 @@
+interface StudentLink {
+    rel: string;
+    href: string;
+    type: string;
+}
+
 interface Student {
     id: number;
     firstName: string;
@@ -32,14 +38,7 @@ interface Student {
             type: string;
         };
     };
-    links: [
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string },
-        { rel: string, href: string, type: string }
-    ];
+    links: StudentLink[];
 }
 
 export default Student;

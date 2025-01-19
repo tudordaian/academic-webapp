@@ -1,7 +1,10 @@
 import { useCallback } from 'react';
 import Student from '../../student/types/Student';
 
-const useFetchDisciplineStudents = (token: string, setSelectedDisciplineName: (name: string) => void, setStudents: (students: Student[]) => void, setSelectedComponent: (component: string) => void) => {
+const useFetchDisciplineStudents = (token: string,
+                                    setSelectedDisciplineName: (name: string) => void,
+                                    setStudents: (students: Student[]) => void,
+                                    setSelectedComponent: (component: string) => void) => {
     const fetchDisciplineStudents = useCallback(async (href: string, disciplineName: string) => {
         setSelectedDisciplineName(disciplineName);
         const response = await fetch(href, {

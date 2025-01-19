@@ -54,13 +54,13 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, setToken, setSub, setRole, 
     };
 
     return (
-        <nav>
+        <nav style={{ backgroundColor: 'darkgray', padding: '10px', borderRadius: '5px' }}>
             <h1>Academic platform</h1>
             {isLoggedIn && (
                 <>
-                    <button onClick={() => openLink('http://localhost:8080/v3/api-docs')}>API Docs 8080</button>
-                    <button onClick={() => openLink('http://localhost:8081/v3/api-docs')}>API Docs 8081</button>
-                    <button onClick={handleLogout}>Logout</button>
+                    <button style={{ marginLeft: '10px' }} onClick={() => openLink('http://localhost:8080/v3/api-docs')}>API Docs 8080</button>
+                    <button style={{ marginLeft: '10px' }} onClick={() => openLink('http://localhost:8081/v3/api-docs')}>API Docs 8081</button>
+                    <button style={{ marginLeft: '10px' }} onClick={handleLogout}>Logout</button>
                 </>
             )}
         </nav>

@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import UserProps from "../../props/UserProps.ts";
 import Student from "../student/types/Student.ts";
 import Professor from "../professor/types/Professor.ts";
-import CreateStudent from "../student/components/CreateStudent.tsx";
-import CreateProfessor from "../student/components/CreateProfessor.tsx";
-import ShowStudents from "../student/components/ShowStudents.tsx";
-import ShowProfessors from "../student/components/ShowProfessors.tsx";
+import CreateStudent from "./components/CreateStudent.tsx";
+import CreateProfessor from "./components/CreateProfessor.tsx";
+import ShowStudents from "./components/ShowStudents.tsx";
+import ShowProfessors from "./components/ShowProfessors.tsx";
 
 const AdminPage: React.FC<UserProps> = ({ token }) => {
     const [students, setStudents] = useState<Student[]>([]);

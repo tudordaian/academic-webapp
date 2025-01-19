@@ -16,6 +16,8 @@ import useShowDisciplineContent from "./hooks/useShowDisciplineContent.ts";
 import useFetchDisciplineStudents from "./hooks/useFetchDisciplineStudents.ts";
 import useDownloadFile from "./hooks/useDownloadFile.ts";
 import useDeleteFile from "./hooks/useDeleteFile.ts";
+import Professor from "./types/Professor.ts";
+import ProfessorForm from "./components/ProfessorForm.tsx";
 
 interface ProfessorDiscipline {
     disciplineName: string;
@@ -46,6 +48,7 @@ const ProfessorPage: React.FC<UserProps> = ({ sub, role, token }) => {
     const { handleDeleteFile } = useDeleteFile(token, handleShowDisciplineContent, disciplineContent);
     const [type, setType] = useState<string>("");
     const [category, setCategory] = useState<string>("");
+    const [updatedFields, setUpdatedFields] = useState<Partial<Professor>>({});
 
     const handleDeleteDiscipline = async () => {
         const response = await fetch(deleteUrl, {
@@ -104,6 +107,40 @@ const ProfessorPage: React.FC<UserProps> = ({ sub, role, token }) => {
         }
     };
 
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+        setUpdatedFields((prevFields) => ({
+            ...prevFields,
+            [name]: value,
+        }));
+    };
+
+    const handleUpdateProfessor = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (professor) {
+            try {
+                const response = await fetch(professor._links.update.href, {
+                    method: professor._links.update.type,
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(updatedFields)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.log("Error data", errorData);
+                } else {
+                    const data = await response.json();
+                    console.log("Updated Professor:", data);
+                }
+            } catch (err) {
+                console.log("Error", err);
+            }
+        }
+    };
+
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -117,8 +154,20 @@ const ProfessorPage: React.FC<UserProps> = ({ sub, role, token }) => {
             <h1>Professor Page</h1>
             {professor && (
                 <div>
-                    <ProfessorInfo professor={professor} role={role} />
-                    <UpsertDisciplineForm onSubmit={handleUpsertDiscipline} disciplineOwnerId={professor.id} />
+                    <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between' }}>
+                        <div style={{ flex: 1 }}>
+                            <ProfessorInfo professor={professor} role={role} />
+                        </div>
+                        <div style={{ flex: 1 }}>
+                            <ProfessorForm
+                                handleInputChange={handleInputChange}
+                                handleUpdateProfessor={handleUpdateProfessor}
+                            />
+                        </div>
+                        <div style={{ flex: 1 }}>
+                            <UpsertDisciplineForm onSubmit={handleUpsertDiscipline} disciplineOwnerId={professor.id} />
+                        </div>
+                    </div>
                     <button onClick={handleFetchDisciplines}>Show Disciplines</button>
                     <button onClick={() => handleFetchAllDisciplines(0)}>Show All Disciplines</button>
                     {selectedComponent === "disciplines" && (
@@ -129,31 +178,39 @@ const ProfessorPage: React.FC<UserProps> = ({ sub, role, token }) => {
                             confirmDeleteDiscipline={confirmDeleteDiscipline}
                         />
                     )}
-                    <div>
-                        <select value={type} onChange={(e) => setType(e.target.value)}>
-                            <option value="">Select Type</option>
-                            <option value="REQUIRED">REQUIRED</option>
-                            <option value="OPTIONAL">OPTIONAL</option>
-                        </select>
-                        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                            <option value="">Select Category</option>
-                            <option value="FIELD">FIELD</option>
-                            <option value="SPECIALTY">SPECIALTY</option>
-                            <option value="ADJACENT">ADJACENT</option>
-                        </select>
-                    </div>
+
+
                     {selectedComponent === "allDisciplines" && (
                         <div>
                             <h2>All Disciplines</h2>
+                            <div>
+                                <select value={type} onChange={(e) => setType(e.target.value)}>
+                                    <option value="">Select Type</option>
+                                    <option value="REQUIRED">REQUIRED</option>
+                                    <option value="OPTIONAL">OPTIONAL</option>
+                                </select>
+                                <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                                    <option value="">Select Category</option>
+                                    <option value="FIELD">FIELD</option>
+                                    <option value="SPECIALTY">SPECIALTY</option>
+                                    <option value="ADJACENT">ADJACENT</option>
+                                </select>
+                            </div>
                             <ul>
                                 {allDisciplines.length > 0 ? (
                                     allDisciplines.map((discipline, index) => (
-                                        <li key={index}>
-                                            <p>Discipline name: {discipline.disciplineName}</p>
-                                            <p>Code: {discipline.code}</p>
-                                            <p>Category: {discipline.disciplineCategory}</p>
-                                            <p>Type: {discipline.disciplineType}</p>
-                                            <p>Exam Type: {discipline.examType}</p>
+                                        <li key={index} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                            <div style={{ border: '1px solid white', display: 'flex', flexDirection: 'column', width: '650px', height: '200px' }}>
+                                                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px' }}>
+                                                    <p style={{ marginRight: '10px' }}>Discipline name: {discipline.disciplineName}</p>
+                                                    <p style={{ marginRight: '10px' }}>Code: {discipline.code}</p>
+                                                    <p>Category: {discipline.disciplineCategory}</p>
+                                                </div>
+                                                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px' }}>
+                                                    <p style={{ marginRight: '10px' }}>Type: {discipline.disciplineType}</p>
+                                                    <p>Exam Type: {discipline.examType}</p>
+                                                </div>
+                                            </div>
                                         </li>
                                     ))
                                 ) : (

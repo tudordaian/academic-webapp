@@ -1,5 +1,5 @@
 import React from 'react';
-import Professor from '../types/Professor.ts';
+import Professor from '../../professor/types/Professor.ts';
 
 interface CreateProfessorProps {
     newProfessor: Partial<Professor>;

@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import UserProps from "../../props/UserProps.ts";
 import useFetchStudent from "./hooks/useFetchStudent.ts";
 import Student from "./types/Student.ts";
+import DisciplineContent from "./components/DisciplineContent.tsx";
+import StudentForm from "./components/StudentForm.tsx";
 
 const StudentPage: React.FC<UserProps> = ({ sub, role, token }) => {
     const { student, loading, error, fetchStudent } = useFetchStudent(sub, token);
@@ -58,13 +60,16 @@ const StudentPage: React.FC<UserProps> = ({ sub, role, token }) => {
     };
 
     const handleFetchDisciplines = async () => {
-        if (student) {
+        if (disciplineContent) {
+            setDisciplineContent(null);
+        } else if (student) {
             const response = await fetch(student._links.disciplines.href, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
             });
             const data = await response.json();
+            console.log("Disciplines:", data);
             setDisciplines(data);
         }
     };
@@ -107,116 +112,54 @@ const StudentPage: React.FC<UserProps> = ({ sub, role, token }) => {
             <h1>Student Page</h1>
             {student && (
                 <div>
-                    <p>Username: {student.email}</p>
-                    <p>First Name: {student.firstName}</p>
-                    <p>Last Name: {student.lastName}</p>
-                    <p>Academic Degree: {student.academicDegree}</p>
-                    <p>Study Year: {student.studyYear}</p>
-                    <p>Group: {student.group}</p>
-                    <p>Role: {role}</p>
-                    {updateError && <p style={{ color: 'red' }}>{updateError}</p>}
-                    <form onSubmit={handleUpdateStudent}>
-                        <input
-                            type="text"
-                            name="firstName"
-                            placeholder="First Name"
-                            onChange={handleInputChange}
-                        />
-                        <input
-                            type="text"
-                            name="lastName"
-                            placeholder="Last Name"
-                            onChange={handleInputChange}
-                        />
-                        <select
-                            name="academicDegree"
-                            onChange={handleInputChange}
-                        >
-                            <option value="">Select Academic Degree</option>
-                            <option value="BACHELOR">BACHELOR</option>
-                            <option value="MASTER">MASTER</option>
-                        </select>
-                        <select
-                            name="studyYear"
-                            onChange={handleInputChange}
-                        >
-                            <option value="">Select Study Year</option>
-                            {studyYears.map(year => (
-                                <option key={year} value={year}>{year}</option>
-                            ))}
-                        </select>
-                        <input
-                            type="number"
-                            name="group"
-                            placeholder="Group"
-                            onChange={handleInputChange}
-                        />
-                        <button type="submit">Update Student</button>
-                    </form>
-                    <button onClick={handleFetchDisciplines}>Fetch Disciplines</button>
-                    {disciplines.length > 0 && (
+                    <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between' }}>
+                        <div style={{ flex: 1 }}>
+                            <p>Username: {student.email}</p>
+                            <p>First Name: {student.firstName}</p>
+                            <p>Last Name: {student.lastName}</p>
+                            <p>Academic Degree: {student.academicDegree}</p>
+                            <p>Study Year: {student.studyYear}</p>
+                            <p>Group: {student.group}</p>
+                            <p>Role: {role}</p>
+                            {updateError && <p style={{ color: 'red' }}>{updateError}</p>}
+                        </div>
+                        <div style={{ flex: 1 }}>
+                            <StudentForm
+                                studyYears={studyYears}
+                                handleInputChange={handleInputChange}
+                                handleUpdateStudent={handleUpdateStudent}
+                            />
+                        </div>
+                    </div>
+                    <button onClick={handleFetchDisciplines}>Your disciplines</button>
+                    {disciplines.length > 0 && !disciplineContent && (
                         <div>
                             <h2>Disciplines</h2>
                             <ul>
                                 {disciplines.map((discipline, index) => (
-                                    <li key={index}>
-                                        <p>Code: {discipline.code}</p>
-                                        <p>Category: {discipline.disciplineCategory}</p>
-                                        <p>Name: {discipline.disciplineName}</p>
-                                        <p>Type: {discipline.disciplineType}</p>
-                                        <p>Exam Type: {discipline.examType}</p>
-                                        <button onClick={() => handleShowDisciplineContent(discipline.links[0].href)}>
-                                            Show Content
-                                        </button>
+                                    <li key={index} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                        <div style={{ border: '1px solid white', display: 'flex', flexDirection: 'column', width: '650px', height: '200px' }}>
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px' }}>
+                                                <p style={{ marginRight: '10px' }}>Name: {discipline.disciplineName}</p>
+                                                <p style={{ marginRight: '10px' }}>Code: {discipline.code}</p>
+                                                <p>Category: {discipline.disciplineCategory}</p>
+                                            </div>
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px' }}>
+                                                <p style={{ marginRight: '10px' }}>Type: {discipline.disciplineType}</p>
+                                                <p>Exam Type: {discipline.examType}</p>
+                                            </div>
+                                            <button onClick={() => handleShowDisciplineContent(discipline.links[0].href)}>Show Content</button>
+                                        </div>
                                     </li>
                                 ))}
                             </ul>
                         </div>
                     )}
                     {disciplineContent && (
-                        <div>
-                            <h2>Discipline Content</h2>
-                            <h3>Course Resources</h3>
-                            <table>
-                                <thead>
-                                <tr>
-                                    <th>Title</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                {disciplineContent.course_resources.map((resource: any, index: number) => (
-                                    <tr key={index}>
-                                        <td>{resource.title}</td>
-                                        <td>
-                                            <button onClick={() => handleDownloadFile(resource.file)}>
-                                                Download
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                                </tbody>
-                            </table>
-                            <h3>Lab Resources</h3>
-                            <table>
-                                <thead>
-                                <tr>
-                                    <th>Title</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                {disciplineContent.lab_resources.map((resource: any, index: number) => (
-                                    <tr key={index}>
-                                        <td>{resource.title}</td>
-                                        <td>
-                                            <button onClick={() => handleDownloadFile(resource.file)}>
-                                                Download
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                                </tbody>
-                            </table>
-                        </div>
+                        <DisciplineContent
+                            disciplineContent={disciplineContent}
+                            handleDownloadFile={handleDownloadFile}
+                        />
                     )}
                 </div>
             )}

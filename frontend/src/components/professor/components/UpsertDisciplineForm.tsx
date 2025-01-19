@@ -35,21 +35,21 @@ const UpsertDisciplineForm: React.FC<UpsertDisciplineFormProps> = ({ onSubmit, d
     };
 
     return (
-        <form onSubmit={handleSubmit}>
-            <h3>Upsert Discipline</h3>
-            <div>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' }}>
+            <h3 style={{ marginBottom: '20px' }}>Upsert Discipline</h3>
+            <div style={{ marginBottom: '20px' }}>
                 <label>Code:</label>
                 <input type="text" value={code} onChange={(e) => setCode(e.target.value)} required />
             </div>
-            <div>
+            <div style={{ marginBottom: '20px' }}>
                 <label>Name:</label>
                 <input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
             </div>
-            <div>
+            <div style={{ marginBottom: '20px' }}>
                 <label>Study Year:</label>
                 <input type="number" value={studyYear} onChange={(e) => setStudyYear(parseInt(e.target.value))} required />
             </div>
-            <div>
+            <div style={{ marginBottom: '20px' }}>
                 <label>Category:</label>
                 <select value={category} onChange={(e) => setCategory(e.target.value)} required>
                     <option value="">Select Category</option>
@@ -58,7 +58,7 @@ const UpsertDisciplineForm: React.FC<UpsertDisciplineFormProps> = ({ onSubmit, d
                     <option value="ADJACENT">ADJACENT</option>
                 </select>
             </div>
-            <div>
+            <div style={{ marginBottom: '20px' }}>
                 <label>Type:</label>
                 <select value={type} onChange={(e) => setType(e.target.value)} required>
                     <option value="">Select Type</option>
@@ -66,7 +66,7 @@ const UpsertDisciplineForm: React.FC<UpsertDisciplineFormProps> = ({ onSubmit, d
                     <option value="OPTIONAL">OPTIONAL</option>
                 </select>
             </div>
-            <div>
+            <div style={{ marginBottom: '20px' }}>
                 <label>Exam Type:</label>
                 <select value={examType} onChange={(e) => setExamType(e.target.value)} required>
                     <option value="">Select Exam Type</option>
