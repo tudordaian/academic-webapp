@@ -61,8 +61,8 @@ public class JwtInterceptor implements HandlerInterceptor {
         String username = tokenResponse.getSub();
         String requestURI = request.getRequestURI();
 
-        // OPENAPI descriptors
-        if (requestURI.matches("/v3/api-docs") || requestURI.matches("/swagger-ui/index.html")) {
+        // OPENAPI descriptor
+        if (requestURI.matches("/v3/api-docs")) {
             return true;
         }
 

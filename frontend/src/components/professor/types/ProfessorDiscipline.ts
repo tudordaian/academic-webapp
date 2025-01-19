@@ -11,6 +11,7 @@ interface ProfessorDiscipline {
         { rel: string, href: string, type: string },
         { rel: string, href: string, type: string },
         { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
         { rel: string, href: string, type: string }
     ]
 }

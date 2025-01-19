@@ -32,6 +32,14 @@ interface Student {
             type: string;
         };
     };
+    links: [
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string }
+    ];
 }
 
 export default Student;

@@ -69,8 +69,8 @@ public class JwtInterceptor implements HandlerInterceptor {
         headers.set("Authorization", "Bearer " + token);
         HttpEntity<String> httpEntity = new HttpEntity<>(headers);
 
-        // OPENAPI descriptors
-        if (requestURI.matches("/v3/api-docs") || requestURI.matches("/swagger-ui/index.html")) {
+        // OPENAPI descriptor
+        if (requestURI.matches("/v3/api-docs")) {
             return true;
         }
 

@@ -1,3 +1,15 @@
-FROM envoyproxy/envoy:v1.18.3
-COPY ../envoy.yaml /etc/envoy/envoy.yaml
-CMD ["envoy", "-c", "/etc/envoy/envoy.yaml"]
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["npm", "run", "preview"]

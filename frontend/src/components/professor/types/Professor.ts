@@ -19,7 +19,7 @@ interface Professor {
             href: string;
             type: string;
         };
-        "all disciplines": {
+        all_disciplines: {
             href: string;
             type: string;
         };
@@ -40,6 +40,15 @@ interface Professor {
             type: string;
         }
     }
+    links:[
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string },
+        { rel: string, href: string, type: string }
+    ]
 }
 
 export default Professor

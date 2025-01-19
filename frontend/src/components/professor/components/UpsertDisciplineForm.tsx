@@ -36,6 +36,7 @@ const UpsertDisciplineForm: React.FC<UpsertDisciplineFormProps> = ({ onSubmit, d
 
     return (
         <form onSubmit={handleSubmit}>
+            <h3>Upsert Discipline</h3>
             <div>
                 <label>Code:</label>
                 <input type="text" value={code} onChange={(e) => setCode(e.target.value)} required />

@@ -17,8 +17,8 @@ public class HateoasUtil {
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(StudentController.class)
                 .getStudentById(Long.valueOf(studentDTO.getId()))).withSelfRel().withType("GET");
         // Parent link
-        Link parentLink = Link.of("http://localhost:8080/api/academicdb/students/all?page=0&size=10")
-                .withRel("parent").withType("GET");
+        Link parentLink = Link.of("http://localhost:8080/api/academicdb/students/all")
+                .withRel("parent_paginated").withType("GET");
         // Student's disciplines link
         Link disciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(StudentController.class)
                 .getDisciplnesByStudentId(Long.valueOf(studentDTO.getId()))).withRel("disciplines").withType("GET");
@@ -74,15 +74,15 @@ public class HateoasUtil {
         Link selfLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .getProfessorById(Long.valueOf(professorDTO.getId()))).withSelfRel().withType("GET");
         // Parent link
-        Link parentLink = Link.of("http://localhost:8080/api/academicdb/professors/all?page=0&size=10")
-                .withRel("parent").withType("GET");
+        Link parentLink = Link.of("http://localhost:8080/api/academicdb/professors/all")
+                .withRel("parent_paginated").withType("GET");
         // Professor's disciplines link
         Link disciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .getDisciplinesByProfessorId(Long.valueOf(professorDTO.getId())))
                 .withRel("disciplines").withType("GET");
-        Link allDisciplinesLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(DisciplineController.class)
-                .getAllDisciplines(0, 10, null, null))
-                .withRel("all disciplines").withType("GET");
+        // All disciplines link
+        Link allDisciplinesLink = Link.of("http://localhost:8080/api/academicdb/disciplines/all")
+                .withRel("all_disciplines").withType("GET");
         // Post link
         Link postLink = WebMvcLinkBuilder.linkTo(WebMvcLinkBuilder.methodOn(ProfessorController.class)
                 .createProfessor(professorDTO)).withRel("create").withType("POST");
